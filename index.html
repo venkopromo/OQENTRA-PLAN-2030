@@ -12,18 +12,1292 @@
   <title>OQENTRA — PLAN 2030 | Финансова Независимост</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="shortcut icon" href="./favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <style>
+/* ==========================================================================
+   OQENTRA — PLAN 2030 | Obsidian Gold & Sapphire Neo-Fintech Design System
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050812;
+  --bg-surface: #0b1121;
+  --glass-bg: rgba(13, 21, 39, 0.68);
+  --glass-bg-strong: rgba(15, 24, 46, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(248, 206, 98, 0.34);
+
+  --gold-100: #fff7dc;
+  --gold-300: #fde49b;
+  --gold-400: #f8ce62;
+  --gold-500: #e5ab2d;
+  --gold-600: #b87d14;
+  --gold-glow: rgba(248, 206, 98, 0.24);
+
+  --blue-400: #38bdf8;
+  --blue-500: #3b82f6;
+  --indigo-500: #6366f1;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --rose-400: #fb7185;
+  --rose-500: #f43f5e;
+  --amber-400: #fbbf24;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 45px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-gold: 0 12px 32px -10px rgba(248, 206, 98, 0.38);
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 96px;
+}
+
+/* Animated Luxury Aurora Backdrop */
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% -10%, #101d3b 0%, #060a16 55%, #04060d 100%);
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 480px;
+  height: 480px;
+  top: -160px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(248, 206, 98, 0.32), transparent 70%);
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
+}
+
+.orb-3 {
+  width: 340px;
+  height: 340px;
+  top: 42%;
+  left: 52%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16), transparent 70%);
+  animation: floatOrb 26s ease-in-out infinite alternate;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 15%, black 25%, transparent 80%);
+  pointer-events: none;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, 28px) scale(1.1); }
+}
+
+/* Confetti Canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Sticky Top Glass Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 8, 18, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(248, 206, 98, 0.22), 0 0 0 1px rgba(248, 206, 98, 0.35);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(110deg, #fff7dc 0%, #f8ce62 55%, #d69624 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Pill Toggles */
+.seg-pill {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seg-btn.active {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #090d16;
+  box-shadow: 0 3px 12px rgba(248, 206, 98, 0.35);
+}
+
+.btn-install {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(248, 206, 98, 0.18), rgba(248, 206, 98, 0.06));
+  border: 1px solid rgba(248, 206, 98, 0.45);
+  color: var(--gold-300);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-install.visible {
+  display: inline-flex;
+}
+
+.btn-install:hover {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #090d16;
+}
+
+/* Desktop Tab Bar */
+.desktop-nav {
+  display: none;
+  gap: 6px;
+  padding: 12px 16px 4px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  body { padding-bottom: 42px; }
+  .desktop-nav { display: flex; }
+  .mobile-dock { display: none !important; }
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.nav-tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, rgba(248, 206, 98, 0.18), rgba(229, 171, 45, 0.08));
+  border-color: rgba(248, 206, 98, 0.42);
+  color: var(--gold-100);
+  box-shadow: 0 6px 20px -8px rgba(248, 206, 98, 0.45);
+}
+
+/* Floating Glass Mobile Bottom Dock */
+.mobile-dock {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 6px;
+  background: rgba(9, 14, 28, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 2px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dock-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.dock-btn.active {
+  background: linear-gradient(145deg, rgba(248, 206, 98, 0.22), rgba(229, 171, 45, 0.08));
+  color: var(--gold-300);
+  box-shadow: inset 0 0 0 1px rgba(248, 206, 98, 0.35);
+}
+
+/* Tab Sections */
+main.container {
+  padding-top: 18px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeSlide 0.28s ease-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Luxury Glass Cards */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.card-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(20, 31, 58, 0.88) 0%, rgba(10, 15, 30, 0.92) 55%, rgba(28, 23, 14, 0.86) 100%);
+  border: 1px solid rgba(248, 206, 98, 0.32);
+  box-shadow: 0 24px 55px -20px rgba(0, 0, 0, 0.85), 0 0 38px -18px rgba(248, 206, 98, 0.3), inset 0 1px 0 rgba(255, 245, 210, 0.2);
+}
+
+.card-gold::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(248, 206, 98, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Grid Systems */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Hero Metal Wealth Card */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 760px) {
+  .hero-grid {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  background: rgba(248, 206, 98, 0.1);
+  border: 1px solid rgba(248, 206, 98, 0.25);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-400);
+  box-shadow: 0 0 10px var(--emerald-400);
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero-amount {
+  font-family: var(--font-mono);
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  background: linear-gradient(120deg, #ffffff 0%, #fff4cf 52%, #f8ce62 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-goal-line {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.hero-goal-line strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Ring Gauge */
+.ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-box {
+  position: relative;
+  width: 174px;
+  height: 174px;
+}
+
+.ring-box svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 12;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: url(#ringGoldGrad);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 8px rgba(248, 206, 98, 0.45));
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-pct {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gold-100);
+}
+
+.ring-label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* KPI Mini Cards */
+.kpi-card {
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Progress Bars */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--blue-400), var(--gold-400));
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-fill.emerald {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.progress-fill.gold {
+  background: linear-gradient(90deg, #d99b26, #fde49b);
+}
+
+.progress-fill.rose {
+  background: linear-gradient(90deg, #e11d48, #fb7185);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 45%, var(--gold-500) 100%);
+  color: #080c16;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(248, 206, 98, 0.35);
+}
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.32);
+  color: var(--rose-400);
+}
+
+.btn-danger:hover {
+  background: rgba(244, 63, 94, 0.24);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Badges / Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.badge-ok {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--emerald-400);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.badge-warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--amber-400);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+}
+
+.badge-err {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--rose-400);
+  border: 1px solid rgba(244, 63, 94, 0.34);
+}
+
+.badge-gold {
+  background: rgba(248, 206, 98, 0.14);
+  color: var(--gold-300);
+  border: 1px solid rgba(248, 206, 98, 0.34);
+}
+
+/* Achievement Grid */
+.achieve-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 760px) {
+  .achieve-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.achieve-item {
+  border-radius: var(--radius-md);
+  padding: 13px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0.52;
+  filter: grayscale(0.7);
+  transition: all 0.25s ease;
+}
+
+.achieve-item.unlocked {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(145deg, rgba(248, 206, 98, 0.14), rgba(15, 23, 42, 0.72));
+  border-color: rgba(248, 206, 98, 0.42);
+  box-shadow: 0 10px 24px -14px rgba(248, 206, 98, 0.45);
+}
+
+.achieve-ico {
+  font-size: 1.35rem;
+}
+
+.achieve-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.achieve-desc {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Forms & Sliders */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field label span.val {
+  font-family: var(--font-mono);
+  color: var(--gold-300);
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+select {
+  width: 100%;
+  background: rgba(6, 10, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(248, 206, 98, 0.14);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-500));
+  border: 2px solid #070c18;
+  box-shadow: 0 0 12px rgba(248, 206, 98, 0.55);
+  cursor: pointer;
+}
+
+/* Charts Container */
+.chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+.chart-box-sm {
+  position: relative;
+  height: 225px;
+  width: 100%;
+}
+
+/* Lists & Tables */
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.list-item + .list-item {
+  margin-top: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+tr.milestone-row {
+  background: rgba(248, 206, 98, 0.08);
+}
+
+/* Roadmap Years */
+.year-card {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.year-card.y2027 { border-top: 3px solid var(--emerald-400); }
+.year-card.y2028 { border-top: 3px solid var(--blue-400); }
+.year-card.y2029 { border-top: 3px solid #a78bfa; }
+.year-card.y2030 { border-top: 3px solid var(--gold-400); }
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.check-row input[type="checkbox"] {
+  accent-color: var(--gold-400);
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-row.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Focus Timer */
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 7vw, 3.6rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: var(--gold-100);
+  text-shadow: 0 0 28px rgba(248, 206, 98, 0.3);
+  margin: 8px 0;
+}
+
+.streak-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.day-pill {
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.day-pill.done {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(52, 211, 153, 0.12));
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+}
+
+/* Mini Kanban */
+.kanban-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .kanban-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.kanban-col {
+  background: rgba(6, 10, 22, 0.58);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 13px;
+  min-height: 180px;
+}
+
+.kanban-col-head {
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kanban-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  margin-bottom: 8px;
+}
+
+.kanban-card-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.kanban-card-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Stress Scenario Chips */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.scenario-btn {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scenario-btn.active {
+  background: rgba(248, 206, 98, 0.14);
+  border-color: var(--gold-400);
+}
+
+.scenario-btn strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.scenario-btn span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Golden Rules */
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rule-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: #080c16;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(3, 6, 14, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 420px;
+  background: #0d1528;
+  border: 1px solid rgba(248, 206, 98, 0.35);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 120;
+  background: rgba(13, 21, 40, 0.96);
+  border: 1px solid rgba(248, 206, 98, 0.45);
+  color: var(--gold-100);
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s ease;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Utility Helpers */
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.muted { color: var(--text-secondary); font-size: 0.8rem; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.text-gold { color: var(--gold-300); }
+.text-ok { color: var(--emerald-400); }
+.text-err { color: var(--rose-400); }
+.disclaimer-box {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--gold-500);
+  padding: 10px 13px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Print / Monthly PDF Report */
+.print-only { display: none; }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+  .bg-aurora, .bg-grid, .topbar, .desktop-nav, .mobile-dock, .tab-panel, .modal-backdrop, .toast, #confettiCanvas {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+    padding: 24px;
+    font-family: var(--font-sans);
+  }
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .print-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .print-only table {
+    border: 1px solid #cbd5e1;
+  }
+  .print-only th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  .print-only td, .print-only th {
+    border-bottom: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+}
+
+
+/* Always-accessible PWA Install Button (hidden only when already installed) */
+.btn-install {
+  display: inline-flex !important;
+}
+@media (display-mode: standalone) {
+  .btn-install { display: none !important; }
+}
+.install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.install-step {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.install-step strong {
+  color: var(--gold-300);
+  display: block;
+  margin-bottom: 3px;
+}
+
+</style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
-  <script src="./app.js" defer></script>
+  
 </head>
 <body>
   <!-- Animated Luxury Backdrop -->
@@ -43,7 +1317,106 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">
-          <img src="./icons/icon.svg" alt="OQENTRA лого" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="48%" stop-color="#0E1B38"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="54%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.24"/>
+      <stop offset="42%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peakHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#F7CA57" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#F7CA57" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F7CA57" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBright" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="28%" stop-color="#F8CE62"/>
+      <stop offset="68%" stop-color="#D59624"/>
+      <stop offset="100%" stop-color="#8C5B0D"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE8AE"/>
+      <stop offset="55%" stop-color="#CA9634"/>
+      <stop offset="100%" stop-color="#764F10"/>
+    </linearGradient>
+    <linearGradient id="peakFillMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070C18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="peakFillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8CE62" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#091122" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#C89328" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="42%" stop-color="#F8CE62" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="40" height="40" fill="url(#bgGrad)"/>
+  <rect width="40" height="40" fill="url(#topGlow)"/>
+
+  <!-- Subtle precision compass rings -->
+  <g opacity="0.07" stroke="#F8CE62" stroke-width="1">
+    <circle cx="256" cy="256" r="176" fill="none"/>
+    <circle cx="256" cy="256" r="214" fill="none" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- Metallic hairline frame (non-maskable) -->
+  <rect x="26" y="26" width="460" height="460" rx="102" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.34"/>
+
+  <g transform="translate(15.36, 15.36) scale(0.940)">
+    <!-- Velvety golden aura behind peaks -->
+    <circle cx="268" cy="224" r="158" fill="url(#peakHalo)"/>
+
+    <!-- Back / Left secondary mountain peak -->
+    <polygon points="88,334 186,184 268,334" fill="url(#peakFillBack)"/>
+    <polygon points="186,196 159,240 185,229 205,242" fill="#FDE6A4" opacity="0.52"/>
+    <path d="M90,334 L186,186 L236,274" fill="none" stroke="url(#goldSoft)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Front / Main OQENTRA mountain peak -->
+    <polygon points="170,334 292,140 416,334" fill="url(#peakFillMain)"/>
+    <!-- Crisp sunlit gold facet cleanly tucked inside peak -->
+    <polygon points="292,152 346,238 312,224 292,248 266,220" fill="url(#goldBright)" opacity="0.95"/>
+    <path d="M170,334 L292,140 L416,334" fill="none" stroke="url(#goldBright)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Ascending golden growth trajectory -->
+    <path d="M84,358 Q232,340 426,278" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="426" cy="278" r="28" fill="url(#dotGlow)"/>
+    <circle cx="426" cy="278" r="9.5" fill="#FFF7DC"/>
+
+    <!-- Summit North Star beacon -->
+    <g transform="translate(292, 96)">
+      <circle cx="0" cy="0" r="44" fill="url(#starGlow)"/>
+      <path d="M0,-24 L5.5,-5.5 L24,0 L5.5,5.5 L0,24 L-5.5,5.5 L-24,0 L-5.5,-5.5 Z" fill="#FFF6D6"/>
+    </g>
+
+    <!-- Minimalist luxury horizon bar -->
+    <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
+  </g>
+</svg>
         </div>
         <div class="brand-text">
           <span class="brand-title">OQENTRA · PLAN 2030</span>
@@ -785,7 +2158,1565 @@
     </div>
   </div>
 
+  
+  <!-- PWA Install Helper Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 id="installModalTitle" style="font-size:1.05rem;">📲 Инсталиране на телефона</h3>
+        <button class="btn btn-glass btn-sm" id="btnCloseInstallModal">✕</button>
+      </div>
+      <div class="install-steps" id="installGuideBody"></div>
+    </div>
+  </div>
+
   <!-- Printable Monthly PDF Report Container -->
   <div class="print-only" id="printReportArea"></div>
+  <script>
+/* ==========================================================================
+   OQENTRA — PLAN 2030 | Interactive Financial OS (PWA + Offline Ready)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  function deepCopy(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  let memoryFallback = null;
+  function safeStorageGet(key) {
+    try { return window.localStorage.getItem(key); } catch { return memoryFallback; }
+  }
+  function safeStorageSet(key, val) {
+    memoryFallback = val;
+    try { window.localStorage.setItem(key, val); } catch { /* fallback in memory */ }
+  }
+
+  const STORAGE_KEY = 'oqentra_plan_2030_v2';
+
+  const DEFAULT_ROADMAP = [
+    {
+      year: '2027',
+      cls: 'y2027',
+      title: '2027 · Година на основата',
+      sub: 'Цел: стабилност, бюджет и първи приходи',
+      tasks: [
+        { id: 't27_1', text: 'Създай отделна спестовна сметка (spořicí účet) за резерва', done: false },
+        { id: 't27_2', text: 'Намали месечните „течове“ с 300 – 500 Kč', done: false },
+        { id: 't27_3', text: 'Обучи се в чешки език, AI инструменти и дигитален маркетинг', done: false },
+        { id: 't27_4', text: 'Разработи първия дигитален продукт / OQENTRA проект', done: false },
+        { id: 't27_5', text: 'Публикувай редовно съдържание и търси по-добре платена позиция', done: false }
+      ]
+    },
+    {
+      year: '2028',
+      cls: 'y2028',
+      title: '2028 · Година на растежа',
+      sub: 'Цел: пълен 6-месечен резерв (90 000 Kč) и втори доход',
+      tasks: [
+        { id: 't28_1', text: 'Достигни пълния 6-месечен авариен резерв (90 000 Kč на 18-ия месец)', done: false },
+        { id: 't28_2', text: 'Изгради устойчив онлайн доход (3 000 – 6 000 Kč / мес.)', done: false },
+        { id: 't28_3', text: 'Разшири аудиторията в YouTube и TikTok', done: false },
+        { id: 't28_4', text: 'Създай втори дигитален продукт и автоматизирай процесите', done: false },
+        { id: 't28_5', text: 'Насочи спестяванията след 18-ия месец към фонд за развитие / инвестиции', done: false }
+      ]
+    },
+    {
+      year: '2029',
+      cls: 'y2029',
+      title: '2029 · Година на мащаба',
+      sub: 'Цел: 6 000 – 12 000 Kč / мес. доп. доход и оптимизация',
+      tasks: [
+        { id: 't29_1', text: 'Мащабирай дигиталния бизнес (OQENTRA) и продуктовата линия', done: false },
+        { id: 't29_2', text: 'Инвестирай редовно и разумно без риск за основните нужди', done: false },
+        { id: 't29_3', text: 'Укрепи финансовия резерв и ревизирай годишните разходи', done: false },
+        { id: 't29_4', text: 'Оптимизирай данъците в Чехия (OSVČ / vedlejší činnost)', done: false }
+      ]
+    },
+    {
+      year: '2030',
+      cls: 'y2030',
+      title: '2030 · Година на свободата',
+      sub: 'Цел: 240 000 Kč капитал + 10 000 – 20 000 Kč/мес. доп. доход',
+      tasks: [
+        { id: 't30_1', text: 'Натрупани 240 000+ Kč (90 000 Kč защитен резерв + 150 000+ Kč капитал)', done: false },
+        { id: 't30_2', text: 'Нула потребителски кредити и стабилен общ доход 40 000+ Kč/мес.', done: false },
+        { id: 't30_3', text: 'Работещ дигитален бизнес и дългосрочни инвестиции към FIRE целта', done: false },
+        { id: 't30_4', text: 'Повече спокойствие, сигурност и свобода на избор за семейството', done: false }
+      ]
+    }
+  ];
+
+  const DEFAULT_STATE = {
+    currency: 'CZK',
+    eurRate: 25.2,
+    mode: 'personal', // 'personal' | 'family'
+    saved: 0,
+    monthlyGoal: 5000,
+    income: 22000,
+    partnerIncome: 20000,
+    expense: 15000,
+    reserveMonths: 6,
+    strategy: 'pdf', // 'pdf' | '702010'
+    showYieldCurve: true,
+    deposits: [],
+    expenses: [
+      { id: 'e1', category: 'Абонаменти', amount: 349, note: 'Стрийминг / облак (провери дали ползваш)', date: 'Пример' },
+      { id: 'e2', category: 'Кафе и навън', amount: 420, note: 'Импулсивни покупки през седмицата', date: 'Пример' }
+    ],
+    sideIncomes: [],
+    kanban: [
+      { id: 'k1', title: 'Настрой автоматичен превод 5 000 Kč в деня на заплатата', tag: 'Финанси', col: 'doing' },
+      { id: 'k2', title: 'План за първия OQENTRA дигитален продукт', tag: 'OQENTRA', col: 'todo' },
+      { id: 'k3', title: 'Сценарий за 3 кратки видеа (AI + лични финанси)', tag: 'YouTube/TikTok', col: 'todo' }
+    ],
+    roadmap: DEFAULT_ROADMAP,
+    streakDays: [false, false, false, false, false, false, false],
+    focusMinutes: 0,
+    stressScenario: 'exp20',
+    sim: {
+      deposit: 5000,
+      bankRate: 3.5,
+      invRate: 7.5,
+      sideInv: 4000,
+      years: 10
+    },
+    firebaseUrl: '',
+    syncKey: ''
+  };
+
+  let state = loadState();
+  let charts = { trajectory: null, allocation: null, expenses: null, simulator: null };
+  let deferredInstallPrompt = null;
+
+  // Focus timer runtime
+  let timerTotalSec = 30 * 60;
+  let timerLeftSec = 30 * 60;
+  let timerInterval = null;
+  let timerRunning = false;
+
+  // ---- State Persistence ----
+  function loadState() {
+    try {
+      const raw = safeStorageGet(STORAGE_KEY);
+      if (!raw) return deepCopy(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...deepCopy(DEFAULT_STATE),
+        ...parsed,
+        sim: { ...DEFAULT_STATE.sim, ...(parsed.sim || {}) },
+        roadmap: Array.isArray(parsed.roadmap) && parsed.roadmap.length === 4 ? parsed.roadmap : deepCopy(DEFAULT_ROADMAP),
+        streakDays: Array.isArray(parsed.streakDays) && parsed.streakDays.length === 7 ? parsed.streakDays : [false, false, false, false, false, false, false]
+      };
+    } catch {
+      return deepCopy(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    try {
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      console.warn('Storage error:', err);
+    }
+  }
+
+  // ---- Formatting Helpers ----
+  function fmt(czkValue, decimals = 0) {
+    const val = state.currency === 'EUR' ? czkValue / (state.eurRate || 25.2) : czkValue;
+    const rounded = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
+    const numStr = Number(rounded).toLocaleString('bg-BG', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+    return state.currency === 'EUR' ? `${numStr} €` : `${numStr} Kč`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  // ---- Computed Core Metrics ----
+  function getEffectiveIncome() {
+    return state.mode === 'family' ? (Number(state.income) + Number(state.partnerIncome)) : Number(state.income);
+  }
+
+  function getReserveTarget() {
+    return Number(state.expense) * Number(state.reserveMonths);
+  }
+
+  function getGoal48() {
+    return Number(state.monthlyGoal) * 48;
+  }
+
+  function getSideIncomeTotal() {
+    return state.sideIncomes.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+  }
+
+  function getStreakCount() {
+    return state.streakDays.filter(Boolean).length;
+  }
+
+  // ---- Golden Confetti Burst ----
+  function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#F8CE62', '#FFF5D1', '#38BDF8', '#34D399', '#D59624'];
+    const particles = Array.from({ length: 65 }, () => ({
+      x: canvas.width * (0.3 + Math.random() * 0.4),
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 10 - 3,
+      size: 4 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      life: 1
+    }));
+
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        if (p.life > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      }
+      if (alive) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- Gentle Web Audio Chime ----
+  function playChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.12 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.12);
+        osc.stop(ctx.currentTime + i * 0.12 + 0.5);
+      });
+    } catch { /* audio optional */ }
+  }
+
+  // ---- 48-Month Calculation Helper ----
+  function calc48Series(monthlyDeposit, reserveTarget, bankRate = 0.035, invRate = 0.07) {
+    const labels = [];
+    const baseData = [];
+    const yieldData = [];
+    let reserveBal = 0;
+    let invBal = 0;
+
+    for (let m = 1; m <= 48; m++) {
+      labels.push(`М${m}`);
+      baseData.push(m * monthlyDeposit);
+
+      if (reserveBal < reserveTarget) {
+        const needed = reserveTarget - reserveBal;
+        const toReserve = Math.min(monthlyDeposit, needed);
+        const toInv = monthlyDeposit - toReserve;
+        reserveBal = (reserveBal + toReserve) * (1 + bankRate / 12);
+        invBal = (invBal + toInv) * (1 + invRate / 12);
+      } else {
+        reserveBal = reserveBal * (1 + bankRate / 12);
+        invBal = (invBal + monthlyDeposit) * (1 + invRate / 12);
+      }
+      yieldData.push(Math.round(reserveBal + invBal));
+    }
+    return { labels, baseData, yieldData };
+  }
+
+  // ---- Tab Switching ----
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    const target = document.getElementById(`tab-${tabName}`);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-tab, .dock-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Re-render charts cleanly after tab becomes visible
+    setTimeout(() => {
+      if (tabName === 'dashboard') renderTrajectoryChart(getReserveTarget());
+      if (tabName === 'budget') renderBudget();
+      if (tabName === 'simulator') renderSimulatorAndStress();
+      Object.values(charts).forEach((c) => { if (c) c.resize(); });
+    }, 50);
+  }
+
+  // ---- Render All ----
+  function renderAll() {
+    renderHeader();
+    renderDashboard();
+    renderBudget();
+    renderIncomeAndOSVC();
+    renderSimulatorAndStress();
+    renderPlanAndKanban();
+    renderSettings();
+  }
+
+  function renderHeader() {
+    document.getElementById('btnCurrCZK').classList.toggle('active', state.currency === 'CZK');
+    document.getElementById('btnCurrEUR').classList.toggle('active', state.currency === 'EUR');
+    document.getElementById('btnModePersonal').classList.toggle('active', state.mode === 'personal');
+    document.getElementById('btnModeFamily').classList.toggle('active', state.mode === 'family');
+
+    const modeTxt = state.mode === 'family' ? 'Семеен режим' : 'Чехия';
+    document.getElementById('headerSubtitle').textContent = `${modeTxt} · ${fmt(state.monthlyGoal)} / мес. · 48 месеца`;
+  }
+
+  function renderDashboard() {
+    const goal48 = getGoal48();
+    const reserveTarget = getReserveTarget();
+    const saved = Math.max(0, Number(state.saved));
+    const remaining = Math.max(0, goal48 - saved);
+    const pctTotal = goal48 > 0 ? Math.min(100, (saved / goal48) * 100) : 0;
+    const pctReserve = reserveTarget > 0 ? Math.min(100, (saved / reserveTarget) * 100) : 0;
+
+    // Stage Eyebrow
+    const stageEl = document.getElementById('heroStageLabel');
+    if (saved >= goal48) {
+      stageEl.textContent = `🏆 ЦЕЛТА 2030 Е ПОСТИГНАТА (${fmt(goal48)})`;
+    } else if (saved >= reserveTarget) {
+      stageEl.textContent = `ЕТАП 2 · КАПИТАЛ И ИНВЕСТИЦИИ (РЕЗЕРВЪТ Е ЗАЩИТЕН)`;
+    } else {
+      stageEl.textContent = `ЕТАП 1 · АВАРИЕН РЕЗЕРВ (0 → ${fmt(reserveTarget)})`;
+    }
+
+    document.getElementById('heroSaved').textContent = fmt(saved);
+    document.getElementById('heroTarget').textContent = fmt(goal48);
+    document.getElementById('heroRemaining').textContent = fmt(remaining);
+
+    document.getElementById('reserveProgressText').textContent = `${fmt(Math.min(saved, reserveTarget))} / ${fmt(reserveTarget)} (${Math.round(pctReserve)}%)`;
+    document.getElementById('reserveBar').style.width = `${pctReserve}%`;
+
+    // Quick button label matches monthly goal
+    document.getElementById('btnQuickDeposit5k').textContent = `+ ${fmt(state.monthlyGoal)} вноска`;
+    document.getElementById('btnQuickDeposit1k').textContent = `+ ${fmt(1000)}`;
+
+    // SVG Ring (r=74 => circumference = 464.96)
+    const circ = 2 * Math.PI * 74;
+    const offset = circ - (pctTotal / 100) * circ;
+    document.getElementById('heroRingFill').style.strokeDashoffset = offset.toFixed(2);
+    document.getElementById('heroRingPct').textContent = `${Math.round(pctTotal)}%`;
+
+    // Streak
+    document.getElementById('streakBadge').textContent = `🔥 Серия: ${getStreakCount()} / 7 дни`;
+
+    // KPIs
+    const monthsLeft = state.monthlyGoal > 0 ? Math.ceil(remaining / state.monthlyGoal) : 0;
+    document.getElementById('kpiMonthlyGoal').textContent = fmt(state.monthlyGoal);
+    document.getElementById('kpiMonthsLeft').textContent = remaining > 0 ? `${monthsLeft} мес. до ${fmt(goal48)}` : 'Целта е постигната!';
+
+    const coveredMonths = state.expense > 0 ? saved / state.expense : 0;
+    document.getElementById('kpiReserveMonths').textContent = `${coveredMonths.toFixed(1)} мес.`;
+    document.getElementById('kpiReserveHint').textContent = `Цел: ${state.reserveMonths}.0 месеца (${fmt(reserveTarget)})`;
+
+    const sideTotal = getSideIncomeTotal();
+    const sidePct = state.expense > 0 ? Math.min(100, (sideTotal / state.expense) * 100) : 0;
+    document.getElementById('kpiSideIncome').textContent = fmt(sideTotal);
+    document.getElementById('kpiSideCoverage').textContent = `${Math.round(sidePct)}% от разходите`;
+
+    const fireTarget = state.expense * 12 * 25; // 4% rule
+    const firePct = fireTarget > 0 ? (saved / fireTarget) * 100 : 0;
+    document.getElementById('kpiFireTarget').textContent = fmt(fireTarget);
+    document.getElementById('kpiFirePct').textContent = `${firePct.toFixed(2)}% постигнато`;
+
+    // Trajectory Chart
+    document.getElementById('toggleYieldCurve').checked = !!state.showYieldCurve;
+    renderTrajectoryChart(reserveTarget);
+
+    // Achievements
+    renderAchievements(saved, reserveTarget, goal48, sideTotal);
+  }
+
+  function renderTrajectoryChart(reserveTarget) {
+    if (typeof Chart === 'undefined') return;
+    const ctx = document.getElementById('chartTrajectory').getContext('2d');
+    const { labels, baseData, yieldData } = calc48Series(state.monthlyGoal, reserveTarget, 0.035, 0.07);
+    const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+    const unit = state.currency === 'EUR' ? '€' : 'Kč';
+
+    const datasets = [
+      {
+        label: `Базов план (${fmt(state.monthlyGoal)}/мес.)`,
+        data: baseData.map((v) => Math.round(v * mult)),
+        borderColor: '#38BDF8',
+        backgroundColor: 'rgba(56, 189, 248, 0.12)',
+        fill: true,
+        tension: 0.32,
+        borderWidth: 2.4,
+        pointRadius: 0,
+        pointHoverRadius: 5
+      }
+    ];
+
+    if (state.showYieldCurve) {
+      datasets.push({
+        label: 'С лихва (3.5% резерв / 7% инв.)',
+        data: yieldData.map((v) => Math.round(v * mult)),
+        borderColor: '#F8CE62',
+        backgroundColor: 'rgba(248, 206, 98, 0.12)',
+        fill: true,
+        tension: 0.32,
+        borderWidth: 2.6,
+        pointRadius: 0,
+        pointHoverRadius: 5
+      });
+    }
+
+    if (charts.trajectory) charts.trajectory.destroy();
+    charts.trajectory = new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#cbd5e1', font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          tooltip: {
+            backgroundColor: '#0b1224',
+            borderColor: 'rgba(248,206,98,0.4)',
+            borderWidth: 1,
+            callbacks: {
+              label: (c) => `${c.dataset.label}: ${Number(c.parsed.y).toLocaleString('bg-BG')} ${unit}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: { color: '#94a3b8', maxTicksLimit: 9 }
+          },
+          y: {
+            grid: { color: 'rgba(255,255,255,0.05)' },
+            ticks: {
+              color: '#94a3b8',
+              callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}`
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderAchievements(saved, reserveTarget, goal48, sideTotal) {
+    const halfReserve = state.expense * 3;
+    const badges = [
+      { ico: '🚀', name: 'Първа крачка', desc: 'Първа записана вноска', ok: saved > 0 },
+      { ico: '💎', name: 'Първи 10 000 Kč', desc: 'Начален импулс', ok: saved >= 10000 },
+      { ico: '🛡️', name: '3-месечен щит', desc: `Резерв ≥ ${fmt(halfReserve)}`, ok: saved >= halfReserve },
+      { ico: '🏰', name: 'Пълен резерв', desc: `6 мес. (${fmt(reserveTarget)})`, ok: saved >= reserveTarget },
+      { ico: '💰', name: 'Първи страничен доход', desc: 'Доход ≥ 1 000 Kč/мес.', ok: sideTotal >= 1000 },
+      { ico: '📈', name: 'Клуб 100 000+', desc: 'Шестцифрен капитал', ok: saved >= 100000 },
+      { ico: '🔥', name: 'Желязна седмица', desc: '7/7 дни дневна рутина', ok: getStreakCount() >= 7 },
+      { ico: '👑', name: 'PLAN 2030 Покорен', desc: `Цел ${fmt(goal48)}`, ok: saved >= goal48 }
+    ];
+
+    const unlocked = badges.filter((b) => b.ok).length;
+    document.getElementById('badgesCount').textContent = `${unlocked} / ${badges.length} отключени`;
+
+    document.getElementById('achievementsGrid').innerHTML = badges
+      .map((b) => `
+        <div class="achieve-item ${b.ok ? 'unlocked' : ''}">
+          <div class="achieve-ico">${b.ico}</div>
+          <div class="achieve-name">${b.name}</div>
+          <div class="achieve-desc">${b.desc}</div>
+        </div>
+      `)
+      .join('');
+  }
+
+  // ---- TAB 2: BUDGET & EXPENSES ----
+  function renderBudget() {
+    document.getElementById('partnerIncomeWrap').style.display = state.mode === 'family' ? 'flex' : 'none';
+
+    document.getElementById('rngIncome').value = state.income;
+    document.getElementById('rngPartnerIncome').value = state.partnerIncome;
+    document.getElementById('rngExpense').value = state.expense;
+    document.getElementById('rngSave').value = state.monthlyGoal;
+
+    document.getElementById('lblBudgetIncome').textContent = fmt(state.income);
+    document.getElementById('lblPartnerIncome').textContent = fmt(state.partnerIncome);
+    document.getElementById('lblBudgetExpense').textContent = fmt(state.expense);
+    document.getElementById('lblBudgetSave').textContent = fmt(state.monthlyGoal);
+
+    const effIncome = getEffectiveIncome();
+    const freeCash = effIncome - state.expense - state.monthlyGoal;
+    const freeEl = document.getElementById('affordFreeCash');
+    freeEl.textContent = `${freeCash >= 0 ? '+' : ''}${fmt(freeCash)}`;
+    freeEl.className = `kpi-val ${freeCash < 0 ? 'text-err' : freeCash < 1500 ? 'text-gold' : 'text-ok'}`;
+
+    const badge = document.getElementById('affordStatus');
+    const advice = document.getElementById('affordAdvice');
+    if (freeCash < 0) {
+      badge.className = 'badge badge-err';
+      badge.textContent = 'Над бюджета';
+      advice.textContent = `Недостиг от ${fmt(Math.abs(freeCash))}. Намали временно вноската до ${fmt(Math.max(0, effIncome - state.expense))} — никога не ползвай кредит.`;
+    } else if (freeCash < 1500) {
+      badge.className = 'badge badge-warn';
+      badge.textContent = 'Тънък буфер';
+      advice.textContent = 'Планът е изпълним, но буферът е малък. Проследи „течовете“ по-долу за още 300 – 500 Kč въздух.';
+    } else {
+      badge.className = 'badge badge-ok';
+      badge.textContent = 'Здравословен баланс';
+      advice.textContent = `Чудесно! Доходът ти (${fmt(effIncome)}) покрива спокойно разходите, спестяването и оставя буфер.`;
+    }
+
+    // Allocation Strategy
+    document.getElementById('btnStratPdf').classList.toggle('active', state.strategy === 'pdf');
+    document.getElementById('btnStrat702010').classList.toggle('active', state.strategy === '702010');
+
+    const reserveTarget = getReserveTarget();
+    let allocLabels, allocVals, allocColors, summaryHtml;
+
+    if (state.strategy === 'pdf') {
+      if (state.saved < reserveTarget) {
+        allocLabels = ['Авариен резерв (100% до 90 000 Kč)'];
+        allocVals = [state.monthlyGoal];
+        allocColors = ['#F8CE62'];
+        summaryHtml = `<strong>Стратегия от актуализирания PDF:</strong> Първите 18 месеца 100% (${fmt(state.monthlyGoal)}) отиват в защитен авариен резерв. След достигане на ${fmt(reserveTarget)} вноската преминава към фонд за развитие и инвестиции.`;
+      } else {
+        allocLabels = ['Инвестиции / Дългосрочен капитал (75%)', 'Бизнес & Умения OQENTRA (25%)'];
+        allocVals = [state.monthlyGoal * 0.75, state.monthlyGoal * 0.25];
+        allocColors = ['#34D399', '#38BDF8'];
+        summaryHtml = `<strong>Резервът ти е запълнен!</strong> Вече можеш безопасно да насочваш новите ${fmt(state.monthlyGoal)}/мес. към капитал и развитие.`;
+      }
+    } else {
+      allocLabels = ['Аварийни спестявания (70%)', 'Умения и бизнес (20%)', 'Инвестиции (10%)'];
+      allocVals = [state.monthlyGoal * 0.7, state.monthlyGoal * 0.2, state.monthlyGoal * 0.1];
+      allocColors = ['#38BDF8', '#34D399', '#F8CE62'];
+      summaryHtml = `<strong>Класически модел 70/20/10:</strong> ${fmt(allocVals[0])} резерв · ${fmt(allocVals[1])} умения/OQENTRA · ${fmt(allocVals[2])} инвестиции.`;
+    }
+    document.getElementById('allocSummary').innerHTML = summaryHtml;
+
+    if (typeof Chart !== 'undefined') {
+      const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+      const ctxAlloc = document.getElementById('chartAllocation').getContext('2d');
+      if (charts.allocation) charts.allocation.destroy();
+      charts.allocation = new Chart(ctxAlloc, {
+        type: 'doughnut',
+        data: {
+          labels: allocLabels,
+          datasets: [{
+            data: allocVals.map((v) => Math.round(v * mult)),
+            backgroundColor: allocColors,
+            borderColor: '#0b1121',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // Expense list & chart
+    const expContainer = document.getElementById('expenseList');
+    if (state.expenses.length === 0) {
+      expContainer.innerHTML = '<div class="muted">Няма записани разходи за месеца.</div>';
+    } else {
+      expContainer.innerHTML = state.expenses.slice(0, 8).map((e) => `
+        <div class="list-item">
+          <div>
+            <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(e.category)}</div>
+            <div class="muted">${escapeHtml(e.note || e.date)}</div>
+          </div>
+          <div class="row">
+            <span class="mono text-gold">${fmt(e.amount)}</span>
+            <button class="btn btn-danger btn-sm" data-del-exp="${e.id}">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Aggregate expenses by category
+    const byCat = {};
+    let leakSum = 0;
+    state.expenses.forEach((e) => {
+      byCat[e.category] = (byCat[e.category] || 0) + Number(e.amount);
+      if (e.category === 'Абонаменти' || e.category === 'Кафе и навън') leakSum += Number(e.amount);
+    });
+    const leakEl = document.getElementById('leakAlertText');
+    if (leakSum > 0) {
+      leakEl.innerHTML = `Открити потенциални „течове“ (абонаменти/кафе): <strong class="text-gold">${fmt(leakSum)}</strong> — цел за свиване: 300–500 Kč.`;
+    } else {
+      leakEl.textContent = 'Няма засечени „течове“ в абонаменти и кафе.';
+    }
+
+    if (typeof Chart !== 'undefined') {
+      const catLabels = Object.keys(byCat);
+      const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+      const catVals = catLabels.map((k) => Math.round(byCat[k] * mult));
+      const ctxExp = document.getElementById('chartExpenses').getContext('2d');
+      if (charts.expenses) charts.expenses.destroy();
+      charts.expenses = new Chart(ctxExp, {
+        type: 'doughnut',
+        data: {
+          labels: catLabels.length ? catLabels : ['Няма данни'],
+          datasets: [{
+            data: catVals.length ? catVals : [1],
+            backgroundColor: catVals.length ? ['#38BDF8', '#34D399', '#A78BFA', '#F8CE62', '#FB7185', '#94A3B8'] : ['rgba(255,255,255,0.08)'],
+            borderColor: '#0b1121',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // Deposit History
+    const depEl = document.getElementById('depositHistoryList');
+    if (state.deposits.length === 0) {
+      depEl.innerHTML = '<div class="muted">Все още нямаш записани вноски. Използвай бутона на Таблото.</div>';
+    } else {
+      depEl.innerHTML = state.deposits.slice(0, 6).map((d) => `
+        <div class="list-item">
+          <div>
+            <div style="font-size:0.82rem; font-weight:600;">${escapeHtml(d.note || 'Вноска към PLAN 2030')}</div>
+            <div class="muted">${escapeHtml(d.date)}</div>
+          </div>
+          <span class="mono ${d.amount >= 0 ? 'text-ok' : 'text-err'}">${d.amount >= 0 ? '+' : ''}${fmt(d.amount)}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ---- TAB 3: SIDE INCOME & OSVC ----
+  function renderIncomeAndOSVC() {
+    const total = getSideIncomeTotal();
+    document.getElementById('sideIncomeTotalBadge').textContent = `${fmt(total)} / мес.`;
+
+    const covPct = state.expense > 0 ? Math.min(100, (total / state.expense) * 100) : 0;
+    document.getElementById('sideCoveragePct').textContent = `${Math.round(covPct)}%`;
+    document.getElementById('sideCoverageBar').style.width = `${covPct}%`;
+
+    const listEl = document.getElementById('sideIncomeList');
+    if (state.sideIncomes.length === 0) {
+      listEl.innerHTML = '<div class="muted">Добави първия си страничен доход (OQENTRA, YouTube, AI, фрийланс).</div>';
+    } else {
+      listEl.innerHTML = state.sideIncomes.map((item) => `
+        <div class="list-item">
+          <div>
+            <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(item.source)}</div>
+            <div class="muted">${escapeHtml(item.note || 'Месечен приход')}</div>
+          </div>
+          <div class="row">
+            <span class="mono text-ok">+${fmt(item.amount)}</span>
+            <button class="btn btn-danger btn-sm" data-del-inc="${item.id}">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Annual milestones from PLAN 2030
+    const milestones = [
+      { year: '2027 (Основа)', target: 2000, range: '1 000 – 3 000 Kč / мес.' },
+      { year: '2028 (Растеж)', target: 4500, range: '3 000 – 6 000 Kč / мес.' },
+      { year: '2029 (Мащаб)', target: 9000, range: '6 000 – 12 000 Kč / мес.' },
+      { year: '2030 (Свобода)', target: 15000, range: '10 000 – 20 000 Kč / мес.' }
+    ];
+    document.getElementById('sideMilestones').innerHTML = milestones.map((m) => {
+      const pct = Math.min(100, Math.round((total / m.target) * 100));
+      return `
+        <div>
+          <div class="between" style="margin-bottom:4px;">
+            <span style="font-size:0.82rem; font-weight:600;">${m.year} · <span class="muted">${m.range}</span></span>
+            <span class="mono text-gold">${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill ${pct >= 100 ? 'emerald' : 'gold'}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    // OSVC Calculator
+    updateOSVC();
+  }
+
+  function updateOSVC() {
+    const rev = Number(document.getElementById('osvcRevenue').value || 0);
+    const pausal = Number(document.getElementById('osvcPausal').value || 0.6);
+    const profit = Math.max(0, rev * (1 - pausal));
+    const tax = profit * 0.15;
+    document.getElementById('osvcProfit').textContent = fmt(profit);
+    document.getElementById('osvcTax').textContent = fmt(tax);
+
+    // Approximate threshold for vedlejší činnost (~117 000 Kč profit/yr)
+    const threshold = 117000;
+    const hint = document.getElementById('osvcSocialHint');
+    if (profit <= threshold) {
+      hint.textContent = `Вероятно под ориентир прага (~${fmt(threshold)}) за задълж. социални`;
+      hint.className = 'kpi-hint text-ok';
+    } else {
+      hint.textContent = `Над ориентир прага (~${fmt(threshold)}) — предвиди социални осигуровки`;
+      hint.className = 'kpi-hint text-gold';
+    }
+  }
+
+  // ---- TAB 4: SIMULATOR & STRESS TEST ----
+  function renderSimulatorAndStress() {
+    const s = state.sim;
+    document.getElementById('simDeposit').value = s.deposit;
+    document.getElementById('simBankRate').value = s.bankRate;
+    document.getElementById('simInvRate').value = s.invRate;
+    document.getElementById('simSideInv').value = s.sideInv;
+    document.getElementById('simYears').value = s.years;
+
+    document.getElementById('simValDeposit').textContent = fmt(s.deposit);
+    document.getElementById('simValBank').textContent = `${s.bankRate}%`;
+    document.getElementById('simValInv').textContent = `${s.invRate}%`;
+    document.getElementById('simValSide').textContent = fmt(s.sideInv);
+    document.getElementById('simValYears').textContent = `${s.years} години`;
+    document.getElementById('simOutYears').textContent = s.years;
+
+    const reserveTarget = getReserveTarget();
+    const fireTarget = state.expense * 12 * 25;
+    const totalMonths = s.years * 12;
+
+    let resBal = Math.min(state.saved, reserveTarget);
+    let invBal = Math.max(0, state.saved - reserveTarget);
+    let plainBal = state.saved;
+
+    const labels = [];
+    const plainSeries = [];
+    const compSeries = [];
+    let fireMonth = null;
+
+    for (let m = 1; m <= totalMonths; m++) {
+      const extraSide = m > 18 ? s.sideInv : 0;
+      const contrib = s.deposit + extraSide;
+      plainBal += contrib;
+
+      if (resBal < reserveTarget) {
+        const toRes = Math.min(contrib, reserveTarget - resBal);
+        const toInv = contrib - toRes;
+        resBal = (resBal + toRes) * (1 + (s.bankRate / 100) / 12);
+        invBal = (invBal + toInv) * (1 + (s.invRate / 100) / 12);
+      } else {
+        resBal = resBal * (1 + (s.bankRate / 100) / 12);
+        invBal = (invBal + contrib) * (1 + (s.invRate / 100) / 12);
+      }
+
+      const tot = resBal + invBal;
+      if (fireMonth === null && tot >= fireTarget) fireMonth = m;
+
+      if (m % 12 === 0) {
+        labels.push(`Год. ${m / 12}`);
+        plainSeries.push(Math.round(plainBal));
+        compSeries.push(Math.round(tot));
+      }
+    }
+
+    const finalTotal = Math.round(resBal + invBal);
+    const interestEarned = Math.max(0, finalTotal - Math.round(plainBal));
+    const passiveMonthly = (finalTotal * 0.04) / 12;
+
+    document.getElementById('simFinalTotal').textContent = fmt(finalTotal);
+    document.getElementById('simInterestEarned').textContent = `+${fmt(interestEarned)} от сложна лихва`;
+    document.getElementById('simPassiveMonthly').textContent = `${fmt(passiveMonthly)} / мес.`;
+    document.getElementById('simYearsToFire').textContent = fireMonth
+      ? `Достигаш FIRE (${fmt(fireTarget)}) за ${(fireMonth / 12).toFixed(1)} г.!`
+      : `За FIRE (${fmt(fireTarget)}) увеличи хоризонта или страничния доход`;
+
+    if (typeof Chart !== 'undefined') {
+      const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+      const unit = state.currency === 'EUR' ? '€' : 'Kč';
+      const ctxSim = document.getElementById('chartSimulator').getContext('2d');
+      if (charts.simulator) charts.simulator.destroy();
+      charts.simulator = new Chart(ctxSim, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Само вноски (0% лихва)',
+              data: plainSeries.map((v) => Math.round(v * mult)),
+              backgroundColor: 'rgba(56, 189, 248, 0.45)',
+              borderRadius: 6
+            },
+            {
+              label: 'С лихва + инвестиции',
+              data: compSeries.map((v) => Math.round(v * mult)),
+              backgroundColor: 'rgba(248, 206, 98, 0.85)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { size: 11 } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+            y: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#94a3b8', callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}` }
+            }
+          }
+        }
+      });
+    }
+
+    // Stress Test Render
+    renderStressOutput();
+  }
+
+  function renderStressOutput() {
+    document.querySelectorAll('#stressScenarios .scenario-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sc === state.stressScenario);
+    });
+
+    const effIncome = getEffectiveIncome();
+    const exp = state.expense;
+    const saved = state.saved;
+    const out = document.getElementById('stressOutput');
+
+    let title = '';
+    let body = '';
+    let badge = '';
+
+    if (state.stressScenario === 'exp20') {
+      const newExp = exp * 1.2;
+      const newFree = effIncome - newExp;
+      const safeSave = Math.max(0, Math.min(state.monthlyGoal, newFree - 1000));
+      title = `Нови разходи: ${fmt(newExp)} / мес.`;
+      badge = newFree >= state.monthlyGoal ? '✅ Устойчив' : '⚠️ Временна корекция';
+      body = `При +20% разходи ти остават ${fmt(Math.max(0, newFree))} над разходите. Безопасна временна вноска без напрежение: <strong class="text-gold">${fmt(safeSave)} / мес.</strong>`;
+    } else if (state.stressScenario === 'nojob2') {
+      const needed = exp * 2;
+      const runway = exp > 0 ? saved / exp : 0;
+      title = `Нужен буфер за 2 месеца: ${fmt(needed)}`;
+      badge = saved >= needed ? '✅ Покрито от резерва' : '⚠️ Резервът още се гради';
+      body = `Текущият ти капитал (${fmt(saved)}) покрива <strong class="text-gold">${runway.toFixed(1)} месеца</strong> пълни разходи без заплата. При пълен резерв (${fmt(getReserveTarget())}) имаш ${state.reserveMonths} месеца спокойствие.`;
+    } else if (state.stressScenario === 'shock25k') {
+      const after = saved - 25000;
+      const rebuildMonths = state.monthlyGoal > 0 ? Math.ceil(25000 / state.monthlyGoal) : 0;
+      title = `След извънреден разход от ${fmt(25000)}`;
+      badge = after >= 0 ? '✅ Без кредит!' : '⚠️ Недостиг';
+      body = after >= 0
+        ? `Остават ти <strong class="text-ok">${fmt(after)}</strong> в резерва и избягваш скъп потребителски кредит. Възстановяване за ${rebuildMonths} месеца.`
+        : `В момента не достигат <strong class="text-err">${fmt(Math.abs(after))}</strong> — точно затова Етап 1 (резерв 90 000 Kč) е най-важният щит.`;
+    } else {
+      const total48 = 2000 * 48;
+      title = `Забавен режим: ${fmt(2000)} / мес.`;
+      badge = '🛡️ Навикът остава жив';
+      body = `Дори при труден период, ако не спираш напълно, а внасяш по ${fmt(2000)}/мес., за 48 месеца пак натрупваш <strong class="text-gold">${fmt(total48)}</strong> и запазваш финансовата дисциплина.`;
+    }
+
+    out.innerHTML = `
+      <div class="between">
+        <span class="kpi-label" style="color:var(--text-primary); font-size:0.86rem;">${title}</span>
+        <span class="badge badge-gold">${badge}</span>
+      </div>
+      <div class="muted mt-8" style="line-height:1.55;">${body}</div>
+    `;
+  }
+
+  // ---- TAB 5: PLAN, KANBAN & TIMER ----
+  function renderPlanAndKanban() {
+    // Streak Days
+    const dayLabels = ['Пон', 'Вто', 'Сря', 'Чет', 'Пет', 'Съб', 'Нед'];
+    document.getElementById('streakDays').innerHTML = dayLabels.map((lbl, idx) => `
+      <button class="day-pill ${state.streakDays[idx] ? 'done' : ''}" data-day="${idx}">
+        ${lbl}<br/>${state.streakDays[idx] ? '✓' : '·'}
+      </button>
+    `).join('');
+    document.getElementById('focusTotalMins').textContent = `${state.focusMinutes} мин. фокус`;
+
+    // Kanban
+    const cols = { todo: [], doing: [], done: [] };
+    state.kanban.forEach((k) => { (cols[k.col] || cols.todo).push(k); });
+    document.getElementById('cntTodo').textContent = cols.todo.length;
+    document.getElementById('cntDoing').textContent = cols.doing.length;
+    document.getElementById('cntDone').textContent = cols.done.length;
+
+    const renderCard = (k) => `
+      <div class="kanban-card">
+        <div class="between" style="margin-bottom:6px;">
+          <span class="badge badge-gold" style="font-size:0.65rem;">${escapeHtml(k.tag)}</span>
+          <button class="btn btn-danger btn-sm" style="padding:2px 7px;" data-kdel="${k.id}">✕</button>
+        </div>
+        <div class="kanban-card-title">${escapeHtml(k.title)}</div>
+        <div class="kanban-card-actions">
+          ${k.col !== 'done' ? `<button class="btn btn-glass btn-sm" data-kfocus="${k.id}">⚡ 45м</button>` : ''}
+          ${k.col === 'todo' ? `<button class="btn btn-glass btn-sm" data-kmove="${k.id}:doing">→ В работа</button>` : ''}
+          ${k.col === 'doing' ? `<button class="btn btn-glass btn-sm" data-kmove="${k.id}:done">✓ Готово</button>` : ''}
+          ${k.col === 'done' ? `<button class="btn btn-glass btn-sm" data-kmove="${k.id}:todo">↺ Върни</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('colTodo').innerHTML = cols.todo.map(renderCard).join('') || '<div class="muted">Няма идеи</div>';
+    document.getElementById('colDoing').innerHTML = cols.doing.map(renderCard).join('') || '<div class="muted">Нищо в процес</div>';
+    document.getElementById('colDone').innerHTML = cols.done.map(renderCard).join('') || '<div class="muted">Завърши първата задача!</div>';
+
+    // 4-Year Roadmap
+    let totalTasks = 0;
+    let doneTasks = 0;
+    document.getElementById('roadmapGrid').innerHTML = state.roadmap.map((yr, yi) => {
+      const yrDone = yr.tasks.filter((t) => t.done).length;
+      totalTasks += yr.tasks.length;
+      doneTasks += yrDone;
+      const pct = Math.round((yrDone / yr.tasks.length) * 100);
+      return `
+        <div class="year-card ${yr.cls}">
+          <div class="between">
+            <div>
+              <div style="font-weight:800; font-size:0.95rem;">${yr.title}</div>
+              <div class="muted">${yr.sub}</div>
+            </div>
+            <span class="badge badge-gold">${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill gold" style="width:${pct}%"></div></div>
+          <div class="stack" style="gap:8px; margin-top:4px;">
+            ${yr.tasks.map((t, ti) => `
+              <label class="check-row ${t.done ? 'done' : ''}">
+                <input type="checkbox" data-rm="${yi}:${ti}" ${t.done ? 'checked' : ''} />
+                <span>${escapeHtml(t.text)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('roadmapSummaryBadge').textContent = `${Math.round((doneTasks / Math.max(1, totalTasks)) * 100)}% завършени (${doneTasks}/${totalTasks})`;
+
+    // 48-Month Key Milestones Table
+    const reserveTarget = getReserveTarget();
+    const { baseData, yieldData } = calc48Series(state.monthlyGoal, reserveTarget, 0.035, 0.07);
+    const keyMonths = [6, 9, 12, 18, 24, 30, 36, 42, 48];
+    const stageDesc = {
+      6: 'Старт и навик',
+      9: '3 месеца резерв (при 15k)',
+      12: 'Край на Година 1',
+      18: '🛡️ Пълен 6-мес. резерв (90 000 Kč)',
+      24: 'Начало на капитал за развитие',
+      30: 'Ускоряване и втори доход',
+      36: 'Край на Година 3',
+      42: 'Мащабиране и инвестиции',
+      48: '👑 Финална цел PLAN 2030'
+    };
+
+    document.getElementById('table48Body').innerHTML = keyMonths.map((m) => {
+      const baseVal = baseData[m - 1];
+      const yVal = yieldData[m - 1];
+      const reached = state.saved >= baseVal;
+      return `
+        <tr class="${m === 18 || m === 48 ? 'milestone-row' : ''}">
+          <td class="mono">Месец ${m}</td>
+          <td class="mono text-gold">${fmt(baseVal)}</td>
+          <td class="mono">${fmt(yVal)}</td>
+          <td>${stageDesc[m]}</td>
+          <td>${reached ? '<span class="badge badge-ok">✓ Постигнат</span>' : '<span class="badge badge-warn">Предстои</span>'}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ---- Focus Timer Logic ----
+  function updateTimerDisplay() {
+    const mins = Math.floor(timerLeftSec / 60);
+    const secs = timerLeftSec % 60;
+    document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function setTimerPreset(minutes, label) {
+    pauseTimer();
+    timerTotalSec = minutes * 60;
+    timerLeftSec = timerTotalSec;
+    document.getElementById('timerActiveTask').textContent = label;
+    document.getElementById('timerPhaseBadge').textContent = `${minutes} мин. готов`;
+    updateTimerDisplay();
+  }
+
+  function startTimer() {
+    if (timerRunning) return;
+    timerRunning = true;
+    document.getElementById('timerPhaseBadge').textContent = 'В процес...';
+    timerInterval = setInterval(() => {
+      if (timerLeftSec > 0) {
+        timerLeftSec--;
+        updateTimerDisplay();
+      } else {
+        pauseTimer();
+        const completedMin = Math.round(timerTotalSec / 60);
+        state.focusMinutes += completedMin;
+        saveState();
+        playChime();
+        launchConfetti();
+        document.getElementById('timerPhaseBadge').textContent = 'Завършен!';
+        showToast(`Браво! Завърши ${completedMin} мин. фокус блок!`);
+        renderPlanAndKanban();
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    timerRunning = false;
+    clearInterval(timerInterval);
+    document.getElementById('timerPhaseBadge').textContent = 'Пауза';
+  }
+
+  // ---- TAB 6: SETTINGS & PDF REPORT ----
+  function renderSettings() {
+    document.getElementById('setSaved').value = state.saved;
+    document.getElementById('setMonthlyGoal').value = state.monthlyGoal;
+    document.getElementById('setReserveMonths').value = state.reserveMonths;
+    document.getElementById('setEurRate').value = state.eurRate;
+    document.getElementById('setFirebaseUrl').value = state.firebaseUrl || '';
+    document.getElementById('setSyncKey').value = state.syncKey || '';
+  }
+
+  function buildAndPrintReport() {
+    const today = new Date().toLocaleDateString('bg-BG', { year: 'numeric', month: 'long', day: 'numeric' });
+    const reserveTarget = getReserveTarget();
+    const goal48 = getGoal48();
+    const pct = Math.min(100, Math.round((state.saved / Math.max(1, goal48)) * 100));
+    const sideTotal = getSideIncomeTotal();
+
+    document.getElementById('printReportArea').innerHTML = `
+      <div class="print-header">
+        <div>
+          <h1 style="font-size:20px; margin:0;">OQENTRA — PLAN 2030 · Месечен отчет</h1>
+          <div style="font-size:12px; color:#475569;">Дата на генериране: ${today} · Режим: ${state.mode === 'family' ? 'Семеен' : 'Личен'}</div>
+        </div>
+        <div style="font-weight:800; font-size:16px;">${pct}% към целта</div>
+      </div>
+
+      <div class="print-grid">
+        <div class="print-box">
+          <div style="font-size:11px; color:#64748b;">Натрупан капитал</div>
+          <div style="font-size:20px; font-weight:800;">${fmt(state.saved)}</div>
+          <div style="font-size:11px;">Цел 48 мес.: ${fmt(goal48)}</div>
+        </div>
+        <div class="print-box">
+          <div style="font-size:11px; color:#64748b;">Авариен резерв (${state.reserveMonths} мес.)</div>
+          <div style="font-size:20px; font-weight:800;">${fmt(Math.min(state.saved, reserveTarget))} / ${fmt(reserveTarget)}</div>
+          <div style="font-size:11px;">Месечна вноска: ${fmt(state.monthlyGoal)}</div>
+        </div>
+        <div class="print-box">
+          <div style="font-size:11px; color:#64748b;">Допълнителен доход / мес.</div>
+          <div style="font-size:18px; font-weight:800;">${fmt(sideTotal)}</div>
+          <div style="font-size:11px;">Покрива ${Math.round((sideTotal / Math.max(1, state.expense)) * 100)}% от разходите</div>
+        </div>
+        <div class="print-box">
+          <div style="font-size:11px; color:#64748b;">Дисциплина и фокус</div>
+          <div style="font-size:18px; font-weight:800;">${state.focusMinutes} мин. фокус</div>
+          <div style="font-size:11px;">Серия: ${getStreakCount()} / 7 дни</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px; margin:14px 0 8px;">Последни вноски</h3>
+      <table>
+        <thead><tr><th>Дата</th><th>Описание</th><th>Сума</th></tr></thead>
+        <tbody>
+          ${state.deposits.length
+            ? state.deposits.slice(0, 10).map((d) => `<tr><td>${escapeHtml(d.date)}</td><td>${escapeHtml(d.note)}</td><td>${fmt(d.amount)}</td></tr>`).join('')
+            : '<tr><td colspan="3">Няма записани вноски.</td></tr>'}
+        </tbody>
+      </table>
+
+      <p style="font-size:11px; color:#64748b; margin-top:18px;">
+        OQENTRA PLAN 2030 — Информативен личен финансов отчет. Не представлява финансов или данъчен съвет.
+      </p>
+    `;
+    window.print();
+  }
+
+  // ---- Deposit Action ----
+  function addDeposit(amount, note = 'Месечна вноска') {
+    const val = Number(amount);
+    if (!val || isNaN(val)) return;
+    state.saved = Math.max(0, Number(state.saved) + val);
+    state.deposits.unshift({
+      id: 'd_' + Date.now(),
+      amount: val,
+      note,
+      date: new Date().toLocaleDateString('bg-BG')
+    });
+    saveState();
+    renderAll();
+    if (val > 0) {
+      launchConfetti();
+      showToast(`+${fmt(val)} добавени към PLAN 2030!`);
+    } else {
+      showToast(`Записано теглене: ${fmt(val)}`);
+    }
+  }
+
+  // ---- Event Listeners Setup ----
+  function bindEvents() {
+    // Navigation tabs
+    document.querySelectorAll('.nav-tab, .dock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Currency & Mode switches
+    document.getElementById('btnCurrCZK').addEventListener('click', () => { state.currency = 'CZK'; saveState(); renderAll(); });
+    document.getElementById('btnCurrEUR').addEventListener('click', () => { state.currency = 'EUR'; saveState(); renderAll(); });
+    document.getElementById('btnModePersonal').addEventListener('click', () => { state.mode = 'personal'; saveState(); renderAll(); });
+    document.getElementById('btnModeFamily').addEventListener('click', () => { state.mode = 'family'; saveState(); renderAll(); });
+
+    // Dashboard Quick Actions
+    document.getElementById('btnQuickDeposit5k').addEventListener('click', () => addDeposit(state.monthlyGoal, 'Редовна месечна вноска'));
+    document.getElementById('btnQuickDeposit1k').addEventListener('click', () => addDeposit(1000, 'Допълнителна вноска'));
+    document.getElementById('btnUndoDeposit').addEventListener('click', () => {
+      if (!state.deposits.length) return showToast('Няма вноски за отмяна.');
+      const last = state.deposits.shift();
+      state.saved = Math.max(0, state.saved - Number(last.amount));
+      saveState();
+      renderAll();
+      showToast('Последната вноска беше отменена.');
+    });
+
+    // Custom Deposit Modal
+    const modal = document.getElementById('depositModal');
+    document.getElementById('btnOpenDepositModal').addEventListener('click', () => {
+      document.getElementById('customDepositAmount').value = state.monthlyGoal;
+      document.getElementById('customDepositNote').value = '';
+      modal.classList.add('open');
+    });
+    document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('formCustomDeposit').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amt = Number(document.getElementById('customDepositAmount').value);
+      const note = document.getElementById('customDepositNote').value.trim() || 'Ръчна вноска';
+      modal.classList.remove('open');
+      addDeposit(amt, note);
+    });
+
+    // Toggle Yield Curve
+    document.getElementById('toggleYieldCurve').addEventListener('change', (e) => {
+      state.showYieldCurve = e.target.checked;
+      saveState();
+      renderTrajectoryChart(getReserveTarget());
+    });
+
+    // Budget Sliders
+    ['rngIncome', 'rngPartnerIncome', 'rngExpense', 'rngSave'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.income = Number(document.getElementById('rngIncome').value);
+        state.partnerIncome = Number(document.getElementById('rngPartnerIncome').value);
+        state.expense = Number(document.getElementById('rngExpense').value);
+        state.monthlyGoal = Number(document.getElementById('rngSave').value);
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Allocation Strategy Switch
+    document.getElementById('btnStratPdf').addEventListener('click', () => { state.strategy = 'pdf'; saveState(); renderBudget(); });
+    document.getElementById('btnStrat702010').addEventListener('click', () => { state.strategy = '702010'; saveState(); renderBudget(); });
+
+    // Add Expense
+    document.getElementById('formAddExpense').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const category = document.getElementById('expCategory').value;
+      const amount = Number(document.getElementById('expAmount').value);
+      const note = document.getElementById('expNote').value.trim();
+      if (!amount || amount <= 0) return;
+      state.expenses.unshift({ id: 'e_' + Date.now(), category, amount, note, date: new Date().toLocaleDateString('bg-BG') });
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expNote').value = '';
+      saveState();
+      renderBudget();
+      showToast('Разходът е записан.');
+    });
+
+    // Delete Expense (delegation)
+    document.getElementById('expenseList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-exp]');
+      if (!btn) return;
+      state.expenses = state.expenses.filter((x) => x.id !== btn.dataset.delExp);
+      saveState();
+      renderBudget();
+    });
+
+    // Side Income Add & Delete
+    document.getElementById('formAddIncome').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const source = document.getElementById('incSource').value;
+      const amount = Number(document.getElementById('incAmount').value);
+      const note = document.getElementById('incNote').value.trim();
+      if (!amount || amount <= 0) return;
+      state.sideIncomes.unshift({ id: 'i_' + Date.now(), source, amount, note });
+      document.getElementById('incAmount').value = '';
+      document.getElementById('incNote').value = '';
+      saveState();
+      renderAll();
+      launchConfetti();
+      showToast(`Добавен страничен доход: ${fmt(amount)}/мес.`);
+    });
+
+    document.getElementById('sideIncomeList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-inc]');
+      if (!btn) return;
+      state.sideIncomes = state.sideIncomes.filter((x) => x.id !== btn.dataset.delInc);
+      saveState();
+      renderAll();
+    });
+
+    // OSVC Calculator inputs
+    document.getElementById('osvcRevenue').addEventListener('input', updateOSVC);
+    document.getElementById('osvcPausal').addEventListener('change', updateOSVC);
+
+    // Simulator Sliders
+    ['simDeposit', 'simBankRate', 'simInvRate', 'simSideInv', 'simYears'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.sim.deposit = Number(document.getElementById('simDeposit').value);
+        state.sim.bankRate = Number(document.getElementById('simBankRate').value);
+        state.sim.invRate = Number(document.getElementById('simInvRate').value);
+        state.sim.sideInv = Number(document.getElementById('simSideInv').value);
+        state.sim.years = Number(document.getElementById('simYears').value);
+        saveState();
+        renderSimulatorAndStress();
+      });
+    });
+
+    // Stress Test Buttons
+    document.getElementById('stressScenarios').addEventListener('click', (e) => {
+      const btn = e.target.closest('.scenario-btn');
+      if (!btn) return;
+      state.stressScenario = btn.dataset.sc;
+      saveState();
+      renderStressOutput();
+    });
+
+    // Timer Controls
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => setTimerPreset(Number(btn.dataset.preset), btn.dataset.label));
+    });
+    document.getElementById('btnTimerStart').addEventListener('click', startTimer);
+    document.getElementById('btnTimerPause').addEventListener('click', pauseTimer);
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      pauseTimer();
+      timerLeftSec = timerTotalSec;
+      document.getElementById('timerPhaseBadge').textContent = 'Готов';
+      updateTimerDisplay();
+    });
+
+    // Streak Days
+    document.getElementById('streakDays').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-day]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.day);
+      state.streakDays[idx] = !state.streakDays[idx];
+      saveState();
+      renderAll();
+    });
+
+    // Kanban Add & Actions
+    document.getElementById('formAddKanban').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('kanbanInput').value.trim();
+      const tag = document.getElementById('kanbanTag').value;
+      if (!title) return;
+      state.kanban.unshift({ id: 'k_' + Date.now(), title, tag, col: 'todo' });
+      document.getElementById('kanbanInput').value = '';
+      saveState();
+      renderPlanAndKanban();
+    });
+
+    document.getElementById('tab-plan').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-kdel]');
+      if (del) {
+        state.kanban = state.kanban.filter((k) => k.id !== del.dataset.kdel);
+        saveState();
+        renderPlanAndKanban();
+        return;
+      }
+      const mov = e.target.closest('[data-kmove]');
+      if (mov) {
+        const [id, col] = mov.dataset.kmove.split(':');
+        const card = state.kanban.find((k) => k.id === id);
+        if (card) {
+          card.col = col;
+          if (col === 'done') launchConfetti();
+          saveState();
+          renderPlanAndKanban();
+        }
+        return;
+      }
+      const foc = e.target.closest('[data-kfocus]');
+      if (foc) {
+        const card = state.kanban.find((k) => k.id === foc.dataset.kfocus);
+        if (card) {
+          setTimerPreset(45, `⚡ Фокус: ${card.title}`);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('Задачата е заредена в 45-минутния таймер!');
+        }
+      }
+    });
+
+    // Roadmap Checkboxes
+    document.getElementById('roadmapGrid').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-rm]');
+      if (!cb) return;
+      const [yi, ti] = cb.dataset.rm.split(':').map(Number);
+      state.roadmap[yi].tasks[ti].done = cb.checked;
+      saveState();
+      renderPlanAndKanban();
+    });
+
+    // Settings Save
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      state.saved = Math.max(0, Number(document.getElementById('setSaved').value || 0));
+      state.monthlyGoal = Math.max(500, Number(document.getElementById('setMonthlyGoal').value || 5000));
+      state.reserveMonths = Math.max(3, Math.min(12, Number(document.getElementById('setReserveMonths').value || 6)));
+      state.eurRate = Math.max(15, Number(document.getElementById('setEurRate').value || 25.2));
+      saveState();
+      renderAll();
+      showToast('Настройките са запазени!');
+    });
+
+    // PDF Report
+    document.getElementById('btnPrintReport').addEventListener('click', buildAndPrintReport);
+
+    // JSON Export / Import / Reset
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `oqentra-plan-2030-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON архивът е изтеглен.');
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...deepCopy(DEFAULT_STATE), ...imported };
+          saveState();
+          renderAll();
+          showToast('Данните са импортирани успешно!');
+        } catch {
+          showToast('Невалиден JSON файл.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (!confirm('Сигурен ли си, че искаш да нулираш всички данни?')) return;
+      state = deepCopy(DEFAULT_STATE);
+      saveState();
+      renderAll();
+      showToast('Всички данни са нулирани.');
+    });
+
+    // Optional Firebase Realtime DB REST Sync
+    async function syncFirebase(direction) {
+      const rawUrl = document.getElementById('setFirebaseUrl').value.trim().replace(/\/+$/, '');
+      const key = document.getElementById('setSyncKey').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const statusEl = document.getElementById('syncStatusText');
+
+      if (!rawUrl || !key) {
+        statusEl.textContent = 'Въведи валиден Firebase URL и ключ за профила.';
+        return;
+      }
+      state.firebaseUrl = rawUrl;
+      state.syncKey = key;
+      saveState();
+
+      const endpoint = `${rawUrl}/oqentra_plan2030/${key}.json`;
+      try {
+        if (direction === 'push') {
+          statusEl.textContent = 'Качване в облака...';
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          statusEl.textContent = `✅ Качено успешно (${new Date().toLocaleTimeString('bg-BG')})`;
+          showToast('Данните са синхронизирани в облака!');
+        } else {
+          statusEl.textContent = 'Изтегляне от облака...';
+          const res = await fetch(endpoint);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (!remote) {
+            statusEl.textContent = 'Няма намерени данни за този ключ.';
+            return;
+          }
+          state = { ...deepCopy(DEFAULT_STATE), ...remote, firebaseUrl: rawUrl, syncKey: key };
+          saveState();
+          renderAll();
+          statusEl.textContent = `✅ Изтеглено успешно (${new Date().toLocaleTimeString('bg-BG')})`;
+          showToast('Данните са заредени от облака!');
+        }
+      } catch (err) {
+        statusEl.textContent = `❌ Грешка при връзка с Firebase (${err.message}). Провери правилата за достъп.`;
+      }
+    }
+
+    document.getElementById('btnSyncPush').addEventListener('click', () => syncFirebase('push'));
+    document.getElementById('btnSyncPull').addEventListener('click', () => syncFirebase('pull'));
+
+    // PWA Install Prompt + Smart Fallback Guide
+    const installModal = document.getElementById('installModal');
+    const installBody = document.getElementById('installGuideBody');
+
+    function openInstallGuide() {
+      const isFile = location.protocol === 'file:';
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      let html = '';
+      if (isFile) {
+        html = `
+          <div class="install-step">
+            <strong>⚠️ Отворено е като локален файл</strong>
+            Приложението работи напълно и така, но за бутон „Инсталирай“ на началния екран трябва да се отвори през <b>https://</b> линка ти в GitHub Pages.
+          </div>
+          <div class="install-step">
+            <strong>Как да го качиш в GitHub Pages</strong>
+            Качи всички файлове от ZIP архива директно в главната папка на репозиторито (без подпапки) → <b>Settings → Pages → Branch: main → Save</b>.
+          </div>`;
+      } else if (isIOS) {
+        html = `
+          <div class="install-step">
+            <strong>1. Отвори в Safari</strong>
+            Увери се, че линкът е отворен в браузъра Safari (не вътре във Facebook/Messenger).
+          </div>
+          <div class="install-step">
+            <strong>2. Добави на началния екран</strong>
+            Натисни бутона <b>Share</b> (квадратчето със стрелка нагоре) долу и избери <b>Add to Home Screen</b> (Добавяне на началния екран).
+          </div>`;
+      } else {
+        html = `
+          <div class="install-step">
+            <strong>1. Отвори линка в Google Chrome</strong>
+            Ако си отворил адреса през Messenger, Viber или вграден браузър, натисни трите точки горе вдясно → <b>Отваряне в Chrome</b>.
+          </div>
+          <div class="install-step">
+            <strong>2. Инсталирай приложението</strong>
+            В Chrome натисни трите точки <b>⋮</b> горе вдясно и избери <b>Инсталиране на приложението</b> (или <b>Добавяне на началния екран</b>).
+          </div>`;
+      }
+      installBody.innerHTML = html;
+      installModal.classList.add('open');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) btn.classList.add('visible');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) btn.style.display = 'none';
+      showToast('OQENTRA PLAN 2030 е инсталирано успешно!');
+    });
+
+    document.getElementById('btnInstallApp').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('Приложението се инсталира на устройството!');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        openInstallGuide();
+      }
+    });
+
+    document.getElementById('btnCloseInstallModal').addEventListener('click', () => installModal.classList.remove('open'));
+    installModal.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.remove('open'); });
+  }
+
+  // ---- Service Worker Registration ----
+  function registerSW() {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW skipped:', err));
+    }
+  }
+
+  // ---- Boot ----
+  function bootApp() {
+    bindEvents();
+    updateTimerDisplay();
+    renderAll();
+    registerSW();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApp);
+  } else {
+    bootApp();
+  }
+
+  window.addEventListener('load', () => {
+    if (typeof Chart !== 'undefined') {
+      renderTrajectoryChart(getReserveTarget());
+    }
+  });
+})();
+
+  </script>
 </body>
 </html>
