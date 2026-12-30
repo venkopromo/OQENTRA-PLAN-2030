@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070C18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PLAN 2030" />
+  <meta name="description" content="OQENTRA — PLAN 2030: Интерактивен финансов план за спестяване, авариен резерв и финансова независимост в Чехия." />
+
+  <title>OQENTRA — PLAN 2030 | Финансова Независимост</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Animated Luxury Backdrop -->
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Top Glass Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="./icons/icon.svg" alt="OQENTRA лого" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">OQENTRA · PLAN 2030</span>
+          <span class="brand-sub" id="headerSubtitle">Чехия · 5 000 Kč / мес. · 48 месеца</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg-pill" title="Смяна на валутата">
+          <button class="seg-btn active" data-curr="CZK" id="btnCurrCZK">Kč</button>
+          <button class="seg-btn" data-curr="EUR" id="btnCurrEUR">€</button>
+        </div>
+        <div class="seg-pill" title="Личен или Семеен бюджет">
+          <button class="seg-btn active" data-mode="personal" id="btnModePersonal">Личен</button>
+          <button class="seg-btn" data-mode="family" id="btnModeFamily">Семеен</button>
+        </div>
+        <button class="btn-install" id="btnInstallApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Инсталирай
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Navigation -->
+  <nav class="desktop-nav" aria-label="Главна навигация">
+    <button class="nav-tab active" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      Табло
+    </button>
+    <button class="nav-tab" data-tab="budget">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+      Бюджет & Разходи
+    </button>
+    <button class="nav-tab" data-tab="income">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      Доходи & OSVČ
+    </button>
+    <button class="nav-tab" data-tab="simulator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+      Симулатор & План Б
+    </button>
+    <button class="nav-tab" data-tab="plan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      План & Канбан
+    </button>
+    <button class="nav-tab" data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Настройки
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section class="tab-panel active stack" id="tab-dashboard">
+      <!-- Luxury Metal Hero Card -->
+      <div class="card card-gold">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span id="heroStageLabel">ЕТАП 1 · АВАРИЕН РЕЗЕРВ (0 → 90 000 Kč)</span>
+            </div>
+            <div class="hero-amount" id="heroSaved">0 Kč</div>
+            <div class="hero-goal-line">
+              от целта <strong id="heroTarget">240 000 Kč</strong> за 48 месеца · Остават <strong id="heroRemaining">240 000 Kč</strong>
+            </div>
+
+            <div class="mt-16">
+              <div class="between" style="margin-bottom:6px;">
+                <span class="muted">Авариен резерв (6 мес. разходи)</span>
+                <span class="mono text-gold" id="reserveProgressText">0 / 90 000 Kč (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill gold" id="reserveBar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-gold" id="btnQuickDeposit5k">+ 5 000 Kč вноска</button>
+              <button class="btn btn-glass" id="btnQuickDeposit1k">+ 1 000 Kč</button>
+              <button class="btn btn-glass" id="btnOpenDepositModal">Друга сума</button>
+              <button class="btn btn-glass btn-sm" id="btnUndoDeposit" title="Отмени последната вноска">↶ Отмени</button>
+            </div>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 180 180">
+                <defs>
+                  <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="50%" stop-color="#F8CE62"/>
+                    <stop offset="100%" stop-color="#FFF5D1"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="90" cy="90" r="74"></circle>
+                <circle class="ring-fill" id="heroRingFill" cx="90" cy="90" r="74" stroke-dasharray="464.96" stroke-dashoffset="464.96"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-pct" id="heroRingPct">0%</div>
+                <div class="ring-label">от Plan 2030</div>
+              </div>
+            </div>
+            <div class="badge badge-gold mt-8" id="streakBadge">🔥 Серия: 0 / 7 дни</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key KPIs -->
+      <div class="grid-4">
+        <div class="kpi-card">
+          <span class="kpi-label">Месечна цел спестяване</span>
+          <span class="kpi-val text-gold" id="kpiMonthlyGoal">5 000 Kč</span>
+          <span class="kpi-hint" id="kpiMonthsLeft">48 мес. до 240 000 Kč</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Покрити месеци резерв</span>
+          <span class="kpi-val" id="kpiReserveMonths">0.0 мес.</span>
+          <span class="kpi-hint" id="kpiReserveHint">Цел: 6.0 месеца</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Допълнителен доход / мес.</span>
+          <span class="kpi-val text-ok" id="kpiSideIncome">0 Kč</span>
+          <span class="kpi-hint" id="kpiSideCoverage">0% от разходите</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">FIRE капитал (4% правило)</span>
+          <span class="kpi-val" id="kpiFireTarget">4 500 000 Kč</span>
+          <span class="kpi-hint" id="kpiFirePct">0.00% постигнато</span>
+        </div>
+      </div>
+
+      <!-- 48-Month Trajectory Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">48-месечна траектория (2027 – 2030)</div>
+            <div class="card-sub">Базов план (без лихва) спрямо капитал със спестовна сметка и инвестиции над резерва</div>
+          </div>
+          <label class="row" style="font-size:0.78rem; cursor:pointer; color:var(--text-secondary);">
+            <input type="checkbox" id="toggleYieldCurve" checked style="accent-color:var(--gold-400);" />
+            Покажи с доходност (3.5% резерв / 7% инвестиции)
+          </label>
+        </div>
+        <div class="chart-box">
+          <canvas id="chartTrajectory"></canvas>
+        </div>
+      </div>
+
+      <!-- Badges / Achievements -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏆 Значки и ключови прагове</div>
+            <div class="card-sub">Отключват се автоматично при реални победи в плана</div>
+          </div>
+          <span class="badge badge-gold" id="badgesCount">0 / 8 отключени</span>
+        </div>
+        <div class="achieve-grid" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BUDGET & EXPENSES ==================== -->
+    <section class="tab-panel stack" id="tab-budget">
+      <div class="grid-2">
+        <!-- Affordability Calculator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚖️ Проверка на достъпността</div>
+              <div class="card-sub">Формула: свободни пари = нетен доход − разходи − спестяване</div>
+            </div>
+            <span class="badge badge-ok" id="affordStatus">Безопасно</span>
+          </div>
+
+          <div class="stack" style="gap:14px;">
+            <div class="field">
+              <label>Нетен месечен доход <span class="val" id="lblBudgetIncome">22 000 Kč</span></label>
+              <input type="range" id="rngIncome" min="12000" max="90000" step="500" value="22000" />
+            </div>
+            <div class="field" id="partnerIncomeWrap" style="display:none;">
+              <label>Доход на партньор (Семеен режим) <span class="val" id="lblPartnerIncome">20 000 Kč</span></label>
+              <input type="range" id="rngPartnerIncome" min="0" max="90000" step="500" value="20000" />
+            </div>
+            <div class="field">
+              <label>Месечни разходи <span class="val" id="lblBudgetExpense">15 000 Kč</span></label>
+              <input type="range" id="rngExpense" min="8000" max="60000" step="500" value="15000" />
+            </div>
+            <div class="field">
+              <label>Месечна вноска за спестяване <span class="val" id="lblBudgetSave">5 000 Kč</span></label>
+              <input type="range" id="rngSave" min="500" max="25000" step="500" value="5000" />
+            </div>
+
+            <div class="kpi-card">
+              <div class="between">
+                <span class="kpi-label">Свободни пари след спестяване</span>
+                <span class="kpi-val" id="affordFreeCash">+2 000 Kč</span>
+              </div>
+              <span class="kpi-hint" id="affordAdvice">Имаш здравословен буфер. Не ползвай кредит за покриване на целта.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Switch & Doughnut -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 Разпределение на вноската</div>
+              <div class="card-sub">Избери стратегия според текущия си етап</div>
+            </div>
+            <div class="seg-pill">
+              <button class="seg-btn active" id="btnStratPdf">PDF: 100% Резерв</button>
+              <button class="seg-btn" id="btnStrat702010">70 / 20 / 10</button>
+            </div>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="chartAllocation"></canvas>
+          </div>
+          <div class="muted mt-12" id="allocSummary"></div>
+        </div>
+      </div>
+
+      <!-- Expense Categories & Leak Tracker -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🔍 Категории разходи и „течове“</div>
+              <div class="card-sub">Намери откъде да спестиш 300 – 500 Kč/мес. още този месец</div>
+            </div>
+          </div>
+
+          <form id="formAddExpense" class="grid-2" style="gap:10px; margin-bottom:14px;">
+            <div class="field">
+              <label>Категория</label>
+              <select id="expCategory">
+                <option value="Наем и сметки">🏠 Наем и сметки</option>
+                <option value="Храна">🛒 Храна</option>
+                <option value="Транспорт и кола">🚗 Транспорт и кола</option>
+                <option value="Абонаменти">📱 Абонаменти (теч?)</option>
+                <option value="Кафе и навън">☕ Кафе и навън (теч?)</option>
+                <option value="Други">📦 Други</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Сума (в Kč)</label>
+              <input type="number" id="expAmount" placeholder="напр. 450" min="1" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label>Описание</label>
+              <div class="row">
+                <input type="text" id="expNote" placeholder="напр. Стрийминг абонамент, Лидл..." style="flex:1;" />
+                <button type="submit" class="btn btn-gold">Добави разход</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="expenseList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📉 Структура на записаните разходи</div>
+              <div class="card-sub" id="leakAlertText">Добави разходи, за да видиш потенциалните течове.</div>
+            </div>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="chartExpenses"></canvas>
+          </div>
+          <div class="mt-16">
+            <div class="card-title" style="font-size:0.9rem; margin-bottom:8px;">Последни вноски в спестявания</div>
+            <div id="depositHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SIDE INCOME & OSVC ==================== -->
+    <section class="tab-panel stack" id="tab-income">
+      <div class="grid-2">
+        <!-- Side Income Tracker -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚀 Допълнителни доходи (OQENTRA & проекти)</div>
+              <div class="card-sub">Проследи как страничните приходи покриват месечните ти разходи</div>
+            </div>
+            <span class="badge badge-ok" id="sideIncomeTotalBadge">0 Kč / мес.</span>
+          </div>
+
+          <form id="formAddIncome" class="grid-2" style="gap:10px; margin-bottom:14px;">
+            <div class="field">
+              <label>Източник</label>
+              <select id="incSource">
+                <option value="OQENTRA Продукт">🏔️ OQENTRA Дигитален продукт</option>
+                <option value="YouTube / TikTok">🎬 YouTube / TikTok</option>
+                <option value="Приложения / AI">🤖 Приложения / AI услуги</option>
+                <option value="Фрийланс">💼 Фрийланс / Клиенти</option>
+                <option value="Дивиденти / Лихви">📈 Лихви / Инвестиции</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Месечен приход (в Kč)</label>
+              <input type="number" id="incAmount" placeholder="напр. 2500" min="1" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label>Бележка</label>
+              <div class="row">
+                <input type="text" id="incNote" placeholder="напр. Първи 5 продажби на гайд" style="flex:1;" />
+                <button type="submit" class="btn btn-gold">Добави доход</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="mt-8">
+            <div class="between" style="margin-bottom:6px;">
+              <span class="muted">Покритие на месечните разходи от страничен доход</span>
+              <span class="mono text-ok" id="sideCoveragePct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill emerald" id="sideCoverageBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="mt-16" id="sideIncomeList"></div>
+        </div>
+
+        <!-- Annual Targets & Czech OSVC Tax Guide -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎯 Годишни прагове за страничен доход</div>
+                <div class="card-sub">Сравнение с целите от твоя PLAN 2030</div>
+              </div>
+            </div>
+            <div class="stack" style="gap:10px;" id="sideMilestones"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🇨🇿 Данъчен ориентир Чехия (OSVČ — vedlejší činnost)</div>
+                <div class="card-sub">Приблизителна сметка за паушални разходи при странична дейност</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field">
+                <label>Годишен страничен оборот (Kč)</label>
+                <input type="number" id="osvcRevenue" value="120000" step="10000" min="0" />
+              </div>
+              <div class="field">
+                <label>Паушални разходи (paušální výdaje)</label>
+                <select id="osvcPausal">
+                  <option value="0.60" selected>60% (свободна дейност / дигитални услуги)</option>
+                  <option value="0.40">40% (авторски права / специфични)</option>
+                  <option value="0.80">80% (занаяти / земеделие)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2 mt-12" style="gap:10px;">
+              <div class="kpi-card">
+                <span class="kpi-label">Данъчна основа (печалба)</span>
+                <span class="kpi-val text-gold" id="osvcProfit">48 000 Kč</span>
+                <span class="kpi-hint">Оборот − паушални разходи</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Ориентир данък (15%)</span>
+                <span class="kpi-val" id="osvcTax">7 200 Kč</span>
+                <span class="kpi-hint" id="osvcSocialHint">Под ориентир прага за социални</span>
+              </div>
+            </div>
+            <div class="disclaimer-box mt-12">
+              <strong>Важно:</strong> Това е информативен ориентир. Прагът (<em>rozhodná částka</em>) за задължително социално осигуряване при <em>vedlejší činnost</em> се обновява ежегодно в Чехия (около ~111 000–118 000 Kč печалба/год.). Преди регистрация на OSVČ провери актуалните лимити в ČSSZ или с чешки счетоводител.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR & STRESS TEST ==================== -->
+    <section class="tab-panel stack" id="tab-simulator">
+      <div class="grid-2">
+        <!-- Compound Interest & FIRE Simulator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🔮 Симулатор „Какво ако?“ (Сложна лихва + FIRE)</div>
+              <div class="card-sub">Виж колко лихвите и страничният доход скъсяват пътя до свободата</div>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:13px;">
+            <div class="field">
+              <label>Месечна вноска <span class="val" id="simValDeposit">5 000 Kč</span></label>
+              <input type="range" id="simDeposit" min="1000" max="30000" step="500" value="5000" />
+            </div>
+            <div class="field">
+              <label>Лихва спестовна сметка (spořicí účet) за резерва <span class="val" id="simValBank">3.5%</span></label>
+              <input type="range" id="simBankRate" min="0" max="6" step="0.25" value="3.5" />
+            </div>
+            <div class="field">
+              <label>Средногодишна инвестиционна доходност (над резерва) <span class="val" id="simValInv">7.5%</span></label>
+              <input type="range" id="simInvRate" min="0" max="12" step="0.5" value="7.5" />
+            </div>
+            <div class="field">
+              <label>Инвестиран страничен доход / мес. (след 18-ия мес.) <span class="val" id="simValSide">4 000 Kč</span></label>
+              <input type="range" id="simSideInv" min="0" max="25000" step="500" value="4000" />
+            </div>
+            <div class="field">
+              <label>Хоризонт на симулацията <span class="val" id="simValYears">10 години</span></label>
+              <input type="range" id="simYears" min="4" max="25" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="grid-2 mt-16" style="gap:10px;">
+            <div class="kpi-card">
+              <span class="kpi-label">Краен капитал след <span id="simOutYears">10</span> г.</span>
+              <span class="kpi-val text-gold" id="simFinalTotal">0 Kč</span>
+              <span class="kpi-hint" id="simInterestEarned">+0 Kč от лихви</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Месечна рента (4% правило)</span>
+              <span class="kpi-val text-ok" id="simPassiveMonthly">0 Kč / мес.</span>
+              <span class="kpi-hint" id="simYearsToFire">Време до FIRE: —</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📈 Сравнение: Само спестяване vs. Инвестиции</div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartSimulator"></canvas>
+            </div>
+          </div>
+
+          <!-- Stress Test / Plan B -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🛡️ Стрес-тест и „План Б“ (5-то златно правило)</div>
+                <div class="card-sub">Провери колко издържа резервът ти при неочаквана ситуация</div>
+              </div>
+            </div>
+
+            <div class="scenario-grid" id="stressScenarios">
+              <button class="scenario-btn active" data-sc="exp20">
+                <strong>📈 +20% по-високи разходи</strong>
+                <span>Инфлация или по-висок наем</span>
+              </button>
+              <button class="scenario-btn" data-sc="nojob2">
+                <strong>⏸️ 2 месеца без заплата</strong>
+                <span>Смяна на работа в Чехия</span>
+              </button>
+              <button class="scenario-btn" data-sc="shock25k">
+                <strong>🔧 Извънреден разход 25 000 Kč</strong>
+                <span>Ремонт на кола / здраве</span>
+              </button>
+              <button class="scenario-btn" data-sc="lowsave">
+                <strong>📉 Временно спестяване 2 000 Kč</strong>
+                <span>Забавен режим без спиране</span>
+              </button>
+            </div>
+
+            <div class="kpi-card mt-12" id="stressOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PLAN 2030, KANBAN & TIMER ==================== -->
+    <section class="tab-panel stack" id="tab-plan">
+      <!-- Focus Timer + Daily Routine -->
+      <div class="grid-2">
+        <div class="card card-gold">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⏱️ Ежедневен фокус таймер (90 мин.)</div>
+              <div class="card-sub" id="timerActiveTask">Избери блок или задача от Канбан</div>
+            </div>
+            <span class="badge badge-gold" id="timerPhaseBadge">Готов</span>
+          </div>
+
+          <div class="timer-display" id="timerDisplay">30:00</div>
+
+          <div class="row" style="justify-content:center; margin-bottom:12px;">
+            <button class="btn btn-glass btn-sm" data-preset="30" data-label="📚 Обучение: Чешки / AI / Маркетинг">30м Обучение</button>
+            <button class="btn btn-glass btn-sm" data-preset="45" data-label="💻 Проект: OQENTRA / Приложения">45м Проект</button>
+            <button class="btn btn-glass btn-sm" data-preset="15" data-label="📊 Финансов контрол и разходи">15м Контрол</button>
+          </div>
+
+          <div class="row" style="justify-content:center;">
+            <button class="btn btn-gold" id="btnTimerStart">▶ Старт</button>
+            <button class="btn btn-glass" id="btnTimerPause">⏸ Пауза</button>
+            <button class="btn btn-glass" id="btnTimerReset">↺ Нулирай</button>
+          </div>
+
+          <div class="mt-16">
+            <div class="between">
+              <span class="muted">7-дневен тракер на рутината (кликни ден)</span>
+              <span class="mono text-gold" id="focusTotalMins">0 мин. фокус</span>
+            </div>
+            <div class="streak-days" id="streakDays"></div>
+          </div>
+        </div>
+
+        <!-- 5 Golden Rules -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">✨ 5-те златни правила на PLAN 2030</div>
+              <div class="card-sub">Принципите, които пазят пътя ти устойчив</div>
+            </div>
+          </div>
+          <div class="stack" style="gap:9px;">
+            <div class="rule-item"><div class="rule-num">1</div><div>Не разчитай само на една заплата — развивай умения и втори доход.</div></div>
+            <div class="rule-item"><div class="rule-num">2</div><div>Инвестирай разумно и без риск за основните нужди и аварийния резерв.</div></div>
+            <div class="rule-item"><div class="rule-num">3</div><div>Учи се постоянно — чешки език, AI инструменти и дигитален маркетинг.</div></div>
+            <div class="rule-item"><div class="rule-num">4</div><div>Изграждай допълнителни източници на доход (OQENTRA, съдържание, приложения).</div></div>
+            <div class="rule-item"><div class="rule-num">5</div><div>Бъди подготвен за различни сценарии — дръж 6-месечен резерв и без кредити.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Kanban -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📌 Мини Канбан за проекти и съдържание</div>
+            <div class="card-sub">Натисни „⚡ 45м“ на карта, за да я заредиш директно във фокус таймера</div>
+          </div>
+        </div>
+
+        <form id="formAddKanban" class="row" style="margin-bottom:14px;">
+          <input type="text" id="kanbanInput" placeholder="Нова задача (напр. Заснеми TikTok за AI бюджет...)" style="flex:1; min-width:220px;" required />
+          <select id="kanbanTag" style="width:auto;">
+            <option value="OQENTRA">OQENTRA</option>
+            <option value="YouTube/TikTok">YouTube/TikTok</option>
+            <option value="Обучение">Обучение</option>
+            <option value="Финанси">Финанси</option>
+          </select>
+          <button type="submit" class="btn btn-gold">+ Добави</button>
+        </form>
+
+        <div class="kanban-grid">
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span>💡 Идея</span><span class="badge badge-gold" id="cntTodo">0</span></div>
+            <div id="colTodo"></div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span>⚙️ В работа</span><span class="badge badge-warn" id="cntDoing">0</span></div>
+            <div id="colDoing"></div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head"><span>✅ Публикувано / Готово</span><span class="badge badge-ok" id="cntDone">0</span></div>
+            <div id="colDone"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Year Roadmap -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🗺️ 4-годишен план по етапи (2027 – 2030)</div>
+            <div class="card-sub">Отмятай завършените цели — напредъкът се пази автоматично</div>
+          </div>
+          <span class="badge badge-gold" id="roadmapSummaryBadge">0% завършени</span>
+        </div>
+        <div class="grid-2" id="roadmapGrid"></div>
+      </div>
+
+      <!-- 48-Month Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📅 Таблица на натрупването (48 месеца)</div>
+            <div class="card-sub">Ключови етапи по актуализирания план 5 000 Kč / мес.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Месец</th>
+                <th>Базов капитал</th>
+                <th>С лихва & инв.</th>
+                <th>Етап</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="table48Body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: SETTINGS, SYNC & PDF ==================== -->
+    <section class="tab-panel stack" id="tab-settings">
+      <div class="grid-2">
+        <!-- Core Parameters -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚙️ Основни параметри на плана</div>
+              <div class="card-sub">Всички графики и цели се преизчисляват веднага</div>
+            </div>
+          </div>
+          <div class="stack" style="gap:12px;">
+            <div class="field">
+              <label>Текущи натрупани спестявания (Kč)</label>
+              <input type="number" id="setSaved" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label>Месечна цел за спестяване (Kč)</label>
+              <input type="number" id="setMonthlyGoal" min="500" step="500" />
+            </div>
+            <div class="field">
+              <label>Цел за авариен резерв (брой месеци разходи)</label>
+              <input type="number" id="setReserveMonths" min="3" max="12" step="1" />
+            </div>
+            <div class="field">
+              <label>Валутен курс CZK за 1 EUR</label>
+              <input type="number" id="setEurRate" min="15" max="40" step="0.1" />
+            </div>
+            <button class="btn btn-gold" id="btnSaveSettings">Запази промените</button>
+          </div>
+        </div>
+
+        <!-- Export, PDF Report & Firebase Sync -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📄 Месечен PDF отчет и резервно копие</div>
+                <div class="card-sub">Запази чист PDF отчет или прехвърли данните на друго устройство</div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn btn-gold" id="btnPrintReport">🖨️ Генерирай PDF отчет</button>
+              <button class="btn btn-glass" id="btnExportJson">⬇ Експорт JSON</button>
+              <label class="btn btn-glass" style="cursor:pointer;">
+                ⬆ Импорт JSON
+                <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
+              </label>
+            </div>
+            <div class="mt-12">
+              <button class="btn btn-danger btn-sm" id="btnResetAll">🗑️ Нулирай всички данни</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">☁️ Облачна синхронизация (Firebase Realtime DB)</div>
+                <div class="card-sub">По желание: синхронизирай данните между телефон и лаптоп</div>
+              </div>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <div class="field">
+                <label>Firebase Realtime Database URL</label>
+                <input type="url" id="setFirebaseUrl" placeholder="https://твоят-проект-default-rtdb.europe-west1.firebasedatabase.app" />
+              </div>
+              <div class="field">
+                <label>Таен ключ / ID на профила</label>
+                <input type="text" id="setSyncKey" placeholder="напр. oqentra-2030-moj-klyuch" />
+              </div>
+              <div class="row">
+                <button class="btn btn-glass btn-sm" id="btnSyncPush">☁️ Качи в облака</button>
+                <button class="btn btn-glass btn-sm" id="btnSyncPull">⬇️ Изтегли от облака</button>
+              </div>
+              <div class="muted" id="syncStatusText">Локален режим (данните се пазят в браузъра).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Отказ от отговорност:</strong> Приложението е създадено за лично финансово планиране и не представлява лицензиран финансов или данъчен съвет. Преди инвестиционно решение провери риска, таксите, данъчното третиране и срока. Не използвай кредит или ливъридж за инвестиции.
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Glass Mobile Dock -->
+  <nav class="mobile-dock" aria-label="Мобилна навигация">
+    <button class="dock-btn active" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      Табло
+    </button>
+    <button class="dock-btn" data-tab="budget">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+      Бюджет
+    </button>
+    <button class="dock-btn" data-tab="income">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      Доходи
+    </button>
+    <button class="dock-btn" data-tab="simulator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Симулатор
+    </button>
+    <button class="dock-btn" data-tab="plan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      План
+    </button>
+    <button class="dock-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Още
+    </button>
+  </nav>
+
+  <!-- Custom Deposit Modal -->
+  <div class="modal-backdrop" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:14px;">
+        <h3 id="modalTitle" style="font-size:1.05rem;">Добави вноска към PLAN 2030</h3>
+        <button class="btn btn-glass btn-sm" id="btnCloseModal">✕</button>
+      </div>
+      <form id="formCustomDeposit" class="stack" style="gap:12px;">
+        <div class="field">
+          <label>Сума в Kč (може и отрицателна за теглене)</label>
+          <input type="number" id="customDepositAmount" placeholder="напр. 5000" required />
+        </div>
+        <div class="field">
+          <label>Бележка</label>
+          <input type="text" id="customDepositNote" placeholder="напр. Месечна вноска Януари" />
+        </div>
+        <button type="submit" class="btn btn-gold">Запази вноската</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Monthly PDF Report Container -->
+  <div class="print-only" id="printReportArea"></div>
+</body>
+</html>

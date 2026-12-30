@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="48%" stop-color="#0E1B38"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="54%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.24"/>
+      <stop offset="42%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peakHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#F7CA57" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#F7CA57" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F7CA57" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBright" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="28%" stop-color="#F8CE62"/>
+      <stop offset="68%" stop-color="#D59624"/>
+      <stop offset="100%" stop-color="#8C5B0D"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE8AE"/>
+      <stop offset="55%" stop-color="#CA9634"/>
+      <stop offset="100%" stop-color="#764F10"/>
+    </linearGradient>
+    <linearGradient id="peakFillMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070C18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="peakFillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8CE62" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#091122" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#C89328" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="42%" stop-color="#F8CE62" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" fill="url(#topGlow)"/>
+
+  <!-- Subtle precision compass rings -->
+  <g opacity="0.07" stroke="#F8CE62" stroke-width="1">
+    <circle cx="256" cy="256" r="176" fill="none"/>
+    <circle cx="256" cy="256" r="214" fill="none" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- Metallic hairline frame (non-maskable) -->
+  <rect x="26" y="26" width="460" height="460" rx="102" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.34"/>
+
+  <g transform="translate(15.36, 15.36) scale(0.940)">
+    <!-- Velvety golden aura behind peaks -->
+    <circle cx="268" cy="224" r="158" fill="url(#peakHalo)"/>
+
+    <!-- Back / Left secondary mountain peak -->
+    <polygon points="88,334 186,184 268,334" fill="url(#peakFillBack)"/>
+    <polygon points="186,196 159,240 185,229 205,242" fill="#FDE6A4" opacity="0.52"/>
+    <path d="M90,334 L186,186 L236,274" fill="none" stroke="url(#goldSoft)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Front / Main OQENTRA mountain peak -->
+    <polygon points="170,334 292,140 416,334" fill="url(#peakFillMain)"/>
+    <!-- Crisp sunlit gold facet cleanly tucked inside peak -->
+    <polygon points="292,152 346,238 312,224 292,248 266,220" fill="url(#goldBright)" opacity="0.95"/>
+    <path d="M170,334 L292,140 L416,334" fill="none" stroke="url(#goldBright)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Ascending golden growth trajectory -->
+    <path d="M84,358 Q232,340 426,278" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="426" cy="278" r="28" fill="url(#dotGlow)"/>
+    <circle cx="426" cy="278" r="9.5" fill="#FFF7DC"/>
+
+    <!-- Summit North Star beacon -->
+    <g transform="translate(292, 96)">
+      <circle cx="0" cy="0" r="44" fill="url(#starGlow)"/>
+      <path d="M0,-24 L5.5,-5.5 L24,0 L5.5,5.5 L0,24 L-5.5,5.5 L-24,0 L-5.5,-5.5 Z" fill="#FFF6D6"/>
+    </g>
+
+    <!-- Minimalist luxury horizon bar -->
+    <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
+  </g>
+</svg>
