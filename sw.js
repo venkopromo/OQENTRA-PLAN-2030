@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oqentra-plan-2030-v2.1';
+const CACHE_NAME = 'oqentra-plan-2030-v3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network-first with index.html offline fallback
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -52,7 +51,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Assets: cache-first with background refresh
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const net = fetch(event.request)
