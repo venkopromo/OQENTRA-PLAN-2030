@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OQENTRA — PLAN 2030",
   "short_name": "PLAN 2030",
-  "description": "OQENTRA PLAN 2030 v4: Пълен личен финансов мениджър в Чехия — Payday Wizard, Safe-to-Spend, Нетна стойност, DIP/DPS, Coast/Barista FIRE, Касички, Бележки/Гаранции, CSV, Google Calendar (.ics) и 3 теми.",
+  "description": "OQENTRA PLAN 2030 v5: Цялостна лична финансова система за Чехия с QR Platba скенер, заплата Бруто→Нето, извънредни часове, Авто-тракер, Наем vs. Имот, Fair Split, No-Spend Heatmap, Аварийна папка, Пътуване, Чешки разговорник и вградено ръководство.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
