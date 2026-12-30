@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070C18" />
+  <meta name="theme-color" content="#070C18" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PLAN 2030" />
-  <meta name="description" content="OQENTRA — PLAN 2030 v3: Личен финансов план за спестяване, касички, сметки, инвестиции, CSV импорт и финансова независимост в Чехия." />
+  <meta name="description" content="OQENTRA — PLAN 2030 v4: Пълен личен финансов мениджър в Чехия — Payday Wizard, Safe-to-Spend, Нетна стойност, DIP/DPS, Coast/Barista FIRE, Касички, Бележки/Гаранции, CSV, Google Calendar (.ics) и 3 теми." />
 
-  <title>OQENTRA — PLAN 2030 v3 | Финансова Независимост</title>
+  <title>OQENTRA — PLAN 2030 v4 | Финансова Независимост</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
@@ -1558,6 +1558,319 @@ body.privacy-mode .chart-box-sm canvas {
   body.privacy-mode .money-val { filter: none !important; }
 }
 
+
+/* ==========================================================================
+   V4 UPGRADES: 3 Themes (Obsidian Gold, Emerald Fintech, Light Daylight),
+   Payday Wizard & Safe-to-Spend, Net Worth, Auditor Insights, Receipts Vault,
+   DIP/DPS Booster, Coast & Barista FIRE, Share PNG Card
+   ========================================================================== */
+
+/* Theme 2: Emerald Fintech */
+html[data-theme="emerald"] {
+  --bg-deep: #04100d;
+  --bg-surface: #071b16;
+  --glass-bg: rgba(9, 31, 25, 0.72);
+  --glass-bg-strong: rgba(10, 36, 29, 0.88);
+  --glass-border: rgba(52, 211, 153, 0.14);
+  --glass-border-hover: rgba(52, 211, 153, 0.42);
+  --gold-100: #d1fae5;
+  --gold-300: #6ee7b7;
+  --gold-400: #34d399;
+  --gold-500: #10b981;
+  --gold-600: #059669;
+  --gold-glow: rgba(16, 185, 129, 0.28);
+  --shadow-gold: 0 12px 32px -10px rgba(16, 185, 129, 0.4);
+}
+html[data-theme="emerald"] .bg-aurora {
+  background: radial-gradient(circle at 50% -10%, #0b3328 0%, #051410 55%, #030b09 100%);
+}
+html[data-theme="emerald"] .orb-1 {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.3), transparent 70%);
+}
+html[data-theme="emerald"] .orb-2 {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 70%);
+}
+html[data-theme="emerald"] .card-gold {
+  background: linear-gradient(145deg, rgba(12, 43, 35, 0.9) 0%, rgba(6, 22, 18, 0.94) 58%, rgba(14, 38, 28, 0.88) 100%);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+html[data-theme="emerald"] .brand-title,
+html[data-theme="emerald"] .hero-amount {
+  background: linear-gradient(115deg, #ffffff 0%, #d1fae5 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="emerald"] .topbar {
+  background: rgba(4, 16, 13, 0.82);
+}
+html[data-theme="emerald"] .mobile-dock {
+  background: rgba(6, 22, 18, 0.92);
+}
+html[data-theme="emerald"] .modal-box {
+  background: #081e18;
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+/* Theme 3: Crisp Daylight (Light Theme) */
+html[data-theme="light"] {
+  --bg-deep: #f1f5f9;
+  --bg-surface: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-bg-strong: rgba(255, 255, 255, 0.98);
+  --glass-border: rgba(15, 23, 42, 0.11);
+  --glass-border-hover: rgba(180, 118, 12, 0.45);
+  --gold-100: #78350f;
+  --gold-300: #b45309;
+  --gold-400: #d97706;
+  --gold-500: #b45309;
+  --gold-600: #92400e;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --emerald-400: #059669;
+  --rose-400: #e11d48;
+  --amber-400: #d97706;
+  --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-gold: 0 10px 24px -10px rgba(217, 119, 6, 0.35);
+}
+html[data-theme="light"] .bg-aurora {
+  background: radial-gradient(circle at 50% -10%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
+}
+html[data-theme="light"] .aurora-orb { opacity: 0.22; }
+html[data-theme="light"] .bg-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+html[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+html[data-theme="light"] .card-gold {
+  background: linear-gradient(145deg, #ffffff 0%, #fffbeb 65%, #fef3c7 100%);
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 16px 38px -18px rgba(180, 83, 9, 0.25);
+}
+html[data-theme="light"] .brand-title {
+  background: linear-gradient(110deg, #0f172a 0%, #b45309 65%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .hero-amount {
+  background: linear-gradient(120deg, #0f172a 0%, #78350f 65%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+}
+html[data-theme="light"] .btn-glass {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+html[data-theme="light"] .btn-glass:hover {
+  background: rgba(15, 23, 42, 0.09);
+}
+html[data-theme="light"] .seg-pill {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .seg-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+}
+html[data-theme="light"] .nav-tab {
+  background: rgba(255, 255, 255, 0.72);
+  color: #475569;
+}
+html[data-theme="light"] .nav-tab.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
+  color: #78350f;
+}
+html[data-theme="light"] .mobile-dock {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+html[data-theme="light"] .dock-btn.active {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+}
+html[data-theme="light"] .kpi-card,
+html[data-theme="light"] .list-item,
+html[data-theme="light"] .fund-card,
+html[data-theme="light"] .kanban-col,
+html[data-theme="light"] .year-card,
+html[data-theme="light"] .rule-item,
+html[data-theme="light"] .scenario-btn,
+html[data-theme="light"] .switch-row,
+html[data-theme="light"] .achieve-item {
+  background: rgba(248, 250, 252, 0.95);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+html[data-theme="light"] .kanban-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+html[data-theme="light"] input[type="text"],
+html[data-theme="light"] input[type="number"],
+html[data-theme="light"] input[type="url"],
+html[data-theme="light"] input[type="password"],
+html[data-theme="light"] input[type="date"],
+html[data-theme="light"] input[type="month"],
+html[data-theme="light"] select {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+html[data-theme="light"] .ring-track,
+html[data-theme="light"] .progress-track {
+  background: rgba(15, 23, 42, 0.09);
+  stroke: rgba(15, 23, 42, 0.09);
+}
+html[data-theme="light"] .ring-pct,
+html[data-theme="light"] .timer-display {
+  color: #92400e;
+  text-shadow: none;
+}
+html[data-theme="light"] .modal-box {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+html[data-theme="light"] .toast {
+  background: #0f172a;
+  color: #fef3c7;
+}
+html[data-theme="light"] .pin-overlay {
+  background: radial-gradient(circle at 50% 20%, #e0f2fe 0%, #f1f5f9 75%);
+}
+html[data-theme="light"] .pin-card {
+  background: #ffffff;
+  color: #0f172a;
+}
+html[data-theme="light"] .pin-key {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .btn-voice {
+  background: rgba(56, 189, 248, 0.16);
+  color: #0369a1;
+}
+html[data-theme="light"] .verdict-box {
+  background: linear-gradient(145deg, #fffbeb, #f8fafc);
+}
+
+/* Safe-to-Spend & Payday Strip */
+.sts-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+}
+@media (min-width: 760px) {
+  .sts-banner { grid-template-columns: 1.3fr 1fr auto; }
+}
+.sts-big {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--emerald-400);
+}
+
+/* Financial Auditor Insights */
+.audit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.032);
+  border-left: 3px solid var(--gold-400);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+html[data-theme="light"] .audit-item {
+  background: #f8fafc;
+}
+.audit-item.ok { border-left-color: var(--emerald-400); }
+.audit-item.warn { border-left-color: var(--amber-400); }
+.audit-item.err { border-left-color: var(--rose-400); }
+.audit-ico { font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
+
+/* Receipt & Warranty Thumbnails */
+.receipt-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(248, 206, 98, 0.35);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.receipt-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Share PNG Preview Canvas */
+.share-preview-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid rgba(248, 206, 98, 0.35);
+  background: #050812;
+  display: block;
+}
+
+/* Theme Swatch Selector */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.theme-card {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.theme-card.active {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 2px rgba(248, 206, 98, 0.22);
+}
+.theme-swatch {
+  height: 22px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
@@ -1677,7 +1990,7 @@ body.privacy-mode .chart-box-sm canvas {
     <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
   </g>
 </svg></div>
-      <div style="font-weight:800; font-size:1.05rem; color:var(--gold-100);">OQENTRA · PLAN 2030</div>
+      <div style="font-weight:800; font-size:1.05rem;">OQENTRA · PLAN 2030</div>
       <div class="muted mt-8" id="pinPromptText">Въведи 4-цифрения PIN код</div>
       <div class="pin-dots" id="pinDots">
         <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
@@ -1812,6 +2125,7 @@ body.privacy-mode .chart-box-sm canvas {
       </div>
 
       <div class="topbar-controls">
+        <button class="icon-pill-btn" id="btnThemeCycle" title="Смяна на темата (Obsidian / Emerald / Светла)">🎨</button>
         <button class="icon-pill-btn" id="btnPrivacyToggle" title="Режим Поверителност (скрива сумите)">👁️</button>
         <button class="icon-pill-btn" id="btnSyncPill" title="Статус на облачната синхронизация">
           <span class="sync-dot" id="headerSyncDot"></span>
@@ -1837,19 +2151,19 @@ body.privacy-mode .chart-box-sm canvas {
   <nav class="desktop-nav" aria-label="Главна навигация">
     <button class="nav-tab active" data-tab="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-      Табло
+      Табло & Одит
     </button>
     <button class="nav-tab" data-tab="budget">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-      Бюджет, Касички & CSV
+      Бюджет, Сметки & Бележки
     </button>
     <button class="nav-tab" data-tab="income">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-      Доходи, ETF & OSVČ
+      Доходи, ETF & DIP/OSVČ
     </button>
     <button class="nav-tab" data-tab="simulator">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      Симулатор & План Б
+      Симулатор & FIRE
     </button>
     <button class="nav-tab" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -1857,15 +2171,38 @@ body.privacy-mode .chart-box-sm canvas {
     </button>
     <button class="nav-tab" data-tab="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Настройки & PIN
+      Настройки & Теми
     </button>
   </nav>
 
   <!-- Main Content -->
   <main class="container">
 
-    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <!-- ==================== TAB 1: DASHBOARD, SAFE-TO-SPEND, NET WORTH & AUDITOR ==================== -->
     <section class="tab-panel active stack" id="tab-dashboard">
+
+      <!-- NEW V4: Safe-to-Spend & Payday Wizard Strip -->
+      <div class="sts-banner">
+        <div>
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--emerald-400);">
+            🟢 Безопасен лимит за харчене (Safe-to-Spend)
+          </div>
+          <div class="sts-big money-val" id="stsWeeklyVal">0 Kč / седм.</div>
+          <div class="muted" id="stsSubText">След спестяване, касички и фиксирани сметки</div>
+        </div>
+        <div class="row" style="gap:16px;">
+          <div>
+            <div class="muted">Дневен лимит</div>
+            <div class="mono text-gold money-val" style="font-size:1.1rem; font-weight:800;" id="stsDailyVal">0 Kč / ден</div>
+          </div>
+          <div>
+            <div class="muted">Свободно / мес.</div>
+            <div class="mono money-val" style="font-size:1.1rem; font-weight:800;" id="stsMonthlyVal">0 Kč</div>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btnOpenPayday">💸 Ден на заплатата</button>
+      </div>
+
       <!-- Luxury Metal Hero Card -->
       <div class="card card-gold">
         <div class="hero-grid">
@@ -1894,6 +2231,7 @@ body.privacy-mode .chart-box-sm canvas {
               <button class="btn btn-glass" id="btnQuickDeposit1k">+ 1 000 Kč</button>
               <button class="btn btn-glass" id="btnOpenDepositModal">Друга сума</button>
               <button class="btn btn-glass btn-sm" id="btnUndoDeposit" title="Отмени последната вноска">↶ Отмени</button>
+              <button class="btn btn-glass btn-sm" id="btnOpenShareCard" title="Сподели картичка без суми">📸 Сподели PNG</button>
             </div>
           </div>
 
@@ -1944,6 +2282,58 @@ body.privacy-mode .chart-box-sm canvas {
         </div>
       </div>
 
+      <!-- NEW V4: Net Worth Overview + Live ECB Rate & Financial Auditor -->
+      <div class="grid-2">
+        <!-- Net Worth -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">💎 Обща нетна стойност (Net Worth)</div>
+              <div class="card-sub" id="ecbRateSubtitle">Курс: 1 € = 25.20 Kč</div>
+            </div>
+            <button class="btn btn-glass btn-sm" id="btnFetchEcbDash">🌐 Авто-курс ЕЦБ</button>
+          </div>
+
+          <div class="between" style="margin-bottom:12px;">
+            <div>
+              <div class="muted">Общо активи − задължения</div>
+              <div class="mono text-gold money-val" style="font-size:1.75rem; font-weight:800;" id="nwTotalVal">0 Kč</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="muted">Във втората валута</div>
+              <div class="mono money-val" style="font-size:1rem; font-weight:700;" id="nwAltCurrVal">0 €</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:8px; margin-bottom:12px;">
+            <div class="field">
+              <label>Текуща сметка / Кеш (Kč)</label>
+              <input type="number" id="nwLiquidCash" min="0" step="500" value="0" />
+            </div>
+            <div class="field">
+              <label>Задължения / Кредити (Kč)</label>
+              <input type="number" id="nwDebt" min="0" step="500" value="0" />
+            </div>
+          </div>
+
+          <div class="chart-box-sm" style="height:185px;">
+            <canvas id="chartNetWorth"></canvas>
+          </div>
+        </div>
+
+        <!-- Financial Auditor -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🤖 Вграден финансов одитор</div>
+              <div class="card-sub">Автоматични изводи и конкретни стъпки от реалните ти данни</div>
+            </div>
+            <span class="badge badge-gold" id="auditScoreBadge">Статус: Анализ</span>
+          </div>
+          <div class="stack" style="gap:9px;" id="auditorInsightsList"></div>
+        </div>
+      </div>
+
       <!-- 48-Month Trajectory Chart + Plan vs Reality -->
       <div class="card">
         <div class="card-header">
@@ -1964,7 +2354,7 @@ body.privacy-mode .chart-box-sm canvas {
         </div>
 
         <!-- Monthly Snapshot Controls -->
-        <div class="mt-16" style="border-top:1px solid rgba(255,255,255,0.07); padding-top:14px;">
+        <div class="mt-16" style="border-top:1px solid var(--glass-border); padding-top:14px;">
           <div class="between" style="margin-bottom:10px;">
             <div>
               <div style="font-size:0.88rem; font-weight:700;">📅 Затваряне на месец (План vs. Реалност)</div>
@@ -1994,7 +2384,7 @@ body.privacy-mode .chart-box-sm canvas {
       </div>
     </section>
 
-    <!-- ==================== TAB 2: BUDGET, SINKING FUNDS, BILLS, IMPULSE & CSV ==================== -->
+    <!-- ==================== TAB 2: BUDGET, SINKING FUNDS, BILLS (.ICS), RECEIPTS, IMPULSE & CSV ==================== -->
     <section class="tab-panel stack" id="tab-budget">
       <div class="grid-2">
         <!-- Affordability Calculator -->
@@ -2054,9 +2444,8 @@ body.privacy-mode .chart-box-sm canvas {
         </div>
       </div>
 
-      <!-- NEW V3: Sinking Funds + Fixed Bills Calendar -->
+      <!-- Sinking Funds + Fixed Bills Calendar (with Google Calendar .ics export!) -->
       <div class="grid-2">
-        <!-- Target Sinking Funds -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -2076,14 +2465,16 @@ body.privacy-mode .chart-box-sm canvas {
           <div class="stack" style="gap:10px;" id="sinkingFundsList"></div>
         </div>
 
-        <!-- Fixed Bills & Annual Obligations Calendar -->
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">🗓️ Фиксирани сметки и годишни плащания</div>
               <div class="card-sub">Наем, ток, интернет, <em>povinné ručení</em>, винетка</div>
             </div>
-            <span class="badge badge-warn money-val" id="billsLockedBadge">Заключени: 0 Kč</span>
+            <div class="row" style="gap:6px;">
+              <span class="badge badge-warn money-val" id="billsLockedBadge">Заключени: 0 Kč</span>
+              <button class="btn btn-glass btn-sm" id="btnExportIcs" title="Изтегли .ics файл за Google / Apple Calendar с напомняния 3 дни преди падежа">📅 Google Calendar (.ics)</button>
+            </div>
           </div>
 
           <form id="formAddBill" class="grid-2" style="gap:8px; margin-bottom:12px;">
@@ -2103,9 +2494,38 @@ body.privacy-mode .chart-box-sm canvas {
         </div>
       </div>
 
-      <!-- NEW V3: Impulse Filter + Local Bank CSV Importer -->
+      <!-- NEW V4: Digital Receipts & Warranties Vault -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧾 Дигитален архив на бележки и гаранции</div>
+            <div class="card-sub">Запази касова бележка (снимка) и следи кога изтича гаранцията на техника, авточасти и ремонти</div>
+          </div>
+          <span class="badge badge-gold" id="warrantiesCountBadge">0 активни гаранции</span>
+        </div>
+
+        <form id="formAddWarranty" class="grid-4" style="gap:8px; margin-bottom:14px;">
+          <input type="text" id="warItem" placeholder="Продукт (напр. Акумулатор / Телефон)" required />
+          <input type="number" id="warPrice" placeholder="Цена (Kč)" min="1" required />
+          <input type="date" id="warDate" required title="Дата на покупка" />
+          <select id="warMonths" title="Срок на гаранция">
+            <option value="12">12 мес. гаранция</option>
+            <option value="24" selected>24 мес. (стандарт ЕС/CZ)</option>
+            <option value="36">36 мес. гаранция</option>
+            <option value="60">60 мес. (5 години)</option>
+          </select>
+          <label class="btn btn-glass btn-sm" style="cursor:pointer; grid-column: span 2;">
+            📷 Прикачи снимка на бележка (<span id="warPhotoLabel">по желание</span>)
+            <input type="file" id="warPhotoInput" accept="image/*" style="display:none;" />
+          </label>
+          <button type="submit" class="btn btn-gold btn-sm" style="grid-column: span 2;">+ Запази в архива</button>
+        </form>
+
+        <div id="warrantiesList"></div>
+      </div>
+
+      <!-- Impulse Filter + Local Bank CSV Importer -->
       <div class="grid-2">
-        <!-- Impulse Purchase Filter -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -2145,7 +2565,6 @@ body.privacy-mode .chart-box-sm canvas {
           </div>
         </div>
 
-        <!-- Local Bank CSV Importer -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -2225,7 +2644,7 @@ body.privacy-mode .chart-box-sm canvas {
       </div>
     </section>
 
-    <!-- ==================== TAB 3: SIDE INCOME, INVESTMENTS & OSVC ==================== -->
+    <!-- ==================== TAB 3: SIDE INCOME, DIP/DPS BOOSTER, OSVC & INVESTMENTS ==================== -->
     <section class="tab-panel stack" id="tab-income">
       <div class="grid-2">
         <!-- Side Income Tracker -->
@@ -2275,7 +2694,7 @@ body.privacy-mode .chart-box-sm canvas {
           <div class="mt-16" id="sideIncomeList"></div>
         </div>
 
-        <!-- Annual Targets & Czech OSVC Tax Guide -->
+        <!-- Annual Targets & NEW V4: Czech DIP / DPS Tax Booster -->
         <div class="stack">
           <div class="card">
             <div class="card-header">
@@ -2287,47 +2706,78 @@ body.privacy-mode .chart-box-sm canvas {
             <div class="stack" style="gap:10px;" id="sideMilestones"></div>
           </div>
 
-          <div class="card">
+          <!-- NEW V4: Czech DIP / DPS Tax Booster -->
+          <div class="card card-gold">
             <div class="card-header">
               <div>
-                <div class="card-title">🇨🇿 Данъчен ориентир Чехия (OSVČ — vedlejší činnost)</div>
-                <div class="card-sub">Приблизителна сметка за паушални разходи при странична дейност</div>
+                <div class="card-title">🇨🇿 Чешки данъчен бустер: DIP / DPS</div>
+                <div class="card-sub">Данъчно облекчение в Чехия до 48 000 Kč/год. (до 7 200 Kč върнат данък)</div>
               </div>
+              <span class="badge badge-ok money-val" id="dipRefundBadge">+0 Kč данък/год.</span>
             </div>
             <div class="grid-2" style="gap:10px;">
               <div class="field">
-                <label>Годишен страничен оборот (Kč)</label>
-                <input type="number" id="osvcRevenue" value="120000" step="10000" min="0" />
+                <label>Твоя месечна вноска в DIP/DPS (Kč)</label>
+                <input type="number" id="dipMonthly" value="2000" min="0" max="10000" step="250" />
               </div>
               <div class="field">
-                <label>Паушални разходи (paušální výdaje)</label>
-                <select id="osvcPausal">
-                  <option value="0.60" selected>60% (свободна дейност / дигитални услуги)</option>
-                  <option value="0.40">40% (авторски права / специфични)</option>
-                  <option value="0.80">80% (занаяти / земеделие)</option>
-                </select>
+                <label>Принос от работодател / мес. (Kč)</label>
+                <input type="number" id="dipEmployer" value="0" min="0" max="10000" step="250" />
               </div>
             </div>
             <div class="grid-2 mt-12" style="gap:10px;">
               <div class="kpi-card">
-                <span class="kpi-label">Данъчна основа (печалба)</span>
-                <span class="kpi-val text-gold money-val" id="osvcProfit">48 000 Kč</span>
-                <span class="kpi-hint">Оборот − паушални разходи</span>
+                <span class="kpi-label">Върнат данък (15%) годишно</span>
+                <span class="kpi-val text-ok money-val" id="dipAnnualRefund">3 600 Kč</span>
+                <span class="kpi-hint money-val" id="dipNetCost">Реален нетен разход: 1 700 Kč/мес.</span>
               </div>
               <div class="kpi-card">
-                <span class="kpi-label">Ориентир данък (15%)</span>
-                <span class="kpi-val money-val" id="osvcTax">7 200 Kč</span>
-                <span class="kpi-hint" id="osvcSocialHint">Под ориентир прага за социални</span>
+                <span class="kpi-label">Ефект за 4 г. (до 2030 при 7%)</span>
+                <span class="kpi-val text-gold money-val" id="dipFourYearVal">0 Kč</span>
+                <span class="kpi-hint money-val" id="dipFreeBonus">Вкл. безплатен данък + работодател</span>
               </div>
             </div>
             <div class="disclaimer-box mt-12">
-              <strong>Важно:</strong> Това е информативен ориентир. Прагът (<em>rozhodná částka</em>) за задължително социално осигуряване при <em>vedlejší činnost</em> се обновява ежегодно в Чехия (около ~111 000–118 000 Kč печалба/год.).
+              <strong>Как работи DIP в Чехия:</strong> При <em>Dlouhodobý investiční produkt</em> (DIP) можеш да приспадаш от данъчната основа до 48 000 Kč годишно (4 000 Kč/мес.), ако спазваш правилото 10 години и възраст 60 г. Работодателят може да добавя до 50 000 Kč/год. без данъци и осигуровки.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- NEW V3: Investment Journal + Czech 3-Year Časový Test -->
+      <!-- OSVC Tax Guide + Investment Journal -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧾 Данъчен ориентир Чехия (OSVČ — vedlejší činnost)</div>
+            <div class="card-sub">Приблизителна сметка за паушални разходи при странична дейност</div>
+          </div>
+        </div>
+        <div class="grid-4" style="gap:10px; align-items:end;">
+          <div class="field">
+            <label>Годишен страничен оборот (Kč)</label>
+            <input type="number" id="osvcRevenue" value="120000" step="10000" min="0" />
+          </div>
+          <div class="field">
+            <label>Паушални разходи</label>
+            <select id="osvcPausal">
+              <option value="0.60" selected>60% (свободна / дигитална)</option>
+              <option value="0.40">40% (авторски права)</option>
+              <option value="0.80">80% (занаяти)</option>
+            </select>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Данъчна основа (печалба)</span>
+            <span class="kpi-val text-gold money-val" id="osvcProfit">48 000 Kč</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Ориентир данък (15%)</span>
+            <span class="kpi-val money-val" id="osvcTax">7 200 Kč</span>
+            <span class="kpi-hint" id="osvcSocialHint">Под ориентир прага</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Investment Journal + Czech 3-Year Časový Test -->
       <div class="card">
         <div class="card-header">
           <div>
@@ -2368,7 +2818,7 @@ body.privacy-mode .chart-box-sm canvas {
       </div>
     </section>
 
-    <!-- ==================== TAB 4: SIMULATOR (WITH INFLATION) & STRESS TEST ==================== -->
+    <!-- ==================== TAB 4: SIMULATOR (INFLATION), COAST/BARISTA FIRE & STRESS TEST ==================== -->
     <section class="tab-panel stack" id="tab-simulator">
       <div class="grid-2">
         <!-- Compound Interest, Inflation & FIRE Simulator -->
@@ -2402,7 +2852,6 @@ body.privacy-mode .chart-box-sm canvas {
               <input type="range" id="simYears" min="4" max="25" step="1" value="10" />
             </div>
 
-            <!-- NEW V3: Inflation Mode Toggle & Slider -->
             <label class="switch-row">
               <span>📉 Реална покупателна способност (отчитай инфлация)</span>
               <input type="checkbox" id="simInflationOn" checked />
@@ -2440,37 +2889,58 @@ body.privacy-mode .chart-box-sm canvas {
             </div>
           </div>
 
-          <!-- Stress Test / Plan B -->
-          <div class="card">
+          <!-- NEW V4: Intermediate FIRE Milestones (Coast FIRE & Barista FIRE) -->
+          <div class="card card-gold">
             <div class="card-header">
               <div>
-                <div class="card-title">🛡️ Стрес-тест и „План Б“ (5-то златно правило)</div>
-                <div class="card-sub">Провери колко издържа резервът ти при неочаквана ситуация</div>
+                <div class="card-title">🏁 Междинни FIRE спирки (Coast FIRE & Barista FIRE)</div>
+                <div class="card-sub">По-близки победи по пътя към пълната свобода</div>
               </div>
             </div>
-
-            <div class="scenario-grid" id="stressScenarios">
-              <button class="scenario-btn active" data-sc="exp20">
-                <strong>📈 +20% по-високи разходи</strong>
-                <span>Инфлация или по-висок наем</span>
-              </button>
-              <button class="scenario-btn" data-sc="nojob2">
-                <strong>⏸️ 2 месеца без заплата</strong>
-                <span>Смяна на работа в Чехия</span>
-              </button>
-              <button class="scenario-btn" data-sc="shock25k">
-                <strong>🔧 Извънреден разход 25 000 Kč</strong>
-                <span>Ремонт на кола / здраве</span>
-              </button>
-              <button class="scenario-btn" data-sc="lowsave">
-                <strong>📉 Временно спестяване 2 000 Kč</strong>
-                <span>Забавен режим без спиране</span>
-              </button>
+            <div class="grid-2" style="gap:10px; margin-bottom:12px;">
+              <div class="field">
+                <label>Текуща възраст (год.)</label>
+                <input type="number" id="fireCurrAge" min="18" max="62" value="40" />
+              </div>
+              <div class="field">
+                <label>Целева възраст за пенсия</label>
+                <input type="number" id="fireRetireAge" min="45" max="75" value="65" />
+              </div>
             </div>
-
-            <div class="kpi-card mt-12" id="stressOutput"></div>
+            <div class="stack" style="gap:11px;" id="fireMilestonesList"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Stress Test / Plan B -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🛡️ Стрес-тест и „План Б“ (5-то златно правило)</div>
+            <div class="card-sub">Провери колко издържа резервът ти при неочаквана ситуация</div>
+          </div>
+        </div>
+
+        <div class="scenario-grid" id="stressScenarios">
+          <button class="scenario-btn active" data-sc="exp20">
+            <strong>📈 +20% по-високи разходи</strong>
+            <span>Инфлация или по-висок наем</span>
+          </button>
+          <button class="scenario-btn" data-sc="nojob2">
+            <strong>⏸️ 2 месеца без заплата</strong>
+            <span>Смяна на работа в Чехия</span>
+          </button>
+          <button class="scenario-btn" data-sc="shock25k">
+            <strong>🔧 Извънреден разход 25 000 Kč</strong>
+            <span>Ремонт на кола / здраве</span>
+          </button>
+          <button class="scenario-btn" data-sc="lowsave">
+            <strong>📉 Временно спестяване 2 000 Kč</strong>
+            <span>Забавен режим без спиране</span>
+          </button>
+        </div>
+
+        <div class="kpi-card mt-12" id="stressOutput"></div>
       </div>
     </section>
 
@@ -2599,8 +3069,32 @@ body.privacy-mode .chart-box-sm canvas {
       </div>
     </section>
 
-    <!-- ==================== TAB 6: SETTINGS, PIN, REALTIME SYNC & PDF ==================== -->
+    <!-- ==================== TAB 6: SETTINGS, 3 THEMES, PIN, REALTIME SYNC & SHARE ==================== -->
     <section class="tab-panel stack" id="tab-settings">
+      <!-- NEW V4: 3-Theme Switcher -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎨 Визия и тема на приложението</div>
+            <div class="card-sub">Превключи между 3 теми според осветеността (дневната тема е перфектна навън)</div>
+          </div>
+        </div>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-card active" data-set-theme="obsidian">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#070c18 55%,#f8ce62);"></div>
+            Obsidian Gold
+          </button>
+          <button class="theme-card" data-set-theme="emerald">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#04100d 55%,#34d399);"></div>
+            Emerald Fintech
+          </button>
+          <button class="theme-card" data-set-theme="light">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#f8fafc 55%,#d97706); border:1px solid #cbd5e1;"></div>
+            Светла дневна
+          </button>
+        </div>
+      </div>
+
       <div class="grid-2">
         <!-- Core Parameters -->
         <div class="card">
@@ -2625,13 +3119,16 @@ body.privacy-mode .chart-box-sm canvas {
             </div>
             <div class="field">
               <label>Валутен курс CZK за 1 EUR</label>
-              <input type="number" id="setEurRate" min="15" max="40" step="0.1" />
+              <div class="row">
+                <input type="number" id="setEurRate" min="15" max="40" step="0.01" style="flex:1;" />
+                <button class="btn btn-glass btn-sm" id="btnFetchEcbSettings" type="button">🌐 Авто ЕЦБ</button>
+              </div>
             </div>
             <button class="btn btn-gold" id="btnSaveSettings">Запази промените</button>
           </div>
         </div>
 
-        <!-- NEW V3: Security, PIN Lock & Privacy -->
+        <!-- Security & Real-Time Firebase Sync -->
         <div class="stack">
           <div class="card">
             <div class="card-header">
@@ -2654,11 +3151,10 @@ body.privacy-mode .chart-box-sm canvas {
             </div>
           </div>
 
-          <!-- Real-Time Firebase Sync -->
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">☁️ Автоматична Firebase синхронизация в реално време</div>
+                <div class="card-title">☁️ Автоматична Firebase синхронизация</div>
                 <div class="card-sub">Синхронизира автоматично телефон ↔ лаптоп (или 2 телефона в Семеен режим)</div>
               </div>
             </div>
@@ -2685,22 +3181,23 @@ body.privacy-mode .chart-box-sm canvas {
         </div>
       </div>
 
-      <!-- Export, PDF Report & Reset -->
+      <!-- Export, Share PNG, PDF Report & Reset -->
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">📄 Месечен PDF отчет и JSON резервно копие</div>
-            <div class="card-sub">Включва резерв, касички, сметки, инвестиции (časový test) и План vs. Реалност</div>
+            <div class="card-title">📄 PDF отчет, Мотивационна PNG картичка и JSON архив</div>
+            <div class="card-sub">Сподели прогреса си без реални суми или запази пълен архив</div>
           </div>
         </div>
         <div class="row">
-          <button class="btn btn-gold" id="btnPrintReport">🖨️ Генерирай PDF отчет</button>
+          <button class="btn btn-gold" id="btnOpenShareSettings">📸 Мотивационна картичка (PNG)</button>
+          <button class="btn btn-glass" id="btnPrintReport">🖨️ PDF отчет</button>
           <button class="btn btn-glass" id="btnExportJson">⬇ Експорт JSON</button>
           <label class="btn btn-glass" style="cursor:pointer;">
             ⬆ Импорт JSON
             <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
           </label>
-          <button class="btn btn-danger btn-sm" id="btnResetAll" style="margin-left:auto;">🗑️ Нулирай всички данни</button>
+          <button class="btn btn-danger btn-sm" id="btnResetAll" style="margin-left:auto;">🗑️ Нулирай данните</button>
         </div>
       </div>
 
@@ -2729,7 +3226,7 @@ body.privacy-mode .chart-box-sm canvas {
     </button>
     <button class="dock-btn" data-tab="simulator">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      Симулатор
+      FIRE
     </button>
     <button class="dock-btn" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2740,6 +3237,64 @@ body.privacy-mode .chart-box-sm canvas {
       Още
     </button>
   </nav>
+
+  <!-- NEW V4: Payday Wizard Modal -->
+  <div class="modal-backdrop" id="paydayModal" role="dialog" aria-modal="true" aria-labelledby="paydayModalTitle">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="between" style="margin-bottom:12px;">
+        <h3 id="paydayModalTitle" style="font-size:1.05rem;">💸 „Ден на заплатата“ — Авто-разпределение</h3>
+        <button class="btn btn-glass btn-sm" id="btnClosePaydayModal">✕</button>
+      </div>
+      <div class="stack" style="gap:11px;">
+        <div class="field">
+          <label>Получена нетна заплата (Kč)</label>
+          <input type="number" id="paydaySalaryInput" min="1000" step="500" />
+        </div>
+        <div class="field" id="paydayPartnerWrap" style="display:none;">
+          <label>Заплата на партньор (Семеен режим, Kč)</label>
+          <input type="number" id="paydayPartnerInput" min="0" step="500" />
+        </div>
+        <label class="switch-row">
+          <span>Автоматично добави <strong id="paydayGoalChkTxt">5 000 Kč</strong> в PLAN 2030</span>
+          <input type="checkbox" id="paydayDoReserve" checked />
+        </label>
+        <label class="switch-row">
+          <span>Автоматично зареди месечната вноска в касичките</span>
+          <input type="checkbox" id="paydayDoFunds" checked />
+        </label>
+        <div class="kpi-card" id="paydayPreviewBox"></div>
+        <button class="btn btn-gold" id="btnExecutePayday">🚀 Разпредели заплатата сега</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW V4: Share Motivational PNG Card Modal (Zero Monetary Amounts!) -->
+  <div class="modal-backdrop" id="shareCardModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-box" style="max-width:430px;">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 id="shareModalTitle" style="font-size:1.02rem;">📸 Мотивационна картичка (без суми)</h3>
+        <button class="btn btn-glass btn-sm" id="btnCloseShareModal">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">100% поверителна — показва само процента напредък, значките и серията, без реални пари.</div>
+      <canvas id="shareCanvas" width="1080" height="1350" style="display:none;"></canvas>
+      <img id="sharePreviewImg" class="share-preview-img" alt="OQENTRA PLAN 2030 Прогрес картичка" />
+      <div class="row mt-12">
+        <button class="btn btn-gold" id="btnDownloadSharePng" style="flex:1;">⬇ Изтегли PNG</button>
+        <button class="btn btn-glass" id="btnNativeSharePng" style="flex:1;">📤 Сподели</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW V4: Receipt Photo Preview Modal -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 id="receiptModalTitle" style="font-size:1rem;">🧾 Касова бележка</h3>
+        <button class="btn btn-glass btn-sm" id="btnCloseReceiptModal">✕</button>
+      </div>
+      <img id="receiptPreviewBig" style="width:100%; max-height:68vh; object-fit:contain; border-radius:12px;" alt="Снимка на касова бележка" />
+    </div>
+  </div>
 
   <!-- Quick-Add FAB Modal (Templates + Voice Input) -->
   <div class="modal-backdrop" id="quickFabModal" role="dialog" aria-modal="true" aria-labelledby="fabModalTitle">
@@ -2806,7 +3361,7 @@ body.privacy-mode .chart-box-sm canvas {
 
   <script>
 /* ==========================================================================
-   OQENTRA — PLAN 2030 v3 | Complete Financial OS (PWA + Offline + Real-Time)
+   OQENTRA — PLAN 2030 v4 | Ultimate Personal Finance OS (PWA + Offline + Live)
    ========================================================================== */
 
 (() => {
@@ -2825,8 +3380,8 @@ body.privacy-mode .chart-box-sm canvas {
     try { window.localStorage.setItem(key, val); } catch { /* memory fallback */ }
   }
 
-  const STORAGE_KEY = 'oqentra_plan_2030_v3';
-  const LEGACY_KEY = 'oqentra_plan_2030_v2';
+  const STORAGE_KEY = 'oqentra_plan_2030_v4';
+  const LEGACY_KEYS = ['oqentra_plan_2030_v3', 'oqentra_plan_2030_v2'];
 
   const DEFAULT_ROADMAP = [
     {
@@ -2864,7 +3419,7 @@ body.privacy-mode .chart-box-sm canvas {
         { id: 't29_1', text: 'Мащабирай дигиталния бизнес (OQENTRA) и продуктовата линия', done: false },
         { id: 't29_2', text: 'Инвестирай редовно и разумно без риск за основните нужди', done: false },
         { id: 't29_3', text: 'Укрепи финансовия резерв и ревизирай годишните разходи', done: false },
-        { id: 't29_4', text: 'Оптимизирай данъците в Чехия (OSVČ / vedlejší činnost)', done: false }
+        { id: 't29_4', text: 'Оптимизирай данъците в Чехия (OSVČ / DIP / vedlejší činnost)', done: false }
       ]
     },
     {
@@ -2883,12 +3438,16 @@ body.privacy-mode .chart-box-sm canvas {
 
   const DEFAULT_STATE = {
     updatedAt: 0,
+    theme: 'obsidian', // 'obsidian' | 'emerald' | 'light'
     currency: 'CZK',
     eurRate: 25.2,
+    eurRateUpdated: '',
     mode: 'personal',
     privacyMode: false,
     pinCode: '',
     saved: 0,
+    liquidCash: 0,
+    debt: 0,
     monthlyGoal: 5000,
     income: 22000,
     partnerIncome: 20000,
@@ -2897,7 +3456,7 @@ body.privacy-mode .chart-box-sm canvas {
     strategy: 'pdf',
     showYieldCurve: true,
     deposits: [],
-    monthlyHistory: [], // [{ month: 1, label: 'Яну 2027', actual: 5500 }]
+    monthlyHistory: [],
     sinkingFunds: [
       { id: 'sf1', name: '🚗 Кола и сервиз', target: 15000, saved: 0, dueDate: '2027-09' },
       { id: 'sf2', name: '💻 Техника за проекти', target: 12000, saved: 0, dueDate: '2027-12' }
@@ -2908,12 +3467,16 @@ body.privacy-mode .chart-box-sm canvas {
       { id: 'b3', name: '🛡️ Застраховка кола (Povinné ručení)', amount: 6000, freq: 'annual', dueDay: 20, paid: false },
       { id: 'b4', name: '🛣️ Чешка винетка (годишна)', amount: 2440, freq: 'annual', dueDay: 1, paid: false }
     ],
-    investments: [], // [{ id, ticker, date, units, buyPrice, currPrice }]
+    warranties: [], // [{ id, item, price, date, months, photoData }]
+    investments: [],
     expenses: [
       { id: 'e1', category: 'Абонаменти', amount: 349, note: 'Стрийминг / облак (провери дали ползваш)', date: 'Пример' },
       { id: 'e2', category: 'Кафе и навън', amount: 420, note: 'Импулсивни покупки през седмицата', date: 'Пример' }
     ],
     sideIncomes: [],
+    dip: { monthly: 2000, employer: 0 },
+    fireCurrAge: 40,
+    fireRetireAge: 65,
     kanban: [
       { id: 'k1', title: 'Настрой автоматичен превод 5 000 Kč в деня на заплатата', tag: 'Финанси', col: 'doing' },
       { id: 'k2', title: 'План за първия OQENTRA дигитален продукт', tag: 'OQENTRA', col: 'todo' },
@@ -2938,9 +3501,10 @@ body.privacy-mode .chart-box-sm canvas {
   };
 
   let state = loadState();
-  let charts = { trajectory: null, allocation: null, expenses: null, simulator: null };
+  let charts = { trajectory: null, netWorth: null, allocation: null, expenses: null, simulator: null };
   let deferredInstallPrompt = null;
   let pendingCsvRows = [];
+  let pendingReceiptPhoto = '';
   let pinBuffer = '';
   let syncDebounceTimer = null;
   let syncPollInterval = null;
@@ -2952,21 +3516,29 @@ body.privacy-mode .chart-box-sm canvas {
   let timerInterval = null;
   let timerRunning = false;
 
-  // ---- State Persistence (with automatic v2 -> v3 migration) ----
+  // ---- State Load / Migrate (v2/v3 -> v4) ----
   function loadState() {
     try {
-      const raw = safeStorageGet(STORAGE_KEY) || safeStorageGet(LEGACY_KEY);
+      let raw = safeStorageGet(STORAGE_KEY);
+      if (!raw) {
+        for (const k of LEGACY_KEYS) {
+          raw = safeStorageGet(k);
+          if (raw) break;
+        }
+      }
       if (!raw) return deepCopy(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
       return {
         ...deepCopy(DEFAULT_STATE),
         ...parsed,
         sim: { ...DEFAULT_STATE.sim, ...(parsed.sim || {}) },
+        dip: { ...DEFAULT_STATE.dip, ...(parsed.dip || {}) },
         roadmap: Array.isArray(parsed.roadmap) && parsed.roadmap.length === 4 ? parsed.roadmap : deepCopy(DEFAULT_ROADMAP),
         streakDays: Array.isArray(parsed.streakDays) && parsed.streakDays.length === 7 ? parsed.streakDays : [false, false, false, false, false, false, false],
         monthlyHistory: Array.isArray(parsed.monthlyHistory) ? parsed.monthlyHistory : [],
         sinkingFunds: Array.isArray(parsed.sinkingFunds) ? parsed.sinkingFunds : deepCopy(DEFAULT_STATE.sinkingFunds),
         fixedBills: Array.isArray(parsed.fixedBills) ? parsed.fixedBills : deepCopy(DEFAULT_STATE.fixedBills),
+        warranties: Array.isArray(parsed.warranties) ? parsed.warranties : [],
         investments: Array.isArray(parsed.investments) ? parsed.investments : []
       };
     } catch {
@@ -2982,7 +3554,7 @@ body.privacy-mode .chart-box-sm canvas {
     }
   }
 
-  // ---- Formatting Helpers ----
+  // ---- Formatting & Helpers ----
   function fmt(czkValue, decimals = 0) {
     const val = state.currency === 'EUR' ? czkValue / (state.eurRate || 25.2) : czkValue;
     const rounded = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
@@ -2991,6 +3563,14 @@ body.privacy-mode .chart-box-sm canvas {
       maximumFractionDigits: decimals
     });
     return state.currency === 'EUR' ? `${numStr} €` : `${numStr} Kč`;
+  }
+
+  function fmtAlt(czkValue) {
+    if (state.currency === 'EUR') {
+      return `${Math.round(czkValue).toLocaleString('bg-BG')} Kč`;
+    }
+    const eur = czkValue / (state.eurRate || 25.2);
+    return `${Math.round(eur).toLocaleString('bg-BG')} €`;
   }
 
   function escapeHtml(str) {
@@ -3009,7 +3589,19 @@ body.privacy-mode .chart-box-sm canvas {
     el._t = setTimeout(() => el.classList.remove('show'), 2900);
   }
 
-  // ---- Computed Core Metrics ----
+  function getChartColors() {
+    const isLight = state.theme === 'light';
+    const isEmerald = state.theme === 'emerald';
+    return {
+      text: isLight ? '#334155' : '#cbd5e1',
+      tick: isLight ? '#475569' : '#94a3b8',
+      grid: isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.05)',
+      donutBorder: isLight ? '#ffffff' : (isEmerald ? '#071b16' : '#0b1121'),
+      accent: isEmerald ? '#34D399' : '#F8CE62'
+    };
+  }
+
+  // ---- Core Computed Metrics ----
   function getEffectiveIncome() {
     return state.mode === 'family' ? (Number(state.income) + Number(state.partnerIncome)) : Number(state.income);
   }
@@ -3025,6 +3617,43 @@ body.privacy-mode .chart-box-sm canvas {
   function getStreakCount() {
     return state.streakDays.filter(Boolean).length;
   }
+  function getInvestmentsValue() {
+    return state.investments.reduce((acc, inv) => acc + Number(inv.units) * Number(inv.currPrice), 0);
+  }
+  function getSinkingSavedTotal() {
+    return state.sinkingFunds.reduce((acc, f) => acc + Number(f.saved || 0), 0);
+  }
+  function monthsUntilYYYYMM(ym) {
+    if (!ym || !ym.includes('-')) return 6;
+    const [y, m] = ym.split('-').map(Number);
+    const now = new Date();
+    const diff = (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1));
+    return Math.max(1, diff);
+  }
+  function getMonthlySinkingNeed() {
+    return state.sinkingFunds.reduce((acc, f) => {
+      const rem = Math.max(0, Number(f.target) - Number(f.saved));
+      return acc + (rem > 0 ? Math.ceil(rem / monthsUntilYYYYMM(f.dueDate)) : 0);
+    }, 0);
+  }
+  function getMonthlyBillsLocked() {
+    return state.fixedBills.reduce((acc, b) => {
+      return acc + (b.freq === 'annual' ? Math.ceil(Number(b.amount) / 12) : Number(b.amount));
+    }, 0);
+  }
+
+  // ---- Theme Switcher (3 Themes) ----
+  function applyThemeUI() {
+    const t = ['obsidian', 'emerald', 'light'].includes(state.theme) ? state.theme : 'obsidian';
+    document.documentElement.setAttribute('data-theme', t);
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) {
+      meta.content = t === 'light' ? '#f1f5f9' : (t === 'emerald' ? '#04100d' : '#070C18');
+    }
+    document.querySelectorAll('#themeGrid .theme-card').forEach((card) => {
+      card.classList.toggle('active', card.dataset.setTheme === t);
+    });
+  }
 
   // ---- Golden Confetti & Chime ----
   function launchConfetti() {
@@ -3032,7 +3661,9 @@ body.privacy-mode .chart-box-sm canvas {
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const colors = ['#F8CE62', '#FFF5D1', '#38BDF8', '#34D399', '#D59624'];
+    const colors = state.theme === 'emerald'
+      ? ['#34D399', '#6EE7B7', '#38BDF8', '#F8CE62', '#10B981']
+      : ['#F8CE62', '#FFF5D1', '#38BDF8', '#34D399', '#D59624'];
     const particles = Array.from({ length: 60 }, () => ({
       x: canvas.width * (0.3 + Math.random() * 0.4),
       y: canvas.height * 0.35,
@@ -3088,24 +3719,19 @@ body.privacy-mode .chart-box-sm canvas {
         osc.start(ctx.currentTime + i * 0.12);
         osc.stop(ctx.currentTime + i * 0.12 + 0.5);
       });
-    } catch { /* audio optional */ }
+    } catch { /* optional */ }
   }
 
   // ---- 48-Month Calculation Helper ----
   function calc48Series(monthlyDeposit, reserveTarget, bankRate = 0.035, invRate = 0.07) {
-    const labels = [];
-    const baseData = [];
-    const yieldData = [];
-    let reserveBal = 0;
-    let invBal = 0;
+    const labels = [], baseData = [], yieldData = [];
+    let reserveBal = 0, invBal = 0;
 
     for (let m = 1; m <= 48; m++) {
       labels.push(`М${m}`);
       baseData.push(m * monthlyDeposit);
-
       if (reserveBal < reserveTarget) {
-        const needed = reserveTarget - reserveBal;
-        const toReserve = Math.min(monthlyDeposit, needed);
+        const toReserve = Math.min(monthlyDeposit, reserveTarget - reserveBal);
         const toInv = monthlyDeposit - toReserve;
         reserveBal = (reserveBal + toReserve) * (1 + bankRate / 12);
         invBal = (invBal + toInv) * (1 + invRate / 12);
@@ -3130,11 +3756,14 @@ body.privacy-mode .chart-box-sm canvas {
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => {
-      if (tabName === 'dashboard') renderTrajectoryChart(getReserveTarget());
+      if (tabName === 'dashboard') {
+        renderTrajectoryChart(getReserveTarget());
+        renderNetWorth();
+      }
       if (tabName === 'budget') renderBudget();
       if (tabName === 'simulator') renderSimulatorAndStress();
       Object.values(charts).forEach((c) => { if (c) c.resize(); });
-    }, 50);
+    }, 55);
   }
 
   // ---- Privacy & PIN Lock ----
@@ -3154,21 +3783,12 @@ body.privacy-mode .chart-box-sm canvas {
   }
 
   function updatePinDots() {
-    const dots = document.querySelectorAll('#pinDots .pin-dot');
-    dots.forEach((d, idx) => d.classList.toggle('filled', idx < pinBuffer.length));
+    document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) => d.classList.toggle('filled', idx < pinBuffer.length));
   }
 
   function handlePinKey(key) {
-    if (key === 'clear') {
-      pinBuffer = '';
-      updatePinDots();
-      return;
-    }
-    if (key === 'back') {
-      pinBuffer = pinBuffer.slice(0, -1);
-      updatePinDots();
-      return;
-    }
+    if (key === 'clear') { pinBuffer = ''; updatePinDots(); return; }
+    if (key === 'back') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
     if (pinBuffer.length >= 4) return;
     pinBuffer += key;
     updatePinDots();
@@ -3180,26 +3800,30 @@ body.privacy-mode .chart-box-sm canvas {
         updatePinDots();
       } else {
         document.getElementById('pinPromptText').textContent = '❌ Грешен PIN. Опитай пак.';
-        setTimeout(() => {
-          pinBuffer = '';
-          updatePinDots();
-        }, 420);
+        setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 420);
       }
     }
   }
 
   // ---- Render All ----
   function renderAll() {
+    applyThemeUI();
     applyPrivacyUI();
     renderHeader();
+    renderSafeToSpend();
     renderDashboard();
+    renderNetWorth();
+    renderFinancialAuditor();
     renderBudget();
     renderSinkingFunds();
     renderFixedBills();
+    renderWarranties();
     updateImpulseCalc();
     renderIncomeAndOSVC();
+    updateDipBooster();
     renderInvestments();
     renderSimulatorAndStress();
+    renderFireMilestones();
     renderPlanAndKanban();
     renderSettings();
   }
@@ -3218,22 +3842,239 @@ body.privacy-mode .chart-box-sm canvas {
   function updateSyncIndicatorUI(status = null) {
     const dot = document.getElementById('headerSyncDot');
     const lbl = document.getElementById('headerSyncLabel');
-    if (status === 'syncing') {
-      dot.className = 'sync-dot syncing';
-      lbl.textContent = 'Синхр...';
-    } else if (status === 'error') {
-      dot.className = 'sync-dot error';
-      lbl.textContent = 'Грешка';
-    } else if (state.autoSync && state.firebaseUrl && state.syncKey) {
-      dot.className = 'sync-dot live';
-      lbl.textContent = 'На живо';
-    } else if (state.firebaseUrl && state.syncKey) {
-      dot.className = 'sync-dot';
-      lbl.textContent = 'Ръчна';
-    } else {
-      dot.className = 'sync-dot';
-      lbl.textContent = 'Локално';
+    if (status === 'syncing') { dot.className = 'sync-dot syncing'; lbl.textContent = 'Синхр...'; }
+    else if (status === 'error') { dot.className = 'sync-dot error'; lbl.textContent = 'Грешка'; }
+    else if (state.autoSync && state.firebaseUrl && state.syncKey) { dot.className = 'sync-dot live'; lbl.textContent = 'На живо'; }
+    else if (state.firebaseUrl && state.syncKey) { dot.className = 'sync-dot'; lbl.textContent = 'Ръчна'; }
+    else { dot.className = 'sync-dot'; lbl.textContent = 'Локално'; }
+  }
+
+  // ---- NEW V4: Safe-to-Spend & Payday Wizard ----
+  function renderSafeToSpend() {
+    const effIncome = getEffectiveIncome();
+    const billsLocked = getMonthlyBillsLocked();
+    const sinkingNeed = getMonthlySinkingNeed();
+    const safeMonthly = effIncome - Number(state.monthlyGoal) - billsLocked - sinkingNeed;
+    const clamped = Math.max(0, safeMonthly);
+    const weekly = clamped / 4.33;
+    const daily = clamped / 30;
+
+    const wkEl = document.getElementById('stsWeeklyVal');
+    wkEl.textContent = `${fmt(weekly)} / седм.`;
+    wkEl.style.color = safeMonthly < 0 ? 'var(--rose-400)' : 'var(--emerald-400)';
+
+    document.getElementById('stsDailyVal').textContent = `${fmt(daily)} / ден`;
+    document.getElementById('stsMonthlyVal').textContent = fmt(safeMonthly);
+    document.getElementById('stsSubText').textContent = safeMonthly < 0
+      ? `⚠️ Надвишаваш дохода с ${fmt(Math.abs(safeMonthly))} — намали временно касички или вноска.`
+      : `Доход ${fmt(effIncome)} − спестяване ${fmt(state.monthlyGoal)} − сметки ${fmt(billsLocked)} − касички ${fmt(sinkingNeed)}`;
+  }
+
+  function updatePaydayPreview() {
+    const sal = Number(document.getElementById('paydaySalaryInput').value || 0);
+    const part = state.mode === 'family' ? Number(document.getElementById('paydayPartnerInput').value || 0) : 0;
+    const totalIn = sal + part;
+    const doRes = document.getElementById('paydayDoReserve').checked;
+    const doFunds = document.getElementById('paydayDoFunds').checked;
+
+    const toRes = doRes ? Number(state.monthlyGoal) : 0;
+    const toFunds = doFunds ? getMonthlySinkingNeed() : 0;
+    const bills = getMonthlyBillsLocked();
+    const leftSafe = totalIn - toRes - toFunds - bills;
+
+    document.getElementById('paydayGoalChkTxt').textContent = fmt(state.monthlyGoal);
+    document.getElementById('paydayPreviewBox').innerHTML = `
+      <div class="between" style="font-size:0.82rem;"><span>Общо получено:</span><strong class="mono">${fmt(totalIn)}</strong></div>
+      <div class="between" style="font-size:0.82rem;"><span>→ Към PLAN 2030 резерв:</span><strong class="mono text-gold">-${fmt(toRes)}</strong></div>
+      <div class="between" style="font-size:0.82rem;"><span>→ Към целеви касички:</span><strong class="mono">-${fmt(toFunds)}</strong></div>
+      <div class="between" style="font-size:0.82rem;"><span>→ Заключени сметки:</span><strong class="mono">-${fmt(bills)}</strong></div>
+      <div class="between mt-8" style="border-top:1px solid var(--glass-border); padding-top:8px; font-size:0.88rem;">
+        <span>Свободно за харчене (Safe-to-Spend):</span>
+        <strong class="mono ${leftSafe >= 0 ? 'text-ok' : 'text-err'}">${fmt(leftSafe)} (${fmt(Math.max(0, leftSafe) / 4.33)}/седм.)</strong>
+      </div>`;
+  }
+
+  // ---- NEW V4: Net Worth & Live ECB Rate ----
+  function renderNetWorth() {
+    const resVal = Math.max(0, Number(state.saved));
+    const fundsVal = getSinkingSavedTotal();
+    const etfVal = getInvestmentsValue();
+    const cashVal = Math.max(0, Number(state.liquidCash || 0));
+    const debtVal = Math.max(0, Number(state.debt || 0));
+    const netWorth = resVal + fundsVal + etfVal + cashVal - debtVal;
+
+    document.getElementById('nwLiquidCash').value = cashVal;
+    document.getElementById('nwDebt').value = debtVal;
+    document.getElementById('nwTotalVal').textContent = fmt(netWorth);
+    document.getElementById('nwAltCurrVal').textContent = fmtAlt(netWorth);
+
+    const rateTxt = state.eurRateUpdated
+      ? `Курс ЕЦБ (${state.eurRateUpdated}): 1 € = ${Number(state.eurRate).toFixed(2)} Kč`
+      : `Курс: 1 € = ${Number(state.eurRate).toFixed(2)} Kč`;
+    document.getElementById('ecbRateSubtitle').textContent = rateTxt;
+
+    if (typeof Chart !== 'undefined') {
+      const cc = getChartColors();
+      const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+      const parts = [
+        { lbl: 'Резерв / Plan 2030', val: resVal, col: cc.accent },
+        { lbl: 'Касички', val: fundsVal, col: '#38BDF8' },
+        { lbl: 'ETF Портфейл', val: etfVal, col: '#34D399' },
+        { lbl: 'Кеш / Сметки', val: cashVal, col: '#A78BFA' }
+      ].filter((p) => p.val > 0);
+
+      const ctx = document.getElementById('chartNetWorth').getContext('2d');
+      if (charts.netWorth) charts.netWorth.destroy();
+      charts.netWorth = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: parts.length ? parts.map((p) => p.lbl) : ['Започни с първа вноска'],
+          datasets: [{
+            data: parts.length ? parts.map((p) => Math.round(p.val * mult)) : [1],
+            backgroundColor: parts.length ? parts.map((p) => p.col) : ['rgba(148,163,184,0.2)'],
+            borderColor: cc.donutBorder,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'right', labels: { color: cc.text, font: { size: 11 }, boxWidth: 12 } }
+          }
+        }
+      });
     }
+  }
+
+  async function fetchEcbRate() {
+    showToast('🌐 Изтегляне на актуалния курс от ЕЦБ...');
+    try {
+      const res = await fetch('https://api.frankfurter.app/latest?from=EUR&to=CZK');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const rate = data && data.rates && Number(data.rates.CZK);
+      if (!rate || isNaN(rate)) throw new Error('Невалиден отговор');
+      state.eurRate = Number(rate.toFixed(2));
+      state.eurRateUpdated = data.date || new Date().toISOString().slice(0, 10);
+      saveState();
+      renderAll();
+      showToast(`✅ Курсът е обновен: 1 € = ${state.eurRate} Kč (${state.eurRateUpdated})`);
+    } catch {
+      showToast('⚠️ Няма връзка с ЕЦБ в момента. Можеш да въведеш курса ръчно в Настройки.');
+    }
+  }
+
+  // ---- NEW V4: Built-In Financial Auditor ----
+  function renderFinancialAuditor() {
+    const insights = [];
+    const reserveTarget = getReserveTarget();
+    const goal48 = getGoal48();
+    const remaining = Math.max(0, goal48 - state.saved);
+
+    // 1. +500 Kč accelerator calculation
+    if (remaining > 0 && state.monthlyGoal > 0) {
+      const curMonths = Math.ceil(remaining / state.monthlyGoal);
+      const fastMonths = Math.ceil(remaining / (state.monthlyGoal + 500));
+      const savedMonths = Math.max(0, curMonths - fastMonths);
+      if (savedMonths > 0) {
+        insights.push({
+          cls: 'ok',
+          ico: '⚡',
+          text: `Ако увеличиш вноската само с <strong>+${fmt(500)}/мес.</strong>, ще стигнеш целта от <span class="money-val">${fmt(goal48)}</span> с <strong>${savedMonths} месеца по-рано</strong>.`
+        });
+      }
+    }
+
+    // 2. Top expense category & leak check
+    const byCat = {};
+    let leakSum = 0;
+    state.expenses.forEach((e) => {
+      byCat[e.category] = (byCat[e.category] || 0) + Number(e.amount);
+      if (e.category === 'Абонаменти' || e.category === 'Кафе и навън') leakSum += Number(e.amount);
+    });
+    const topCat = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
+    if (leakSum >= 350) {
+      insights.push({
+        cls: 'warn',
+        ico: '💧',
+        text: `Абонаментите и кафето ти са <strong class="money-val">${fmt(leakSum)}</strong>. Свиването им с 300–500 Kč веднага финансира част от целите ти.`
+      });
+    } else if (topCat) {
+      insights.push({
+        cls: 'ok',
+        ico: '📊',
+        text: `Най-голямото ти перо сред записаните разходи е <strong>${escapeHtml(topCat[0])}</strong> (<span class="money-val">${fmt(topCat[1])}</span>).`
+      });
+    }
+
+    // 3. Unpaid fixed bills / annual bills warning
+    const unpaidBills = state.fixedBills.filter((b) => !b.paid);
+    const annualBillsTotal = state.fixedBills.filter((b) => b.freq === 'annual').reduce((a, b) => a + Number(b.amount), 0);
+    if (annualBillsTotal > 0 && getSinkingSavedTotal() < annualBillsTotal * 0.25) {
+      insights.push({
+        cls: 'warn',
+        ico: '🗓️',
+        text: `Имаш годишни сметки за <strong class="money-val">${fmt(annualBillsTotal)}</strong> (застраховка/винетка). Заделяй по <strong class="money-val">${fmt(Math.ceil(annualBillsTotal / 12))}/мес.</strong>, за да не те изненадат.`
+      });
+    } else if (unpaidBills.length > 0) {
+      insights.push({
+        cls: 'warn',
+        ico: '📌',
+        text: `Имаш <strong>${unpaidBills.length} неотметнати фиксирани сметки</strong> този месец. Провери календара в таб „Бюджет“.`
+      });
+    }
+
+    // 4. Expiring warranties or Reserve stage
+    const now = Date.now();
+    const expiringWar = state.warranties.filter((w) => {
+      const exp = new Date(w.date + 'T00:00:00');
+      exp.setMonth(exp.getMonth() + Number(w.months));
+      const days = Math.ceil((exp.getTime() - now) / 86400000);
+      return days >= 0 && days <= 60;
+    });
+    if (expiringWar.length > 0) {
+      insights.push({
+        cls: 'err',
+        ico: '🧾',
+        text: `Внимание: <strong>${expiringWar.length} гаранция(и)</strong> изтичат до 60 дни (${escapeHtml(expiringWar[0].item)}).`
+      });
+    } else if (state.saved < reserveTarget) {
+      const pct = Math.round((state.saved / Math.max(1, reserveTarget)) * 100);
+      insights.push({
+        cls: 'ok',
+        ico: '🛡️',
+        text: `Етап 1 (авариен резерв): на <strong>${pct}%</strong> си от пълния 6-месечен щит. Дръж парите на чешка спестовна сметка (<em>spořicí účet</em>).`
+      });
+    } else {
+      insights.push({
+        cls: 'ok',
+        ico: '🚀',
+        text: `6-месечният ти резерв е запълнен! Време е да ползваш чешкия <strong>DIP бустер</strong> и ETF инвестиции за сложна лихва.`
+      });
+    }
+
+    // Score badge
+    const effIncome = getEffectiveIncome();
+    const safeM = effIncome - state.monthlyGoal - getMonthlyBillsLocked() - getMonthlySinkingNeed();
+    const scoreBadge = document.getElementById('auditScoreBadge');
+    if (safeM < 0) {
+      scoreBadge.className = 'badge badge-err';
+      scoreBadge.textContent = 'Нужна корекция';
+    } else if (state.saved >= reserveTarget) {
+      scoreBadge.className = 'badge badge-ok';
+      scoreBadge.textContent = 'Отлична форма';
+    } else {
+      scoreBadge.className = 'badge badge-gold';
+      scoreBadge.textContent = 'По график';
+    }
+
+    document.getElementById('auditorInsightsList').innerHTML = insights.slice(0, 4).map((ins) => `
+      <div class="audit-item ${ins.cls}">
+        <span class="audit-ico">${ins.ico}</span>
+        <div>${ins.text}</div>
+      </div>`).join('');
   }
 
   // ---- TAB 1: DASHBOARD & PLAN VS REALITY ----
@@ -3246,18 +4087,13 @@ body.privacy-mode .chart-box-sm canvas {
     const pctReserve = reserveTarget > 0 ? Math.min(100, (saved / reserveTarget) * 100) : 0;
 
     const stageEl = document.getElementById('heroStageLabel');
-    if (saved >= goal48) {
-      stageEl.textContent = `🏆 ЦЕЛТА 2030 Е ПОСТИГНАТА (${fmt(goal48)})`;
-    } else if (saved >= reserveTarget) {
-      stageEl.textContent = `ЕТАП 2 · КАПИТАЛ И ИНВЕСТИЦИИ (РЕЗЕРВЪТ Е ЗАЩИТЕН)`;
-    } else {
-      stageEl.textContent = `ЕТАП 1 · АВАРИЕН РЕЗЕРВ (0 → ${fmt(reserveTarget)})`;
-    }
+    if (saved >= goal48) stageEl.textContent = `🏆 ЦЕЛТА 2030 Е ПОСТИГНАТА (${fmt(goal48)})`;
+    else if (saved >= reserveTarget) stageEl.textContent = `ЕТАП 2 · КАПИТАЛ И ИНВЕСТИЦИИ (РЕЗЕРВЪТ Е ЗАЩИТЕН)`;
+    else stageEl.textContent = `ЕТАП 1 · АВАРИЕН РЕЗЕРВ (0 → ${fmt(reserveTarget)})`;
 
     document.getElementById('heroSaved').textContent = fmt(saved);
     document.getElementById('heroTarget').textContent = fmt(goal48);
     document.getElementById('heroRemaining').textContent = fmt(remaining);
-
     document.getElementById('reserveProgressText').textContent = `${fmt(Math.min(saved, reserveTarget))} / ${fmt(reserveTarget)} (${Math.round(pctReserve)}%)`;
     document.getElementById('reserveBar').style.width = `${pctReserve}%`;
 
@@ -3268,7 +4104,6 @@ body.privacy-mode .chart-box-sm canvas {
     const offset = circ - (pctTotal / 100) * circ;
     document.getElementById('heroRingFill').style.strokeDashoffset = offset.toFixed(2);
     document.getElementById('heroRingPct').textContent = `${Math.round(pctTotal)}%`;
-
     document.getElementById('streakBadge').textContent = `🔥 Серия: ${getStreakCount()} / 7 дни`;
 
     const monthsLeft = state.monthlyGoal > 0 ? Math.ceil(remaining / state.monthlyGoal) : 0;
@@ -3285,7 +4120,7 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('kpiSideCoverage').textContent = `${Math.round(sidePct)}% от разходите`;
 
     const fireTarget = state.expense * 12 * 25;
-    const firePct = fireTarget > 0 ? (saved / fireTarget) * 100 : 0;
+    const firePct = fireTarget > 0 ? ((saved + getInvestmentsValue()) / fireTarget) * 100 : 0;
     document.getElementById('kpiFireTarget').textContent = fmt(fireTarget);
     document.getElementById('kpiFirePct').textContent = `${firePct.toFixed(2)}% постигнато`;
 
@@ -3317,16 +4152,9 @@ body.privacy-mode .chart-box-sm canvas {
       const latest = sorted[sorted.length - 1];
       const planned = latest.month * state.monthlyGoal;
       const diff = latest.actual - planned;
-      if (diff > 0) {
-        badge.className = 'badge badge-ok money-val';
-        badge.textContent = `М${latest.month}: +${fmt(diff)} пред графика`;
-      } else if (diff < 0) {
-        badge.className = 'badge badge-err money-val';
-        badge.textContent = `М${latest.month}: ${fmt(diff)} изоставане`;
-      } else {
-        badge.className = 'badge badge-gold';
-        badge.textContent = `М${latest.month}: Точно по план!`;
-      }
+      if (diff > 0) { badge.className = 'badge badge-ok money-val'; badge.textContent = `М${latest.month}: +${fmt(diff)} пред графика`; }
+      else if (diff < 0) { badge.className = 'badge badge-err money-val'; badge.textContent = `М${latest.month}: ${fmt(diff)} изоставане`; }
+      else { badge.className = 'badge badge-gold'; badge.textContent = `М${latest.month}: Точно по план!`; }
     } else {
       badge.className = 'badge badge-gold';
       badge.textContent = 'Запиши Месец 1 за сравнение';
@@ -3339,7 +4167,6 @@ body.privacy-mode .chart-box-sm canvas {
       listEl.innerHTML = sorted.slice(-6).reverse().map((h) => {
         const planned = h.month * state.monthlyGoal;
         const diff = h.actual - planned;
-        const cls = diff >= 0 ? 'text-ok' : 'text-err';
         return `
           <div class="list-item">
             <div>
@@ -3348,7 +4175,7 @@ body.privacy-mode .chart-box-sm canvas {
             </div>
             <div class="row">
               <span class="mono text-gold money-val">${fmt(h.actual)}</span>
-              <span class="mono ${cls} money-val" style="font-size:0.76rem;">(${diff >= 0 ? '+' : ''}${fmt(diff)})</span>
+              <span class="mono ${diff >= 0 ? 'text-ok' : 'text-err'} money-val" style="font-size:0.76rem;">(${diff >= 0 ? '+' : ''}${fmt(diff)})</span>
               <button class="btn btn-danger btn-sm" data-del-snap="${h.month}">✕</button>
             </div>
           </div>`;
@@ -3358,6 +4185,7 @@ body.privacy-mode .chart-box-sm canvas {
 
   function renderTrajectoryChart(reserveTarget) {
     if (typeof Chart === 'undefined') return;
+    const cc = getChartColors();
     const ctx = document.getElementById('chartTrajectory').getContext('2d');
     const { labels, baseData, yieldData } = calc48Series(state.monthlyGoal, reserveTarget, 0.035, 0.07);
     const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
@@ -3380,8 +4208,8 @@ body.privacy-mode .chart-box-sm canvas {
       datasets.push({
         label: 'С лихва (3.5% / 7%)',
         data: yieldData.map((v) => Math.round(v * mult)),
-        borderColor: '#F8CE62',
-        backgroundColor: 'rgba(248, 206, 98, 0.08)',
+        borderColor: cc.accent,
+        backgroundColor: state.theme === 'emerald' ? 'rgba(52,211,153,0.1)' : 'rgba(248,206,98,0.1)',
         fill: true,
         tension: 0.3,
         borderWidth: 2.2,
@@ -3389,25 +4217,21 @@ body.privacy-mode .chart-box-sm canvas {
       });
     }
 
-    // Plan vs Reality actual series
     if (state.monthlyHistory.length > 0) {
       const actualArr = new Array(48).fill(null);
       state.monthlyHistory.forEach((h) => {
-        if (h.month >= 1 && h.month <= 48) {
-          actualArr[h.month - 1] = Math.round(Number(h.actual) * mult);
-        }
+        if (h.month >= 1 && h.month <= 48) actualArr[h.month - 1] = Math.round(Number(h.actual) * mult);
       });
       datasets.push({
         label: 'Реалност (Затворени месеци)',
         data: actualArr,
-        borderColor: '#34D399',
-        backgroundColor: '#34D399',
+        borderColor: '#10B981',
+        backgroundColor: '#10B981',
         fill: false,
         spanGaps: true,
         tension: 0.2,
         borderWidth: 3.2,
-        pointRadius: 5,
-        pointHoverRadius: 7
+        pointRadius: 5
       });
     }
 
@@ -3420,30 +4244,24 @@ body.privacy-mode .chart-box-sm canvas {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { labels: { color: '#cbd5e1', font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          legend: { labels: { color: cc.text, font: { family: 'Plus Jakarta Sans', size: 11 } } },
           tooltip: {
-            backgroundColor: '#0b1224',
-            borderColor: 'rgba(248,206,98,0.4)',
-            borderWidth: 1,
             callbacks: {
               label: (c) => c.parsed.y === null ? '' : `${c.dataset.label}: ${Number(c.parsed.y).toLocaleString('bg-BG')} ${unit}`
             }
           }
         },
         scales: {
-          x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8', maxTicksLimit: 9 } },
-          y: {
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#94a3b8', callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}` }
-          }
+          x: { grid: { color: cc.grid }, ticks: { color: cc.tick, maxTicksLimit: 9 } },
+          y: { grid: { color: cc.grid }, ticks: { color: cc.tick, callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}` } }
         }
       }
     });
   }
 
-  function renderAchievements(saved, reserveTarget, goal48, sideTotal) {
+  function getBadgesList(saved, reserveTarget, goal48, sideTotal) {
     const halfReserve = state.expense * 3;
-    const badges = [
+    return [
       { ico: '🚀', name: 'Първа крачка', desc: 'Първа записана вноска', ok: saved > 0 },
       { ico: '💎', name: 'Първи 10 000 Kč', desc: 'Начален импулс', ok: saved >= 10000 },
       { ico: '🛡️', name: '3-месечен щит', desc: `Резерв ≥ ${fmt(halfReserve)}`, ok: saved >= halfReserve },
@@ -3453,7 +4271,10 @@ body.privacy-mode .chart-box-sm canvas {
       { ico: '🔥', name: 'Желязна седмица', desc: '7/7 дни дневна рутина', ok: getStreakCount() >= 7 },
       { ico: '👑', name: 'PLAN 2030 Покорен', desc: `Цел ${fmt(goal48)}`, ok: saved >= goal48 }
     ];
+  }
 
+  function renderAchievements(saved, reserveTarget, goal48, sideTotal) {
+    const badges = getBadgesList(saved, reserveTarget, goal48, sideTotal);
     const unlocked = badges.filter((b) => b.ok).length;
     document.getElementById('badgesCount').textContent = `${unlocked} / ${badges.length} отключени`;
     document.getElementById('achievementsGrid').innerHTML = badges
@@ -3462,11 +4283,10 @@ body.privacy-mode .chart-box-sm canvas {
           <div class="achieve-ico">${b.ico}</div>
           <div class="achieve-name">${b.name}</div>
           <div class="achieve-desc">${b.desc}</div>
-        </div>
-      `).join('');
+        </div>`).join('');
   }
 
-  // ---- TAB 2: BUDGET, SINKING FUNDS, BILLS, IMPULSE, CSV ----
+  // ---- TAB 2: BUDGET, SINKING FUNDS, BILLS (.ICS), WARRANTIES, IMPULSE, CSV ----
   function renderBudget() {
     document.getElementById('partnerIncomeWrap').style.display = state.mode === 'family' ? 'flex' : 'none';
     document.getElementById('rngIncome').value = state.income;
@@ -3488,22 +4308,20 @@ body.privacy-mode .chart-box-sm canvas {
     const badge = document.getElementById('affordStatus');
     const advice = document.getElementById('affordAdvice');
     if (freeCash < 0) {
-      badge.className = 'badge badge-err';
-      badge.textContent = 'Над бюджета';
+      badge.className = 'badge badge-err'; badge.textContent = 'Над бюджета';
       advice.textContent = `Недостиг от ${fmt(Math.abs(freeCash))}. Намали временно вноската до ${fmt(Math.max(0, effIncome - state.expense))} — никога не ползвай кредит.`;
     } else if (freeCash < 1500) {
-      badge.className = 'badge badge-warn';
-      badge.textContent = 'Тънък буфер';
-      advice.textContent = 'Планът е изпълним, но буферът е малък. Провери „течовете“ или CSV извлечението за още 300–500 Kč въздух.';
+      badge.className = 'badge badge-warn'; badge.textContent = 'Тънък буфер';
+      advice.textContent = 'Планът е изпълним, но буферът е малък. Провери „течовете“ или CSV извлечението.';
     } else {
-      badge.className = 'badge badge-ok';
-      badge.textContent = 'Здравословен баланс';
+      badge.className = 'badge badge-ok'; badge.textContent = 'Здравословен баланс';
       advice.textContent = `Чудесно! Доходът ти (${fmt(effIncome)}) покрива спокойно разходите, спестяването и оставя буфер.`;
     }
 
     document.getElementById('btnStratPdf').classList.toggle('active', state.strategy === 'pdf');
     document.getElementById('btnStrat702010').classList.toggle('active', state.strategy === '702010');
 
+    const cc = getChartColors();
     const reserveTarget = getReserveTarget();
     let allocLabels, allocVals, allocColors, summaryHtml;
 
@@ -3511,7 +4329,7 @@ body.privacy-mode .chart-box-sm canvas {
       if (state.saved < reserveTarget) {
         allocLabels = ['Авариен резерв (100% до 90 000 Kč)'];
         allocVals = [state.monthlyGoal];
-        allocColors = ['#F8CE62'];
+        allocColors = [cc.accent];
         summaryHtml = `<strong>Стратегия от PDF:</strong> Първите 18 месеца 100% (${fmt(state.monthlyGoal)}) отиват в авариен резерв. След ${fmt(reserveTarget)} вноската преминава към инвестиции.`;
       } else {
         allocLabels = ['Инвестиции / Дългосрочен капитал (75%)', 'Бизнес & Умения OQENTRA (25%)'];
@@ -3522,7 +4340,7 @@ body.privacy-mode .chart-box-sm canvas {
     } else {
       allocLabels = ['Аварийни спестявания (70%)', 'Умения и бизнес (20%)', 'Инвестиции (10%)'];
       allocVals = [state.monthlyGoal * 0.7, state.monthlyGoal * 0.2, state.monthlyGoal * 0.1];
-      allocColors = ['#38BDF8', '#34D399', '#F8CE62'];
+      allocColors = ['#38BDF8', '#34D399', cc.accent];
       summaryHtml = `<strong>Модел 70/20/10:</strong> ${fmt(allocVals[0])} резерв · ${fmt(allocVals[1])} умения/OQENTRA · ${fmt(allocVals[2])} инвестиции.`;
     }
     document.getElementById('allocSummary').innerHTML = summaryHtml;
@@ -3535,23 +4353,12 @@ body.privacy-mode .chart-box-sm canvas {
         type: 'doughnut',
         data: {
           labels: allocLabels,
-          datasets: [{
-            data: allocVals.map((v) => Math.round(v * mult)),
-            backgroundColor: allocColors,
-            borderColor: '#0b1121',
-            borderWidth: 3
-          }]
+          datasets: [{ data: allocVals.map((v) => Math.round(v * mult)), backgroundColor: allocColors, borderColor: cc.donutBorder, borderWidth: 3 }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
-          plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: cc.text, font: { size: 11 } } } } }
       });
     }
 
-    // Expense list
     const expContainer = document.getElementById('expenseList');
     if (state.expenses.length === 0) {
       expContainer.innerHTML = '<div class="muted">Няма записани разходи за месеца.</div>';
@@ -3566,8 +4373,7 @@ body.privacy-mode .chart-box-sm canvas {
             <span class="mono text-gold money-val">${fmt(e.amount)}</span>
             <button class="btn btn-danger btn-sm" data-del-exp="${e.id}">✕</button>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     const byCat = {};
@@ -3577,11 +4383,9 @@ body.privacy-mode .chart-box-sm canvas {
       if (e.category === 'Абонаменти' || e.category === 'Кафе и навън') leakSum += Number(e.amount);
     });
     const leakEl = document.getElementById('leakAlertText');
-    if (leakSum > 0) {
-      leakEl.innerHTML = `Открити потенциални „течове“ (абонаменти/кафе): <strong class="text-gold money-val">${fmt(leakSum)}</strong> — цел за свиване: 300–500 Kč.`;
-    } else {
-      leakEl.textContent = 'Няма засечени „течове“ в абонаменти и кафе.';
-    }
+    leakEl.innerHTML = leakSum > 0
+      ? `Открити потенциални „течове“ (абонаменти/кафе): <strong class="text-gold money-val">${fmt(leakSum)}</strong> — цел за свиване: 300–500 Kč.`
+      : 'Няма засечени „течове“ в абонаменти и кафе.';
 
     if (typeof Chart !== 'undefined') {
       const catLabels = Object.keys(byCat);
@@ -3595,43 +4399,26 @@ body.privacy-mode .chart-box-sm canvas {
           labels: catLabels.length ? catLabels : ['Няма данни'],
           datasets: [{
             data: catVals.length ? catVals : [1],
-            backgroundColor: catVals.length ? ['#38BDF8', '#34D399', '#A78BFA', '#F8CE62', '#FB7185', '#94A3B8'] : ['rgba(255,255,255,0.08)'],
-            borderColor: '#0b1121',
+            backgroundColor: catVals.length ? ['#38BDF8', '#34D399', '#A78BFA', '#F8CE62', '#FB7185', '#94A3B8'] : ['rgba(148,163,184,0.2)'],
+            borderColor: cc.donutBorder,
             borderWidth: 3
           }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '62%',
-          plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { color: cc.text, font: { size: 11 } } } } }
       });
     }
 
     const depEl = document.getElementById('depositHistoryList');
-    if (state.deposits.length === 0) {
-      depEl.innerHTML = '<div class="muted">Все още нямаш записани вноски.</div>';
-    } else {
-      depEl.innerHTML = state.deposits.slice(0, 6).map((d) => `
-        <div class="list-item">
-          <div>
-            <div style="font-size:0.82rem; font-weight:600;">${escapeHtml(d.note || 'Вноска към PLAN 2030')}</div>
-            <div class="muted">${escapeHtml(d.date)}</div>
-          </div>
-          <span class="mono money-val ${d.amount >= 0 ? 'text-ok' : 'text-err'}">${d.amount >= 0 ? '+' : ''}${fmt(d.amount)}</span>
-        </div>
-      `).join('');
-    }
-  }
-
-  // ---- NEW V3: Sinking Funds ----
-  function monthsUntilYYYYMM(ym) {
-    if (!ym || !ym.includes('-')) return 6;
-    const [y, m] = ym.split('-').map(Number);
-    const now = new Date();
-    const diff = (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1));
-    return Math.max(1, diff);
+    depEl.innerHTML = state.deposits.length === 0
+      ? '<div class="muted">Все още нямаш записани вноски.</div>'
+      : state.deposits.slice(0, 6).map((d) => `
+          <div class="list-item">
+            <div>
+              <div style="font-size:0.82rem; font-weight:600;">${escapeHtml(d.note || 'Вноска към PLAN 2030')}</div>
+              <div class="muted">${escapeHtml(d.date)}</div>
+            </div>
+            <span class="mono money-val ${d.amount >= 0 ? 'text-ok' : 'text-err'}">${d.amount >= 0 ? '+' : ''}${fmt(d.amount)}</span>
+          </div>`).join('');
   }
 
   function renderSinkingFunds() {
@@ -3673,7 +4460,6 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('sinkingMonthlyTotal').textContent = `Нужни: ${fmt(totalMonthlyNeeded)}/мес.`;
   }
 
-  // ---- NEW V3: Fixed Bills & Annual Obligations ----
   function renderFixedBills() {
     const todayDay = new Date().getDate();
     let lockedMonthly = 0;
@@ -3685,7 +4471,6 @@ body.privacy-mode .chart-box-sm canvas {
       listEl.innerHTML = state.fixedBills.map((b) => {
         const monthlyEq = b.freq === 'annual' ? Math.ceil(Number(b.amount) / 12) : Number(b.amount);
         lockedMonthly += monthlyEq;
-
         let daysDiff = Number(b.dueDay) - todayDay;
         if (daysDiff < 0) daysDiff += 30;
         const dueLabel = b.freq === 'annual'
@@ -3711,7 +4496,124 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('billsLockedBadge').textContent = `Заключени: ${fmt(lockedMonthly)}/мес.`;
   }
 
-  // ---- NEW V3: Impulse Purchase Filter ----
+  // ---- NEW V4: Export Bills to Google Calendar (.ics with 3-day VALARM!) ----
+  function exportBillsToIcs() {
+    if (!state.fixedBills.length) return showToast('Няма сметки за експорт.');
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const dtStamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//OQENTRA//PLAN 2030 v4//BG',
+      'CALSCALE:GREGORIAN',
+      'X-WR-CALNAME:OQENTRA PLAN 2030 — Сметки'
+    ];
+
+    state.fixedBills.forEach((b, idx) => {
+      const targetYear = now.getFullYear();
+      let targetMonth = now.getMonth() + 1;
+      const day = Math.min(28, Math.max(1, Number(b.dueDay || 15)));
+      if (day < now.getDate()) {
+        targetMonth++;
+      }
+      const startDt = new Date(targetYear, targetMonth - 1, day);
+      const ymd = `${startDt.getFullYear()}${pad(startDt.getMonth() + 1)}${pad(startDt.getDate())}`;
+      const rrule = b.freq === 'annual' ? 'FREQ=YEARLY' : 'FREQ=MONTHLY';
+      const cleanName = String(b.name).replace(/[,;\n\r]/g, ' ');
+
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:oqentra-bill-${b.id}-${idx}@plan2030`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART;VALUE=DATE:${ymd}`,
+        `RRULE:${rrule}`,
+        `SUMMARY:${cleanName} (${b.amount} Kč)`,
+        `DESCRIPTION:OQENTRA PLAN 2030 — Падеж на фиксирана сметка: ${cleanName}, сума ${b.amount} Kč.`,
+        'BEGIN:VALARM',
+        'TRIGGER:-P3D',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Напомняне (след 3 дни): ${cleanName} (${b.amount} Kč)`,
+        'END:VALARM',
+        'END:VEVENT'
+      );
+    });
+
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'oqentra-plan-2030-smetki.ics';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('📅 Файлът .ics е изтеглен — отвори го на телефона, за да влезе в Google Calendar!');
+  }
+
+  // ---- NEW V4: Digital Receipts & Warranties Vault ----
+  function compressReceiptImage(file, callback) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 680;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        callback(c.toDataURL('image/jpeg', 0.68));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderWarranties() {
+    const listEl = document.getElementById('warrantiesList');
+    const now = Date.now();
+    let activeCount = 0;
+
+    if (!state.warranties.length) {
+      listEl.innerHTML = '<div class="muted">Все още нямаш запазени бележки и гаранции. Добави техника, авточасти или инструменти със снимка на касовата бележка.</div>';
+    } else {
+      listEl.innerHTML = state.warranties.map((w) => {
+        const exp = new Date(w.date + 'T00:00:00');
+        exp.setMonth(exp.getMonth() + Number(w.months));
+        const daysLeft = Math.ceil((exp.getTime() - now) / 86400000);
+        const expStr = exp.toISOString().slice(0, 10);
+        if (daysLeft >= 0) activeCount++;
+
+        let statusBadge = `<span class="badge badge-ok">✓ Още ${daysLeft} дни (до ${expStr})</span>`;
+        if (daysLeft < 0) statusBadge = `<span class="badge badge-err">Изтекла (${expStr})</span>`;
+        else if (daysLeft <= 60) statusBadge = `<span class="badge badge-warn">⚠️ Изтича след ${daysLeft} дни!</span>`;
+
+        const thumbHtml = w.photoData
+          ? `<img src="${w.photoData}" class="receipt-thumb" data-view-war="${w.id}" alt="Бележка" title="Кликни за голям преглед" />`
+          : `<div class="receipt-placeholder" title="Без снимка">🧾</div>`;
+
+        return `
+          <div class="list-item">
+            <div class="row" style="flex:1; flex-wrap:nowrap;">
+              ${thumbHtml}
+              <div>
+                <div style="font-weight:700; font-size:0.86rem;">${escapeHtml(w.item)} · <span class="mono text-gold money-val">${fmt(w.price)}</span></div>
+                <div class="muted">Купено: ${escapeHtml(w.date)} (${w.months} мес.)</div>
+                <div style="margin-top:4px;">${statusBadge}</div>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" data-del-war="${w.id}">✕</button>
+          </div>`;
+      }).join('');
+    }
+    document.getElementById('warrantiesCountBadge').textContent = `${activeCount} активни гаранции`;
+  }
+
+  // ---- Impulse Purchase Filter ----
   function updateImpulseCalc() {
     const price = Math.max(0, Number(document.getElementById('impPrice').value || 0));
     const customRate = Number(document.getElementById('impHourlyRate').value || 0);
@@ -3719,7 +4621,6 @@ body.privacy-mode .chart-box-sm canvas {
     const rate = customRate > 0 ? customRate : autoRate;
 
     document.getElementById('impRateLabel').textContent = `${fmt(rate)} / ч.`;
-
     const hours = rate > 0 ? (price / rate) : 0;
     const dailySaving = state.monthlyGoal / 30;
     const daysDelayed = dailySaving > 0 ? Math.round(price / dailySaving) : 0;
@@ -3728,16 +4629,12 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('impDaysOut').textContent = `+${daysDelayed} дни`;
 
     const hintEl = document.getElementById('impHintOut');
-    if (hours >= 24) {
-      hintEl.textContent = `Това са цели ${(hours / 8).toFixed(1)} работни дни! Изчакай 48 часа преди да решиш — или я пропусни и я прати в резерва.`;
-    } else if (hours >= 8) {
-      hintEl.textContent = `Повече от 1 цял работен ден труд. Заслужава ли си да отложиш PLAN 2030 с ${daysDelayed} дни?`;
-    } else {
-      hintEl.textContent = `Ако я пропуснеш днес, печелиш ${daysDelayed} дни аванс към финансовата свобода.`;
-    }
+    if (hours >= 24) hintEl.textContent = `Това са цели ${(hours / 8).toFixed(1)} работни дни! Изчакай 48 часа преди да решиш.`;
+    else if (hours >= 8) hintEl.textContent = `Повече от 1 цял работен ден труд. Заслужава ли си да отложиш PLAN 2030 с ${daysDelayed} дни?`;
+    else hintEl.textContent = `Ако я пропуснеш днес, печелиш ${daysDelayed} дни аванс към финансовата свобода.`;
   }
 
-  // ---- NEW V3: Local Bank CSV Importer ----
+  // ---- Local Bank CSV Importer ----
   function categorizeMerchant(desc) {
     const s = (desc || '').toLowerCase();
     if (/lidl|kaufland|albert|billa|penny|tesco|globus|rohl|potravin|makro|храна/.test(s)) return { cat: 'Храна', sub: false };
@@ -3755,8 +4652,7 @@ body.privacy-mode .chart-box-sm canvas {
 
     function splitRow(line) {
       const out = [];
-      let cur = '';
-      let inQ = false;
+      let cur = '', inQ = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
         if (ch === '"') { inQ = !inQ; continue; }
@@ -3771,7 +4667,6 @@ body.privacy-mode .chart-box-sm canvas {
     let amtIdx = headers.findIndex((h) => /částk|castk|amount|suma|сума|hodnot|objem/.test(h));
     let descIdx = headers.findIndex((h) => /popis|název|nazev|merchant|description|protistran|zpráva|описание|търговец/.test(h));
     let dateIdx = headers.findIndex((h) => /datum|date|дата/.test(h));
-
     if (amtIdx === -1) amtIdx = headers.length - 1;
     if (descIdx === -1) descIdx = Math.min(1, headers.length - 1);
     if (dateIdx === -1) dateIdx = 0;
@@ -3783,9 +4678,7 @@ body.privacy-mode .chart-box-sm canvas {
       const rawAmt = (cols[amtIdx] || '').replace(/\s+/g, '').replace(/Kč|CZK|EUR|€/gi, '').replace(',', '.');
       const num = parseFloat(rawAmt);
       if (isNaN(num) || num === 0) continue;
-      // Treat negative numbers as expenses; if file only has positive expenses, accept them too
-      const isExpense = num < 0 || !rawText.includes('-');
-      if (!isExpense) continue;
+      if (!(num < 0 || !rawText.includes('-'))) continue;
       const amount = Math.round(Math.abs(num));
       const desc = cols[descIdx] || 'Банково плащане';
       const date = cols[dateIdx] || new Date().toLocaleDateString('bg-BG');
@@ -3798,18 +4691,10 @@ body.privacy-mode .chart-box-sm canvas {
   function renderCsvPreview() {
     const area = document.getElementById('csvPreviewArea');
     const commitBtn = document.getElementById('btnCommitCsv');
-    const countBadge = document.getElementById('csvCountBadge');
+    if (!pendingCsvRows.length) { commitBtn.style.display = 'none'; area.innerHTML = ''; return; }
 
-    if (!pendingCsvRows.length) {
-      commitBtn.style.display = 'none';
-      area.innerHTML = '';
-      return;
-    }
-
-    const selCount = pendingCsvRows.filter((r) => r.selected).length;
-    countBadge.textContent = selCount;
+    document.getElementById('csvCountBadge').textContent = pendingCsvRows.filter((r) => r.selected).length;
     commitBtn.style.display = 'inline-flex';
-
     area.innerHTML = `
       <div style="max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
         ${pendingCsvRows.map((r, idx) => `
@@ -3822,37 +4707,32 @@ body.privacy-mode .chart-box-sm canvas {
               </div>
             </label>
             <span class="mono text-gold money-val">${fmt(r.amount)}</span>
-          </div>
-        `).join('')}
+          </div>`).join('')}
       </div>`;
   }
 
-  // ---- TAB 3: SIDE INCOME, OSVC & INVESTMENTS (ČASOVÝ TEST) ----
+  // ---- TAB 3: SIDE INCOME, DIP/DPS BOOSTER, OSVC & INVESTMENTS ----
   function renderIncomeAndOSVC() {
     const total = getSideIncomeTotal();
     document.getElementById('sideIncomeTotalBadge').textContent = `${fmt(total)} / мес.`;
-
     const covPct = state.expense > 0 ? Math.min(100, (total / state.expense) * 100) : 0;
     document.getElementById('sideCoveragePct').textContent = `${Math.round(covPct)}%`;
     document.getElementById('sideCoverageBar').style.width = `${covPct}%`;
 
     const listEl = document.getElementById('sideIncomeList');
-    if (state.sideIncomes.length === 0) {
-      listEl.innerHTML = '<div class="muted">Добави първия си страничен доход (OQENTRA, YouTube, AI, фрийланс).</div>';
-    } else {
-      listEl.innerHTML = state.sideIncomes.map((item) => `
-        <div class="list-item">
-          <div>
-            <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(item.source)}</div>
-            <div class="muted">${escapeHtml(item.note || 'Месечен приход')}</div>
-          </div>
-          <div class="row">
-            <span class="mono text-ok money-val">+${fmt(item.amount)}</span>
-            <button class="btn btn-danger btn-sm" data-del-inc="${item.id}">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
+    listEl.innerHTML = state.sideIncomes.length === 0
+      ? '<div class="muted">Добави първия си страничен доход (OQENTRA, YouTube, AI, фрийланс).</div>'
+      : state.sideIncomes.map((item) => `
+          <div class="list-item">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(item.source)}</div>
+              <div class="muted">${escapeHtml(item.note || 'Месечен приход')}</div>
+            </div>
+            <div class="row">
+              <span class="mono text-ok money-val">+${fmt(item.amount)}</span>
+              <button class="btn btn-danger btn-sm" data-del-inc="${item.id}">✕</button>
+            </div>
+          </div>`).join('');
 
     const milestones = [
       { year: '2027 (Основа)', target: 2000, range: '1 000 – 3 000 Kč / мес.' },
@@ -3875,6 +4755,32 @@ body.privacy-mode .chart-box-sm canvas {
     updateOSVC();
   }
 
+  // ---- NEW V4: Czech DIP / DPS Tax Booster ----
+  function updateDipBooster() {
+    document.getElementById('dipMonthly').value = state.dip.monthly;
+    document.getElementById('dipEmployer').value = state.dip.employer;
+
+    const monthlySelf = Math.max(0, Number(state.dip.monthly || 0));
+    const monthlyEmp = Math.max(0, Number(state.dip.employer || 0));
+    const annualSelf = monthlySelf * 12;
+    const deductible = Math.min(48000, annualSelf);
+    const annualRefund = Math.round(deductible * 0.15);
+    const netMonthly = Math.max(0, monthlySelf - annualRefund / 12);
+
+    // 4-year compound at 7% with self + employer + reinvested annual tax refund
+    let bal = 0;
+    for (let m = 1; m <= 48; m++) {
+      bal = (bal + monthlySelf + monthlyEmp + (annualRefund / 12)) * (1 + 0.07 / 12);
+    }
+    const freeBonus4y = (annualRefund * 4) + (monthlyEmp * 48);
+
+    document.getElementById('dipRefundBadge').textContent = `+${fmt(annualRefund)} данък/год.`;
+    document.getElementById('dipAnnualRefund').textContent = fmt(annualRefund);
+    document.getElementById('dipNetCost').textContent = `Реален нетен разход: ${fmt(netMonthly)}/мес.`;
+    document.getElementById('dipFourYearVal').textContent = fmt(bal);
+    document.getElementById('dipFreeBonus').textContent = `От тях ${fmt(freeBonus4y)} „безплатен“ бонус (данък + работодател)`;
+  }
+
   function updateOSVC() {
     const rev = Number(document.getElementById('osvcRevenue').value || 0);
     const pausal = Number(document.getElementById('osvcPausal').value || 0.6);
@@ -3886,23 +4792,21 @@ body.privacy-mode .chart-box-sm canvas {
     const threshold = 117000;
     const hint = document.getElementById('osvcSocialHint');
     if (profit <= threshold) {
-      hint.textContent = `Под ориентир прага (~${fmt(threshold)}) за задълж. социални`;
+      hint.textContent = `Под ориентир прага (~${fmt(threshold)})`;
       hint.className = 'kpi-hint text-ok';
     } else {
-      hint.textContent = `Над ориентир прага (~${fmt(threshold)}) — предвиди социални`;
+      hint.textContent = `Над прага (~${fmt(threshold)}) — предвиди социални`;
       hint.className = 'kpi-hint text-gold';
     }
   }
 
-  // ---- NEW V3: Investment Journal + Czech 3-Year Časový Test ----
   function renderInvestments() {
     const tbody = document.getElementById('investmentsTableBody');
-    let totalInvested = 0;
-    let totalCurrent = 0;
+    let totalInvested = 0, totalCurrent = 0;
     const nowMs = Date.now();
 
     if (!state.investments.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center; padding:18px;">Няма записани инвестиции. Когато запълниш резерва, запиши първия си ETF (напр. VWCE), за да следиш 3-годишния <em>časový test</em> в Чехия.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center; padding:18px;">Няма записани инвестиции. Запиши първия си ETF (напр. VWCE), за да следиш 3-годишния <em>časový test</em> в Чехия.</td></tr>';
     } else {
       tbody.innerHTML = state.investments.map((inv) => {
         const cost = Number(inv.units) * Number(inv.buyPrice);
@@ -3912,11 +4816,10 @@ body.privacy-mode .chart-box-sm canvas {
         totalInvested += cost;
         totalCurrent += val;
 
-        // Czech 3-year time test (1096 days from purchase date)
         const buyDate = new Date(inv.date + 'T00:00:00');
         const exemptDate = new Date(buyDate);
         exemptDate.setFullYear(exemptDate.getFullYear() + 3);
-        const daysLeft = Math.ceil((exemptDate.getTime() - nowMs) / (1000 * 60 * 60 * 24));
+        const daysLeft = Math.ceil((exemptDate.getTime() - nowMs) / 86400000);
         const taxHtml = daysLeft <= 0
           ? '<span class="badge badge-ok">✅ Освободено (3+ г.)</span>'
           : `<span class="badge badge-warn">⏳ Още ${daysLeft} дни</span>`;
@@ -3950,7 +4853,7 @@ body.privacy-mode .chart-box-sm canvas {
     pnlBadge.textContent = `P&L: ${totalPnl >= 0 ? '+' : ''}${fmt(totalPnl)} (${totalPnlPct >= 0 ? '+' : ''}${totalPnlPct.toFixed(1)}%)`;
   }
 
-  // ---- TAB 4: SIMULATOR (WITH INFLATION) & STRESS TEST ----
+  // ---- TAB 4: SIMULATOR, COAST FIRE & BARISTA FIRE, STRESS TEST ----
   function renderSimulatorAndStress() {
     const s = state.sim;
     document.getElementById('simDeposit').value = s.deposit;
@@ -3976,13 +4879,10 @@ body.privacy-mode .chart-box-sm canvas {
     const infRate = s.inflationOn ? (Number(s.inflationRate) / 100) : 0;
 
     let resBal = Math.min(state.saved, reserveTarget);
-    let invBal = Math.max(0, state.saved - reserveTarget);
-    let plainBal = state.saved;
+    let invBal = Math.max(0, state.saved - reserveTarget) + getInvestmentsValue();
+    let plainBal = state.saved + getInvestmentsValue();
 
-    const labels = [];
-    const plainSeries = [];
-    const compSeries = [];
-    const realSeries = [];
+    const labels = [], plainSeries = [], compSeries = [], realSeries = [];
     let fireMonth = null;
 
     for (let m = 1; m <= totalMonths; m++) {
@@ -4002,8 +4902,7 @@ body.privacy-mode .chart-box-sm canvas {
 
       const tot = resBal + invBal;
       const realTot = tot / Math.pow(1 + infRate, m / 12);
-      const fireCheckVal = s.inflationOn ? realTot : tot;
-      if (fireMonth === null && fireCheckVal >= fireTarget) fireMonth = m;
+      if (fireMonth === null && (s.inflationOn ? realTot : tot) >= fireTarget) fireMonth = m;
 
       if (m % 12 === 0) {
         labels.push(`Год. ${m / 12}`);
@@ -4023,36 +4922,22 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('simRealTotal').textContent = fmt(finalReal);
     document.getElementById('simPassiveMonthly').textContent = `Рента 4% (${s.inflationOn ? 'днешни пари' : 'номинално'}): ${fmt(passiveMonthly)} / мес.`;
     document.getElementById('simYearsToFire').textContent = fireMonth
-      ? `🎯 Достигаш FIRE (${fmt(fireTarget)}) за ${(fireMonth / 12).toFixed(1)} г.!`
-      : `За FIRE (${fmt(fireTarget)}) увеличи хоризонта или страничния доход`;
+      ? `🎯 Достигаш пълно FIRE (${fmt(fireTarget)}) за ${(fireMonth / 12).toFixed(1)} г.!`
+      : `За пълно FIRE (${fmt(fireTarget)}) увеличи хоризонта или страничния доход`;
 
     if (typeof Chart !== 'undefined') {
+      const cc = getChartColors();
       const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
       const unit = state.currency === 'EUR' ? '€' : 'Kč';
       const ctxSim = document.getElementById('chartSimulator').getContext('2d');
       if (charts.simulator) charts.simulator.destroy();
 
       const ds = [
-        {
-          label: 'Само вноски (0%)',
-          data: plainSeries.map((v) => Math.round(v * mult)),
-          backgroundColor: 'rgba(56, 189, 248, 0.4)',
-          borderRadius: 6
-        },
-        {
-          label: 'Номинален капитал',
-          data: compSeries.map((v) => Math.round(v * mult)),
-          backgroundColor: 'rgba(248, 206, 98, 0.85)',
-          borderRadius: 6
-        }
+        { label: 'Само вноски (0%)', data: plainSeries.map((v) => Math.round(v * mult)), backgroundColor: 'rgba(56,189,248,0.45)', borderRadius: 6 },
+        { label: 'Номинален капитал', data: compSeries.map((v) => Math.round(v * mult)), backgroundColor: state.theme === 'emerald' ? 'rgba(52,211,153,0.85)' : 'rgba(248,206,98,0.85)', borderRadius: 6 }
       ];
       if (s.inflationOn) {
-        ds.push({
-          label: `Реална стойност (${s.inflationRate}% инфл.)`,
-          data: realSeries.map((v) => Math.round(v * mult)),
-          backgroundColor: 'rgba(52, 211, 153, 0.78)',
-          borderRadius: 6
-        });
+        ds.push({ label: `Реална стойност (${s.inflationRate}% инфл.)`, data: realSeries.map((v) => Math.round(v * mult)), backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 6 });
       }
 
       charts.simulator = new Chart(ctxSim, {
@@ -4061,19 +4946,69 @@ body.privacy-mode .chart-box-sm canvas {
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: cc.text, font: { size: 11 } } } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-            y: {
-              grid: { color: 'rgba(255,255,255,0.05)' },
-              ticks: { color: '#94a3b8', callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}` }
-            }
+            x: { grid: { display: false }, ticks: { color: cc.tick } },
+            y: { grid: { color: cc.grid }, ticks: { color: cc.tick, callback: (v) => `${Number(v).toLocaleString('bg-BG')} ${unit}` } }
           }
         }
       });
     }
 
+    renderFireMilestones();
     renderStressOutput();
+  }
+
+  // ---- NEW V4: Intermediate FIRE Milestones (Coast FIRE & Barista FIRE) ----
+  function renderFireMilestones() {
+    document.getElementById('fireCurrAge').value = state.fireCurrAge;
+    document.getElementById('fireRetireAge').value = state.fireRetireAge;
+
+    const currAge = Number(state.fireCurrAge || 40);
+    const retireAge = Math.max(currAge + 1, Number(state.fireRetireAge || 65));
+    const yearsToGrow = retireAge - currAge;
+
+    const fireTarget = state.expense * 12 * 25;
+    const realRate = Math.max(0.015, (Number(state.sim.invRate) - (state.sim.inflationOn ? Number(state.sim.inflationRate) : 0)) / 100);
+    const coastFireTarget = Math.round(fireTarget / Math.pow(1 + realRate, yearsToGrow));
+
+    const currentCapital = state.saved + getInvestmentsValue();
+    const coastPct = Math.min(100, Math.round((currentCapital / Math.max(1, coastFireTarget)) * 100));
+
+    const passive4m = (currentCapital * 0.04) / 12;
+    const sideTotal = getSideIncomeTotal();
+    const baristaCombined = sideTotal + passive4m;
+    const barista50Target = state.expense * 0.5;
+    const barista50Pct = Math.min(100, Math.round((baristaCombined / Math.max(1, barista50Target)) * 100));
+    const barista100Pct = Math.min(100, Math.round((baristaCombined / Math.max(1, state.expense)) * 100));
+
+    document.getElementById('fireMilestonesList').innerHTML = `
+      <div>
+        <div class="between" style="margin-bottom:4px;">
+          <span style="font-size:0.84rem; font-weight:700;">⛵ Coast FIRE (пенсия на ${retireAge} г. без нови вноски)</span>
+          <span class="mono text-gold">${coastPct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill gold" style="width:${coastPct}%"></div></div>
+        <div class="muted mt-8">Нужен капитал днес: <strong class="money-val">${fmt(coastFireTarget)}</strong> (при ${(realRate * 100).toFixed(1)}% реална доходност за ${yearsToGrow} г.)</div>
+      </div>
+
+      <div>
+        <div class="between" style="margin-bottom:4px;">
+          <span style="font-size:0.84rem; font-weight:700;">☕ Barista FIRE 50% (Страничен доход + 4% покриват половината сметки)</span>
+          <span class="mono text-ok">${barista50Pct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill emerald" style="width:${barista50Pct}%"></div></div>
+        <div class="muted mt-8">Текущо: <strong class="money-val">${fmt(baristaCombined)}/мес.</strong> от цел <strong class="money-val">${fmt(barista50Target)}/мес.</strong></div>
+      </div>
+
+      <div>
+        <div class="between" style="margin-bottom:4px;">
+          <span style="font-size:0.84rem; font-weight:700;">🏝️ Barista FIRE 100% (Пълна свобода от основната заплата)</span>
+          <span class="mono text-ok">${barista100Pct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill emerald" style="width:${barista100Pct}%"></div></div>
+        <div class="muted mt-8">Текущо: <strong class="money-val">${fmt(baristaCombined)}/мес.</strong> от цел <strong class="money-val">${fmt(state.expense)}/мес.</strong></div>
+      </div>`;
   }
 
   function renderStressOutput() {
@@ -4093,7 +5028,7 @@ body.privacy-mode .chart-box-sm canvas {
       const safeSave = Math.max(0, Math.min(state.monthlyGoal, newFree - 1000));
       title = `Нови разходи: ${fmt(newExp)} / мес.`;
       badge = newFree >= state.monthlyGoal ? '✅ Устойчив' : '⚠️ Временна корекция';
-      body = `При +20% разходи ти остават <span class="money-val">${fmt(Math.max(0, newFree))}</span> над разходите. Безопасна временна вноска: <strong class="text-gold money-val">${fmt(safeSave)} / мес.</strong>`;
+      body = `При +20% разходи ти остават <span class="money-val">${fmt(Math.max(0, newFree))}</span>. Безопасна временна вноска: <strong class="text-gold money-val">${fmt(safeSave)} / мес.</strong>`;
     } else if (state.stressScenario === 'nojob2') {
       const needed = exp * 2;
       const runway = exp > 0 ? saved / exp : 0;
@@ -4129,8 +5064,7 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('streakDays').innerHTML = dayLabels.map((lbl, idx) => `
       <button class="day-pill ${state.streakDays[idx] ? 'done' : ''}" data-day="${idx}">
         ${lbl}<br/>${state.streakDays[idx] ? '✓' : '·'}
-      </button>
-    `).join('');
+      </button>`).join('');
     document.getElementById('focusTotalMins').textContent = `${state.focusMinutes} мин. фокус`;
 
     const cols = { todo: [], doing: [], done: [] };
@@ -4179,8 +5113,7 @@ body.privacy-mode .chart-box-sm canvas {
               <label class="check-row ${t.done ? 'done' : ''}">
                 <input type="checkbox" data-rm="${yi}:${ti}" ${t.done ? 'checked' : ''} />
                 <span>${escapeHtml(t.text)}</span>
-              </label>
-            `).join('')}
+              </label>`).join('')}
           </div>
         </div>`;
     }).join('');
@@ -4235,10 +5168,8 @@ body.privacy-mode .chart-box-sm canvas {
     timerRunning = true;
     document.getElementById('timerPhaseBadge').textContent = 'В процес...';
     timerInterval = setInterval(() => {
-      if (timerLeftSec > 0) {
-        timerLeftSec--;
-        updateTimerDisplay();
-      } else {
+      if (timerLeftSec > 0) { timerLeftSec--; updateTimerDisplay(); }
+      else {
         pauseTimer();
         const completedMin = Math.round(timerTotalSec / 60);
         state.focusMinutes += completedMin;
@@ -4255,6 +5186,144 @@ body.privacy-mode .chart-box-sm canvas {
     timerRunning = false;
     clearInterval(timerInterval);
     document.getElementById('timerPhaseBadge').textContent = 'Пауза';
+  }
+
+  // ---- NEW V4: Motivational Share PNG Card (100% Privacy-Safe, Zero Money Values!) ----
+  function generateSharePng() {
+    const canvas = document.getElementById('shareCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1350;
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    if (state.theme === 'emerald') {
+      bg.addColorStop(0, '#04120e');
+      bg.addColorStop(0.5, '#0b2920');
+      bg.addColorStop(1, '#030b08');
+    } else {
+      bg.addColorStop(0, '#050914');
+      bg.addColorStop(0.5, '#0e1b38');
+      bg.addColorStop(1, '#060a14');
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const accent = state.theme === 'emerald' ? '#34D399' : '#F8CE62';
+    const accentLight = state.theme === 'emerald' ? '#D1FAE5' : '#FFF5D1';
+
+    // Top radial aura
+    const glow = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 480);
+    glow.addColorStop(0, state.theme === 'emerald' ? 'rgba(52,211,153,0.22)' : 'rgba(248,206,98,0.22)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer luxury border
+    ctx.strokeStyle = state.theme === 'emerald' ? 'rgba(52,211,153,0.38)' : 'rgba(248,206,98,0.38)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(44, 44, W - 88, H - 88, 48);
+    ctx.stroke();
+
+    // OQENTRA Mountain Emblem (drawn crisply in vector)
+    ctx.save();
+    ctx.translate(W / 2 - 90, 105);
+    ctx.scale(0.36, 0.36);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(90, 334); ctx.lineTo(186, 186); ctx.lineTo(236, 274);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(170, 334); ctx.lineTo(292, 140); ctx.lineTo(416, 334);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(84, 358); ctx.quadraticCurveTo(232, 340, 426, 278);
+    ctx.stroke();
+    ctx.restore();
+
+    // Title
+    ctx.fillStyle = accentLight;
+    ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('OQENTRA · PLAN 2030', W / 2, 310);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('ПЪТЯТ КЪМ ФИНАНСОВА НЕЗАВИСИМОСТ', W / 2, 360);
+
+    // Big Progress Ring
+    const goal48 = getGoal48();
+    const reserveTarget = getReserveTarget();
+    const pct = Math.min(100, Math.round((state.saved / Math.max(1, goal48)) * 100));
+    const resPct = Math.min(100, Math.round((state.saved / Math.max(1, reserveTarget)) * 100));
+
+    const cx = W / 2, cy = 620, r = 175;
+    ctx.lineWidth = 26;
+    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = accent;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (pct / 100)));
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 106px "JetBrains Mono", monospace';
+    ctx.fillText(`${pct}%`, cx, cy + 22);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('ОТ ЦЕЛТА ЗА 2030 Г.', cx, cy + 72);
+
+    // Stage Pill
+    const stageTxt = pct >= 100 ? '🏆 ЦЕЛТА 2030 Е ПОКОРЕНА' : (resPct >= 100 ? '🚀 ЕТАП 2 · ИНВЕСТИЦИИ И КАПИТАЛ' : `🛡️ ЕТАП 1 · АВАРИЕН РЕЗЕРВ (${resPct}%)`);
+    ctx.fillStyle = state.theme === 'emerald' ? 'rgba(52,211,153,0.16)' : 'rgba(248,206,98,0.16)';
+    ctx.beginPath(); ctx.roundRect(W / 2 - 330, 845, 660, 68, 34); ctx.fill();
+    ctx.fillStyle = accentLight;
+    ctx.font = '700 27px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(stageTxt, W / 2, 888);
+
+    // 3 Privacy-Safe Metric Cards (NO MONETARY AMOUNTS!)
+    const badges = getBadgesList(state.saved, reserveTarget, goal48, getSideIncomeTotal());
+    const unlocked = badges.filter((b) => b.ok).length;
+    const cards = [
+      { ico: '🏆', val: `${unlocked} / ${badges.length}`, lbl: 'Значки' },
+      { ico: '🔥', val: `${getStreakCount()} / 7`, lbl: 'Дневна серия' },
+      { ico: '⏱️', val: `${state.focusMinutes} м`, lbl: 'Фокус време' }
+    ];
+
+    cards.forEach((c, i) => {
+      const bw = 285, bh = 185, gap = 30;
+      const startX = (W - (bw * 3 + gap * 2)) / 2 + i * (bw + gap);
+      const y = 965;
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath(); ctx.roundRect(startX, y, bw, bh, 24); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = '42px sans-serif';
+      ctx.fillText(c.ico, startX + bw / 2, y + 60);
+      ctx.fillStyle = accent;
+      ctx.font = '800 42px "JetBrains Mono", monospace';
+      ctx.fillText(c.val, startX + bw / 2, y + 118);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(c.lbl, startX + bw / 2, y + 158);
+    });
+
+    // Footer quote
+    ctx.fillStyle = '#64748B';
+    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Dream · Plan · Achieve  |  Без разкриване на лични суми', W / 2, 1245);
+
+    const dataUrl = canvas.toDataURL('image/png');
+    document.getElementById('sharePreviewImg').src = dataUrl;
+    return dataUrl;
   }
 
   // ---- TAB 6: SETTINGS & REAL-TIME FIREBASE SYNC ----
@@ -4280,17 +5349,13 @@ body.privacy-mode .chart-box-sm canvas {
   function scheduleAutoPush() {
     clearTimeout(syncDebounceTimer);
     updateSyncIndicatorUI('syncing');
-    syncDebounceTimer = setTimeout(() => {
-      syncFirebase('push', true);
-    }, 1500);
+    syncDebounceTimer = setTimeout(() => { syncFirebase('push', true); }, 1500);
   }
 
   function startAutoSyncPolling() {
     clearInterval(syncPollInterval);
     if (!state.autoSync || !state.firebaseUrl || !state.syncKey) return;
-    // Initial pull check on startup
     syncFirebase('pull', true);
-    // Periodic check every 25s when page is visible
     syncPollInterval = setInterval(() => {
       if (document.visibilityState === 'visible' && state.autoSync && state.firebaseUrl && state.syncKey) {
         syncFirebase('pull', true);
@@ -4319,11 +5384,7 @@ body.privacy-mode .chart-box-sm canvas {
     try {
       if (direction === 'push') {
         if (!silent) statusEl.textContent = 'Качване в облака...';
-        const res = await fetch(endpoint, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
+        const res = await fetch(endpoint, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         statusEl.textContent = `✅ Авто-синхронизирано (${new Date().toLocaleTimeString('bg-BG')})`;
         updateSyncIndicatorUI();
@@ -4338,7 +5399,6 @@ body.privacy-mode .chart-box-sm canvas {
           updateSyncIndicatorUI();
           return;
         }
-        // For silent auto-pull, only overwrite if remote is strictly newer
         if (silent && remote.updatedAt && state.updatedAt && remote.updatedAt <= state.updatedAt) {
           updateSyncIndicatorUI();
           return;
@@ -4364,40 +5424,41 @@ body.privacy-mode .chart-box-sm canvas {
     }
   }
 
-  // ---- Monthly PDF Report (v3 Enhanced) ----
+  // ---- Monthly PDF Report (v4 Enhanced) ----
   function buildAndPrintReport() {
     const today = new Date().toLocaleDateString('bg-BG', { year: 'numeric', month: 'long', day: 'numeric' });
     const reserveTarget = getReserveTarget();
     const goal48 = getGoal48();
     const pct = Math.min(100, Math.round((state.saved / Math.max(1, goal48)) * 100));
     const sideTotal = getSideIncomeTotal();
-    const invVal = state.investments.reduce((a, x) => a + Number(x.units) * Number(x.currPrice), 0);
-    const fundsSaved = state.sinkingFunds.reduce((a, f) => a + Number(f.saved), 0);
+    const invVal = getInvestmentsValue();
+    const fundsSaved = getSinkingSavedTotal();
+    const netWorth = state.saved + fundsSaved + invVal + Number(state.liquidCash || 0) - Number(state.debt || 0);
 
     document.getElementById('printReportArea').innerHTML = `
       <div class="print-header">
         <div>
-          <h1 style="font-size:20px; margin:0;">OQENTRA — PLAN 2030 v3 · Финансов отчет</h1>
-          <div style="font-size:12px; color:#475569;">Дата: ${today} · Режим: ${state.mode === 'family' ? 'Семеен' : 'Личен'}</div>
+          <h1 style="font-size:20px; margin:0;">OQENTRA — PLAN 2030 v4 · Финансов отчет</h1>
+          <div style="font-size:12px; color:#475569;">Дата: ${today} · Режим: ${state.mode === 'family' ? 'Семеен' : 'Личен'} · Курс: 1 € = ${state.eurRate} Kč</div>
         </div>
         <div style="font-weight:800; font-size:16px;">${pct}% към целта</div>
       </div>
 
       <div class="print-grid">
         <div class="print-box">
-          <div style="font-size:11px; color:#64748b;">Натрупан капитал</div>
-          <div style="font-size:20px; font-weight:800;">${fmt(state.saved)}</div>
-          <div style="font-size:11px;">Цел 48 мес.: ${fmt(goal48)}</div>
+          <div style="font-size:11px; color:#64748b;">Обща нетна стойност (Net Worth)</div>
+          <div style="font-size:20px; font-weight:800;">${fmt(netWorth)}</div>
+          <div style="font-size:11px;">Plan 2030 спестявания: ${fmt(state.saved)} / ${fmt(goal48)}</div>
         </div>
         <div class="print-box">
           <div style="font-size:11px; color:#64748b;">Авариен резерв (${state.reserveMonths} мес.)</div>
           <div style="font-size:20px; font-weight:800;">${fmt(Math.min(state.saved, reserveTarget))} / ${fmt(reserveTarget)}</div>
-          <div style="font-size:11px;">Касички (отделно): ${fmt(fundsSaved)}</div>
+          <div style="font-size:11px;">Касички: ${fmt(fundsSaved)} · Активни гаранции: ${state.warranties.length}</div>
         </div>
         <div class="print-box">
-          <div style="font-size:11px; color:#64748b;">Допълнителен доход & ETF портфейл</div>
+          <div style="font-size:11px; color:#64748b;">Страничен доход & ETF портфейл</div>
           <div style="font-size:18px; font-weight:800;">${fmt(sideTotal)} / мес.</div>
-          <div style="font-size:11px;">Инвестиции: ${fmt(invVal)}</div>
+          <div style="font-size:11px;">ETF Инвестиции: ${fmt(invVal)}</div>
         </div>
         <div class="print-box">
           <div style="font-size:11px; color:#64748b;">Дисциплина и фокус</div>
@@ -4415,8 +5476,7 @@ body.privacy-mode .chart-box-sm canvas {
             : '<tr><td colspan="3">Няма записани вноски.</td></tr>'}
         </tbody>
       </table>
-      <p style="font-size:11px; color:#64748b; margin-top:18px;">OQENTRA PLAN 2030 — Информативен личен финансов отчет.</p>
-    `;
+      <p style="font-size:11px; color:#64748b; margin-top:18px;">OQENTRA PLAN 2030 v4 — Информативен личен финансов отчет.</p>`;
     window.print();
   }
 
@@ -4425,37 +5485,22 @@ body.privacy-mode .chart-box-sm canvas {
     const val = Number(amount);
     if (!val || isNaN(val)) return;
     state.saved = Math.max(0, Number(state.saved) + val);
-    state.deposits.unshift({
-      id: 'd_' + Date.now(),
-      amount: val,
-      note,
-      date: new Date().toLocaleDateString('bg-BG')
-    });
+    state.deposits.unshift({ id: 'd_' + Date.now(), amount: val, note, date: new Date().toLocaleDateString('bg-BG') });
     saveState();
     renderAll();
-    if (val > 0) {
-      launchConfetti();
-      showToast(`+${fmt(val)} добавени към PLAN 2030!`);
-    } else {
-      showToast(`Записано теглене: ${fmt(val)}`);
-    }
+    if (val > 0) { launchConfetti(); showToast(`+${fmt(val)} добавени към PLAN 2030!`); }
+    else showToast(`Записано теглене: ${fmt(val)}`);
   }
 
   function processQuickTextCommand(text) {
     const clean = (text || '').trim();
     const numMatch = clean.match(/(\d+(?:[.,]\d+)?)/);
-    if (!numMatch) {
-      showToast('Не открих сума. Опитай напр. „Храна 450“ или „Вноска 5000“.');
-      return false;
-    }
+    if (!numMatch) { showToast('Не открих сума. Опитай напр. „Храна 450“ или „Вноска 5000“.'); return false; }
     const amount = Math.round(parseFloat(numMatch[1].replace(',', '.')));
     if (!amount || amount <= 0) return false;
     const low = clean.toLowerCase();
 
-    if (/вноск|спест|резерв|депозит|доход/.test(low)) {
-      addDeposit(amount, clean);
-      return true;
-    }
+    if (/вноск|спест|резерв|депозит|доход/.test(low)) { addDeposit(amount, clean); return true; }
 
     let category = 'Други';
     if (/хран|лидл|кауфланд|магазин|пазар|хляб/.test(low)) category = 'Храна';
@@ -4464,22 +5509,15 @@ body.privacy-mode .chart-box-sm canvas {
     else if (/наем|ток|вода|сметк|интернет|телефон/.test(low)) category = 'Наем и сметки';
     else if (/абонамент|нетфликс|спотифай/.test(low)) category = 'Абонаменти';
 
-    state.expenses.unshift({
-      id: 'e_' + Date.now(),
-      category,
-      amount,
-      note: clean,
-      date: new Date().toLocaleDateString('bg-BG')
-    });
+    state.expenses.unshift({ id: 'e_' + Date.now(), category, amount, note: clean, date: new Date().toLocaleDateString('bg-BG') });
     saveState();
     renderAll();
     showToast(`Записан разход: ${category} (${fmt(amount)})`);
     return true;
   }
 
-  // ---- Event Listeners ----
+  // ---- Bind All Events ----
   function bindEvents() {
-    // Navigation
     document.querySelectorAll('.nav-tab, .dock-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -4497,10 +5535,122 @@ body.privacy-mode .chart-box-sm canvas {
     });
     document.getElementById('btnSyncPill').addEventListener('click', () => switchTab('settings'));
 
+    // Theme Cycle (Header) & Grid (Settings)
+    const themeOrder = ['obsidian', 'emerald', 'light'];
+    const themeNames = { obsidian: 'Obsidian Gold', emerald: 'Emerald Fintech', light: 'Светла дневна' };
+    document.getElementById('btnThemeCycle').addEventListener('click', () => {
+      const idx = themeOrder.indexOf(state.theme);
+      state.theme = themeOrder[(idx + 1) % themeOrder.length];
+      saveState();
+      renderAll();
+      showToast(`🎨 Тема: ${themeNames[state.theme]}`);
+    });
+    document.getElementById('themeGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-set-theme]');
+      if (!card) return;
+      state.theme = card.dataset.setTheme;
+      saveState();
+      renderAll();
+      showToast(`🎨 Тема: ${themeNames[state.theme]}`);
+    });
+
     // PIN Keypad
     document.getElementById('pinPad').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pk]');
       if (btn) handlePinKey(btn.dataset.pk);
+    });
+
+    // Payday Wizard Modal
+    const paydayModal = document.getElementById('paydayModal');
+    document.getElementById('btnOpenPayday').addEventListener('click', () => {
+      document.getElementById('paydaySalaryInput').value = state.income;
+      document.getElementById('paydayPartnerInput').value = state.partnerIncome;
+      document.getElementById('paydayPartnerWrap').style.display = state.mode === 'family' ? 'flex' : 'none';
+      updatePaydayPreview();
+      paydayModal.classList.add('open');
+    });
+    document.getElementById('btnClosePaydayModal').addEventListener('click', () => paydayModal.classList.remove('open'));
+    paydayModal.addEventListener('click', (e) => { if (e.target === paydayModal) paydayModal.classList.remove('open'); });
+    ['paydaySalaryInput', 'paydayPartnerInput', 'paydayDoReserve', 'paydayDoFunds'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updatePaydayPreview);
+      document.getElementById(id).addEventListener('change', updatePaydayPreview);
+    });
+    document.getElementById('btnExecutePayday').addEventListener('click', () => {
+      const sal = Number(document.getElementById('paydaySalaryInput').value || 0);
+      const part = state.mode === 'family' ? Number(document.getElementById('paydayPartnerInput').value || 0) : 0;
+      if (sal > 0) state.income = sal;
+      if (state.mode === 'family') state.partnerIncome = part;
+
+      if (document.getElementById('paydayDoReserve').checked) {
+        state.saved = Number(state.saved) + Number(state.monthlyGoal);
+        state.deposits.unshift({
+          id: 'd_' + Date.now(),
+          amount: Number(state.monthlyGoal),
+          note: '💸 Авто-вноска (Ден на заплатата)',
+          date: new Date().toLocaleDateString('bg-BG')
+        });
+      }
+      if (document.getElementById('paydayDoFunds').checked) {
+        state.sinkingFunds.forEach((f) => {
+          const rem = Math.max(0, Number(f.target) - Number(f.saved));
+          if (rem > 0) {
+            const add = Math.min(rem, Math.ceil(rem / monthsUntilYYYYMM(f.dueDate)));
+            f.saved = Number(f.saved) + add;
+          }
+        });
+      }
+      paydayModal.classList.remove('open');
+      saveState();
+      renderAll();
+      launchConfetti();
+      showToast('🚀 Заплатата е разпределена успешно по PLAN 2030!');
+    });
+
+    // Net Worth Cash / Debt & Live ECB Rate
+    document.getElementById('nwLiquidCash').addEventListener('input', (e) => {
+      state.liquidCash = Math.max(0, Number(e.target.value || 0));
+      saveState();
+      renderNetWorth();
+    });
+    document.getElementById('nwDebt').addEventListener('input', (e) => {
+      state.debt = Math.max(0, Number(e.target.value || 0));
+      saveState();
+      renderNetWorth();
+    });
+    document.getElementById('btnFetchEcbDash').addEventListener('click', fetchEcbRate);
+    document.getElementById('btnFetchEcbSettings').addEventListener('click', fetchEcbRate);
+
+    // Share Motivational PNG Modal
+    const shareModal = document.getElementById('shareCardModal');
+    function openShareModal() {
+      generateSharePng();
+      shareModal.classList.add('open');
+    }
+    document.getElementById('btnOpenShareCard').addEventListener('click', openShareModal);
+    document.getElementById('btnOpenShareSettings').addEventListener('click', openShareModal);
+    document.getElementById('btnCloseShareModal').addEventListener('click', () => shareModal.classList.remove('open'));
+    shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.remove('open'); });
+    document.getElementById('btnDownloadSharePng').addEventListener('click', () => {
+      const url = document.getElementById('shareCanvas').toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `oqentra-plan-2030-progress-${new Date().toISOString().slice(0, 10)}.png`;
+      a.click();
+      showToast('📸 Картичката PNG е изтеглена!');
+    });
+    document.getElementById('btnNativeSharePng').addEventListener('click', async () => {
+      const canvas = document.getElementById('shareCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'oqentra-plan-2030.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ title: 'OQENTRA — PLAN 2030', text: 'Моят прогрес към финансова независимост!', files: [file] });
+            return;
+          } catch { /* fallback */ }
+        }
+        document.getElementById('btnDownloadSharePng').click();
+      }, 'image/png');
     });
 
     // Dashboard Quick Deposit
@@ -4515,7 +5665,6 @@ body.privacy-mode .chart-box-sm canvas {
       showToast('Последната вноска беше отменена.');
     });
 
-    // Custom Deposit Modal
     const depModal = document.getElementById('depositModal');
     document.getElementById('btnOpenDepositModal').addEventListener('click', () => {
       document.getElementById('customDepositAmount').value = state.monthlyGoal;
@@ -4551,8 +5700,7 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('monthlyHistoryList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-del-snap]');
       if (!btn) return;
-      const m = Number(btn.dataset.delSnap);
-      state.monthlyHistory = state.monthlyHistory.filter((x) => x.month !== m);
+      state.monthlyHistory = state.monthlyHistory.filter((x) => x.month !== Number(btn.dataset.delSnap));
       saveState();
       renderDashboard();
     });
@@ -4578,7 +5726,7 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('btnStratPdf').addEventListener('click', () => { state.strategy = 'pdf'; saveState(); renderBudget(); });
     document.getElementById('btnStrat702010').addEventListener('click', () => { state.strategy = '702010'; saveState(); renderBudget(); });
 
-    // Sinking Funds Add / Topup / Delete
+    // Sinking Funds
     const defaultYm = new Date();
     defaultYm.setMonth(defaultYm.getMonth() + 6);
     document.getElementById('fundDate').value = `${defaultYm.getFullYear()}-${String(defaultYm.getMonth() + 1).padStart(2, '0')}`;
@@ -4593,17 +5741,12 @@ body.privacy-mode .chart-box-sm canvas {
       document.getElementById('fundName').value = '';
       document.getElementById('fundTarget').value = '';
       saveState();
-      renderSinkingFunds();
+      renderAll();
       showToast(`Касичка „${name}“ е създадена!`);
     });
     document.getElementById('sinkingFundsList').addEventListener('click', (e) => {
       const del = e.target.closest('[data-del-fund]');
-      if (del) {
-        state.sinkingFunds = state.sinkingFunds.filter((f) => f.id !== del.dataset.delFund);
-        saveState();
-        renderSinkingFunds();
-        return;
-      }
+      if (del) { state.sinkingFunds = state.sinkingFunds.filter((f) => f.id !== del.dataset.delFund); saveState(); renderAll(); return; }
       const top = e.target.closest('[data-topup-fund]');
       if (top) {
         const [id, amt] = top.dataset.topupFund.split(':');
@@ -4612,13 +5755,14 @@ body.privacy-mode .chart-box-sm canvas {
           fund.saved = Number(fund.saved) + Number(amt);
           if (fund.saved >= fund.target) launchConfetti();
           saveState();
-          renderSinkingFunds();
+          renderAll();
           showToast(`+${fmt(Number(amt))} в касичка „${fund.name}“`);
         }
       }
     });
 
-    // Fixed Bills Add / Toggle / Delete
+    // Fixed Bills + .ICS Export
+    document.getElementById('btnExportIcs').addEventListener('click', exportBillsToIcs);
     document.getElementById('formAddBill').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('billName').value.trim();
@@ -4630,39 +5774,78 @@ body.privacy-mode .chart-box-sm canvas {
       document.getElementById('billName').value = '';
       document.getElementById('billAmount').value = '';
       saveState();
-      renderFixedBills();
+      renderAll();
       showToast(`Сметка „${name}“ е добавена.`);
     });
     document.getElementById('billsList').addEventListener('change', (e) => {
       const cb = e.target.closest('[data-toggle-bill]');
       if (!cb) return;
       const bill = state.fixedBills.find((b) => b.id === cb.dataset.toggleBill);
-      if (bill) {
-        bill.paid = cb.checked;
-        saveState();
-        renderFixedBills();
-      }
+      if (bill) { bill.paid = cb.checked; saveState(); renderAll(); }
     });
     document.getElementById('billsList').addEventListener('click', (e) => {
       const del = e.target.closest('[data-del-bill]');
       if (!del) return;
       state.fixedBills = state.fixedBills.filter((b) => b.id !== del.dataset.delBill);
       saveState();
-      renderFixedBills();
+      renderAll();
+    });
+
+    // Digital Receipts & Warranties Vault
+    document.getElementById('warDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('warPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressReceiptImage(file, (dataUrl) => {
+        pendingReceiptPhoto = dataUrl;
+        document.getElementById('warPhotoLabel').textContent = '✓ Прикачена';
+        showToast('📷 Бележката е компресирана и готова за запис.');
+      });
+    });
+    document.getElementById('formAddWarranty').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = document.getElementById('warItem').value.trim();
+      const price = Number(document.getElementById('warPrice').value);
+      const date = document.getElementById('warDate').value;
+      const months = Number(document.getElementById('warMonths').value || 24);
+      if (!item || !price || !date) return;
+      state.warranties.unshift({ id: 'w_' + Date.now(), item, price, date, months, photoData: pendingReceiptPhoto });
+      pendingReceiptPhoto = '';
+      document.getElementById('warItem').value = '';
+      document.getElementById('warPrice').value = '';
+      document.getElementById('warPhotoInput').value = '';
+      document.getElementById('warPhotoLabel').textContent = 'по желание';
+      saveState();
+      renderAll();
+      showToast(`🧾 „${item}“ е добавен в архива на гаранциите!`);
+    });
+
+    const receiptModal = document.getElementById('receiptModal');
+    document.getElementById('btnCloseReceiptModal').addEventListener('click', () => receiptModal.classList.remove('open'));
+    receiptModal.addEventListener('click', (e) => { if (e.target === receiptModal) receiptModal.classList.remove('open'); });
+    document.getElementById('warrantiesList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-war]');
+      if (del) { state.warranties = state.warranties.filter((w) => w.id !== del.dataset.delWar); saveState(); renderAll(); return; }
+      const view = e.target.closest('[data-view-war]');
+      if (view) {
+        const w = state.warranties.find((x) => x.id === view.dataset.viewWar);
+        if (w && w.photoData) {
+          document.getElementById('receiptModalTitle').textContent = `🧾 ${w.item}`;
+          document.getElementById('receiptPreviewBig').src = w.photoData;
+          receiptModal.classList.add('open');
+        }
+      }
     });
 
     // Impulse Filter
-    ['impName', 'impPrice', 'impHourlyRate'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', updateImpulseCalc);
-    });
+    ['impName', 'impPrice', 'impHourlyRate'].forEach((id) => document.getElementById(id).addEventListener('input', updateImpulseCalc));
     document.getElementById('btnSkipAndSave').addEventListener('click', () => {
       const price = Number(document.getElementById('impPrice').value || 0);
       const name = document.getElementById('impName').value.trim() || 'Пропусната покупка';
-      if (price <= 0) return;
-      addDeposit(price, `🛡️ Спестено от: ${name}`);
+      if (price > 0) addDeposit(price, `🛡️ Спестено от: ${name}`);
     });
 
-    // Local Bank CSV Importer
+    // CSV Importer
     document.getElementById('csvFileInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -4670,8 +5853,7 @@ body.privacy-mode .chart-box-sm canvas {
       reader.onload = () => {
         pendingCsvRows = parseCsvText(String(reader.result || ''));
         renderCsvPreview();
-        if (pendingCsvRows.length) showToast(`Разпознати ${pendingCsvRows.length} разхода от CSV!`);
-        else showToast('Не са открити разходи в този CSV формат.');
+        showToast(pendingCsvRows.length ? `Разпознати ${pendingCsvRows.length} разхода от CSV!` : 'Не са открити разходи в този CSV формат.');
       };
       reader.readAsText(file, 'UTF-8');
     });
@@ -4701,22 +5883,16 @@ body.privacy-mode .chart-box-sm canvas {
       const chosen = pendingCsvRows.filter((r) => r.selected);
       if (!chosen.length) return;
       chosen.forEach((r) => {
-        state.expenses.unshift({
-          id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          category: r.category,
-          amount: r.amount,
-          note: r.desc,
-          date: r.date
-        });
+        state.expenses.unshift({ id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), category: r.category, amount: r.amount, note: r.desc, date: r.date });
       });
       pendingCsvRows = [];
       renderCsvPreview();
       saveState();
-      renderBudget();
+      renderAll();
       showToast(`Импортирани ${chosen.length} банкови разхода!`);
     });
 
-    // Expenses Add / Delete
+    // Expenses
     document.getElementById('formAddExpense').addEventListener('submit', (e) => {
       e.preventDefault();
       const category = document.getElementById('expCategory').value;
@@ -4727,7 +5903,7 @@ body.privacy-mode .chart-box-sm canvas {
       document.getElementById('expAmount').value = '';
       document.getElementById('expNote').value = '';
       saveState();
-      renderBudget();
+      renderAll();
       showToast('Разходът е записан.');
     });
     document.getElementById('expenseList').addEventListener('click', (e) => {
@@ -4735,10 +5911,10 @@ body.privacy-mode .chart-box-sm canvas {
       if (!btn) return;
       state.expenses = state.expenses.filter((x) => x.id !== btn.dataset.delExp);
       saveState();
-      renderBudget();
+      renderAll();
     });
 
-    // Side Income Add / Delete
+    // Side Income, DIP/DPS & OSVC
     document.getElementById('formAddIncome').addEventListener('submit', (e) => {
       e.preventDefault();
       const source = document.getElementById('incSource').value;
@@ -4760,11 +5936,18 @@ body.privacy-mode .chart-box-sm canvas {
       saveState();
       renderAll();
     });
-
+    ['dipMonthly', 'dipEmployer'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.dip.monthly = Math.max(0, Number(document.getElementById('dipMonthly').value || 0));
+        state.dip.employer = Math.max(0, Number(document.getElementById('dipEmployer').value || 0));
+        saveState();
+        updateDipBooster();
+      });
+    });
     document.getElementById('osvcRevenue').addEventListener('input', updateOSVC);
     document.getElementById('osvcPausal').addEventListener('change', updateOSVC);
 
-    // Investments Add / Update Price / Delete
+    // Investments
     document.getElementById('invDate').value = new Date().toISOString().slice(0, 10);
     document.getElementById('formAddInvestment').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -4786,28 +5969,17 @@ body.privacy-mode .chart-box-sm canvas {
     });
     document.getElementById('investmentsTableBody').addEventListener('click', (e) => {
       const del = e.target.closest('[data-del-inv]');
-      if (del) {
-        state.investments = state.investments.filter((x) => x.id !== del.dataset.delInv);
-        saveState();
-        renderAll();
-        return;
-      }
+      if (del) { state.investments = state.investments.filter((x) => x.id !== del.dataset.delInv); saveState(); renderAll(); return; }
       const upd = e.target.closest('[data-upd-inv]');
       if (upd) {
         const item = state.investments.find((x) => x.id === upd.dataset.updInv);
         if (!item) return;
-        const nextPrice = prompt(`Нова текуща цена за 1 дял ${item.ticker} (в Kč):`, String(item.currPrice));
-        const parsed = parseFloat(nextPrice);
-        if (!isNaN(parsed) && parsed > 0) {
-          item.currPrice = parsed;
-          saveState();
-          renderInvestments();
-          showToast(`Цената на ${item.ticker} е обновена.`);
-        }
+        const parsed = parseFloat(prompt(`Нова текуща цена за 1 дял ${item.ticker} (в Kč):`, String(item.currPrice)));
+        if (!isNaN(parsed) && parsed > 0) { item.currPrice = parsed; saveState(); renderAll(); showToast(`Цената на ${item.ticker} е обновена.`); }
       }
     });
 
-    // Simulator Sliders + Inflation Toggle
+    // Simulator & Coast/Barista FIRE
     ['simDeposit', 'simBankRate', 'simInvRate', 'simSideInv', 'simYears', 'simInflationRate'].forEach((id) => {
       document.getElementById(id).addEventListener('input', () => {
         state.sim.deposit = Number(document.getElementById('simDeposit').value);
@@ -4825,7 +5997,14 @@ body.privacy-mode .chart-box-sm canvas {
       saveState();
       renderSimulatorAndStress();
     });
-
+    ['fireCurrAge', 'fireRetireAge'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.fireCurrAge = Math.max(18, Math.min(62, Number(document.getElementById('fireCurrAge').value || 40)));
+        state.fireRetireAge = Math.max(state.fireCurrAge + 1, Math.min(75, Number(document.getElementById('fireRetireAge').value || 65)));
+        saveState();
+        renderFireMilestones();
+      });
+    });
     document.getElementById('stressScenarios').addEventListener('click', (e) => {
       const btn = e.target.closest('.scenario-btn');
       if (!btn) return;
@@ -4841,10 +6020,7 @@ body.privacy-mode .chart-box-sm canvas {
     document.getElementById('btnTimerStart').addEventListener('click', startTimer);
     document.getElementById('btnTimerPause').addEventListener('click', pauseTimer);
     document.getElementById('btnTimerReset').addEventListener('click', () => {
-      pauseTimer();
-      timerLeftSec = timerTotalSec;
-      document.getElementById('timerPhaseBadge').textContent = 'Готов';
-      updateTimerDisplay();
+      pauseTimer(); timerLeftSec = timerTotalSec; document.getElementById('timerPhaseBadge').textContent = 'Готов'; updateTimerDisplay();
     });
     document.getElementById('streakDays').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-day]');
@@ -4889,7 +6065,7 @@ body.privacy-mode .chart-box-sm canvas {
       renderPlanAndKanban();
     });
 
-    // Settings, PIN, Real-Time Sync, PDF, JSON
+    // Settings, PIN, Sync, PDF, JSON
     document.getElementById('btnSaveSettings').addEventListener('click', () => {
       state.saved = Math.max(0, Number(document.getElementById('setSaved').value || 0));
       state.monthlyGoal = Math.max(500, Number(document.getElementById('setMonthlyGoal').value || 5000));
@@ -4931,13 +6107,8 @@ body.privacy-mode .chart-box-sm canvas {
       state.autoSync = e.target.checked;
       saveState(true);
       updateSyncIndicatorUI();
-      if (state.autoSync) {
-        startAutoSyncPolling();
-        showToast('☁️ Автоматичната синхронизация е включена!');
-      } else {
-        clearInterval(syncPollInterval);
-        showToast('Автоматичната синхронизация е спряна.');
-      }
+      if (state.autoSync) { startAutoSyncPolling(); showToast('☁️ Автоматичната синхронизация е включена!'); }
+      else { clearInterval(syncPollInterval); showToast('Автоматичната синхронизация е спряна.'); }
     });
     document.getElementById('btnSyncPush').addEventListener('click', () => syncFirebase('push', false));
     document.getElementById('btnSyncPull').addEventListener('click', () => syncFirebase('pull', false));
@@ -4948,7 +6119,7 @@ body.privacy-mode .chart-box-sm canvas {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `oqentra-plan-2030-v3-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `oqentra-plan-2030-v4-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('JSON архивът е изтеглен.');
@@ -4964,9 +6135,7 @@ body.privacy-mode .chart-box-sm canvas {
           saveState();
           renderAll();
           showToast('Данните са импортирани успешно!');
-        } catch {
-          showToast('Невалиден JSON файл.');
-        }
+        } catch { showToast('Невалиден JSON файл.'); }
       };
       reader.readAsText(file);
     });
@@ -4978,7 +6147,7 @@ body.privacy-mode .chart-box-sm canvas {
       showToast('Всички данни са нулирани.');
     });
 
-    // Quick-Add FAB Modal + Templates + Voice Input
+    // Quick-Add FAB Modal + Templates + Voice
     const fabModal = document.getElementById('quickFabModal');
     document.getElementById('btnOpenFab').addEventListener('click', () => {
       document.getElementById('quickTextInput').value = '';
@@ -4986,47 +6155,29 @@ body.privacy-mode .chart-box-sm canvas {
     });
     document.getElementById('btnCloseFabModal').addEventListener('click', () => fabModal.classList.remove('open'));
     fabModal.addEventListener('click', (e) => { if (e.target === fabModal) fabModal.classList.remove('open'); });
-
     document.getElementById('quickChipsGrid').addEventListener('click', (e) => {
       const chip = e.target.closest('.quick-chip');
       if (!chip) return;
       const amt = Number(chip.dataset.qamt);
-      if (chip.dataset.qtype === 'dep') {
-        addDeposit(amt, chip.dataset.qnote);
-      } else {
-        state.expenses.unshift({
-          id: 'e_' + Date.now(),
-          category: chip.dataset.qcat,
-          amount: amt,
-          note: chip.dataset.qnote,
-          date: new Date().toLocaleDateString('bg-BG')
-        });
+      if (chip.dataset.qtype === 'dep') addDeposit(amt, chip.dataset.qnote);
+      else {
+        state.expenses.unshift({ id: 'e_' + Date.now(), category: chip.dataset.qcat, amount: amt, note: chip.dataset.qnote, date: new Date().toLocaleDateString('bg-BG') });
         saveState();
         renderAll();
         showToast(`Записан разход: ${chip.dataset.qcat} (${fmt(amt)})`);
       }
       fabModal.classList.remove('open');
     });
-
     document.getElementById('formQuickText').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (processQuickTextCommand(document.getElementById('quickTextInput').value)) {
-        fabModal.classList.remove('open');
-      }
+      if (processQuickTextCommand(document.getElementById('quickTextInput').value)) fabModal.classList.remove('open');
     });
-
     document.getElementById('btnVoiceInput').addEventListener('click', () => {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const btn = document.getElementById('btnVoiceInput');
       const status = document.getElementById('voiceStatusText');
-      if (!SpeechRec) {
-        status.textContent = 'Браузърът не поддържа гласово разпознаване. Използвай текстовото поле долу.';
-        return;
-      }
-      if (activeVoiceRec) {
-        activeVoiceRec.stop();
-        return;
-      }
+      if (!SpeechRec) { status.textContent = 'Браузърът не поддържа гласово разпознаване. Използвай текстовото поле долу.'; return; }
+      if (activeVoiceRec) { activeVoiceRec.stop(); return; }
       const rec = new SpeechRec();
       activeVoiceRec = rec;
       rec.lang = 'bg-BG';
@@ -5034,14 +6185,11 @@ body.privacy-mode .chart-box-sm canvas {
       rec.maxAlternatives = 1;
       btn.classList.add('listening');
       status.textContent = '🎙️ Слушам... Кажи напр. „Храна 450“ или „Вноска 5000“';
-
       rec.onresult = (ev) => {
         const transcript = ev.results[0][0].transcript;
         document.getElementById('quickTextInput').value = transcript;
         status.textContent = `Чух: „${transcript}“`;
-        if (processQuickTextCommand(transcript)) {
-          setTimeout(() => fabModal.classList.remove('open'), 450);
-        }
+        if (processQuickTextCommand(transcript)) setTimeout(() => fabModal.classList.remove('open'), 450);
       };
       rec.onerror = () => { status.textContent = 'Не успях да чуя ясно. Опитай отново или напиши долу.'; };
       rec.onend = () => { btn.classList.remove('listening'); activeVoiceRec = null; };
@@ -5058,34 +6206,16 @@ body.privacy-mode .chart-box-sm canvas {
       let html = '';
       if (isFile) {
         html = `
-          <div class="install-step">
-            <strong>⚠️ Отворено е като локален файл</strong>
-            За да се инсталира на началния екран с икона, отвори приложението през <b>https://</b> линка ти в GitHub Pages.
-          </div>
-          <div class="install-step">
-            <strong>Качване в GitHub Pages</strong>
-            Разархивирай ZIP файла и качи всички файлове директно в главната папка (без подпапки) → <b>Settings → Pages → main → Save</b>.
-          </div>`;
+          <div class="install-step"><strong>⚠️ Отворено е като локален файл</strong>За инсталиране на началния екран отвори приложението през <b>https://</b> линка си в GitHub Pages.</div>
+          <div class="install-step"><strong>Качване в GitHub Pages</strong>Разархивирай ZIP файла и качи всички 10 файла директно в главната папка → <b>Settings → Pages → main → Save</b>.</div>`;
       } else if (isIOS) {
         html = `
-          <div class="install-step">
-            <strong>1. Отвори в Safari</strong>
-            Увери се, че линкът е отворен в Safari.
-          </div>
-          <div class="install-step">
-            <strong>2. Добави на началния екран</strong>
-            Натисни <b>Share</b> (квадратчето със стрелка нагоре) → <b>Add to Home Screen</b>.
-          </div>`;
+          <div class="install-step"><strong>1. Отвори в Safari</strong>Увери се, че линкът е отворен в Safari.</div>
+          <div class="install-step"><strong>2. Добави на началния екран</strong>Натисни <b>Share</b> → <b>Add to Home Screen</b>.</div>`;
       } else {
         html = `
-          <div class="install-step">
-            <strong>1. Отвори линка в Google Chrome</strong>
-            Ако си го отворил във Viber/Messenger, натисни трите точки → <b>Отваряне в Chrome</b>.
-          </div>
-          <div class="install-step">
-            <strong>2. Инсталирай приложението</strong>
-            В Chrome натисни трите точки <b>⋮</b> горе вдясно → <b>Инсталиране на приложението</b>.
-          </div>`;
+          <div class="install-step"><strong>1. Отвори линка в Google Chrome</strong>Ако си го отворил във Viber/Messenger, натисни трите точки → <b>Отваряне в Chrome</b>.</div>
+          <div class="install-step"><strong>2. Инсталирай приложението</strong>В Chrome натисни трите точки <b>⋮</b> горе вдясно → <b>Инсталиране на приложението</b>.</div>`;
       }
       installBody.innerHTML = html;
       installModal.classList.add('open');
@@ -5099,7 +6229,7 @@ body.privacy-mode .chart-box-sm canvas {
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       document.getElementById('btnInstallApp').style.display = 'none';
-      showToast('OQENTRA PLAN 2030 v3 е инсталирано!');
+      showToast('OQENTRA PLAN 2030 v4 е инсталирано!');
     });
     document.getElementById('btnInstallApp').addEventListener('click', async () => {
       if (deferredInstallPrompt) {
@@ -5107,9 +6237,7 @@ body.privacy-mode .chart-box-sm canvas {
         const { outcome } = await deferredInstallPrompt.userChoice;
         if (outcome === 'accepted') showToast('Приложението се инсталира!');
         deferredInstallPrompt = null;
-      } else {
-        openInstallGuide();
-      }
+      } else openInstallGuide();
     });
     document.getElementById('btnCloseInstallModal').addEventListener('click', () => installModal.classList.remove('open'));
     installModal.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.remove('open'); });
@@ -5128,23 +6256,17 @@ body.privacy-mode .chart-box-sm canvas {
     updateTimerDisplay();
     renderAll();
     registerSW();
-    if (state.pinCode && state.pinCode.length === 4) {
-      openPinLock();
-    }
-    if (state.autoSync && state.firebaseUrl && state.syncKey) {
-      startAutoSyncPolling();
-    }
+    if (state.pinCode && state.pinCode.length === 4) openPinLock();
+    if (state.autoSync && state.firebaseUrl && state.syncKey) startAutoSyncPolling();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootApp);
-  } else {
-    bootApp();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+  else bootApp();
 
   window.addEventListener('load', () => {
     if (typeof Chart !== 'undefined') {
       renderTrajectoryChart(getReserveTarget());
+      renderNetWorth();
     }
   });
 })();

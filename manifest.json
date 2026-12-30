@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OQENTRA — PLAN 2030",
   "short_name": "PLAN 2030",
-  "description": "Личен финансов план 2030 в Чехия: спестяване, касички, сметки, инвестиции (časový test), CSV импорт, симулатор с инфлация и реална синхронизация.",
+  "description": "OQENTRA PLAN 2030 v4: Пълен личен финансов мениджър в Чехия — Payday Wizard, Safe-to-Spend, Нетна стойност, DIP/DPS, Coast/Barista FIRE, Касички, Бележки/Гаранции, CSV, Google Calendar (.ics) и 3 теми.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

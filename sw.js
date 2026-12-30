@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oqentra-plan-2030-v3.0';
+const CACHE_NAME = 'oqentra-plan-2030-v4.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -32,7 +32,12 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  if (url.hostname.includes('firebaseio.com') || url.hostname.includes('firebasedatabase.app')) {
+  // Never cache live Firebase or live ECB currency rate API
+  if (
+    url.hostname.includes('firebaseio.com') ||
+    url.hostname.includes('firebasedatabase.app') ||
+    url.hostname.includes('frankfurter.app')
+  ) {
     return;
   }
 
