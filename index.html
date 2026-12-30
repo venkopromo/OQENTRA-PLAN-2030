@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="PLAN 2030" />
   <meta name="description" content="OQENTRA — PLAN 2030 v5: Цялостна лична финансова система за Чехия с QR Platba скенер, заплата Бруто→Нето, извънредни часове, Авто-тракер, Наем vs. Имот, Fair Split, No-Spend Heatmap, Аварийна папка, Пътуване, Чешки разговорник и вградено ръководство." />
 
-  <title>OQENTRA — PLAN 2030 v6 | Desktop Pro & Mobile Financial OS</title>
+  <title>OQENTRA — PLAN 2030 v7 | Ultimate Desktop & Mobile Life OS</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
@@ -2458,8 +2458,139 @@ html[data-theme="light"] textarea {
   body { padding-left: 0 !important; }
 }
 
+
+/* ==========================================================================
+   V7 UPGRADES: Top 4 Widgets, Backup Guard, Envelopes, Module Manager,
+   Weekly Review Wizard, QR Generator, Scratchpad, Health, CRM, Language Pill
+   ========================================================================== */
+
+.top-widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 860px) {
+  .top-widgets-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.mini-widget {
+  background: rgba(255, 255, 255, 0.036);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mini-widget:hover {
+  border-color: rgba(248, 206, 98, 0.45);
+  transform: translateY(-2px);
+}
+html[data-theme="light"] .mini-widget {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.backup-guard-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  border-radius: var(--radius-lg);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  font-size: 0.82rem;
+}
+.backup-guard-bar.visible { display: flex; }
+
+.env-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html[data-theme="light"] .env-row { background: #f8fafc; }
+
+.qr-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 16px;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+.qr-preview-box canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.crm-status-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 206, 98, 0.38);
+  background: rgba(248, 206, 98, 0.12);
+  color: var(--gold-300);
+}
+
+.scratch-card {
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html[data-theme="light"] .scratch-card { background: #f8fafc; }
+
+.mod-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.review-step {
+  display: none;
+}
+.review-step.active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.review-dot {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.review-dot.active {
+  background: var(--gold-400);
+}
+
+.hidden-module {
+  display: none !important;
+}
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 </head>
 <body>
   <!-- Animated Luxury Backdrop -->
@@ -2705,7 +2836,7 @@ html[data-theme="light"] textarea {
 </svg></div>
       <div class="brand-text">
         <span class="brand-title">OQENTRA · 2030</span>
-        <span class="brand-sub">Desktop Pro · v6</span>
+        <span class="brand-sub">Ultimate · v7</span>
       </div>
     </div>
 
@@ -2867,7 +2998,7 @@ html[data-theme="light"] textarea {
         </div>
         <div class="brand-text">
           <span class="brand-title">OQENTRA · PLAN 2030</span>
-          <span class="brand-sub" id="headerSubtitle">Чехия · 5 000 Kč / мес. · v6 Pro</span>
+          <span class="brand-sub" id="headerSubtitle">Чехия · 5 000 Kč / мес. · v7</span>
         </div>
       </div>
 
@@ -2880,6 +3011,11 @@ html[data-theme="light"] textarea {
           <span class="sync-dot" id="headerSyncDot"></span>
           <span id="headerSyncLabel">Локално</span>
         </button>
+        <div class="seg-pill" title="Език на интерфейса / Jazyk / Language">
+          <button class="seg-btn active" data-lang="bg" id="btnLangBG">BG</button>
+          <button class="seg-btn" data-lang="cz" id="btnLangCZ">CZ</button>
+          <button class="seg-btn" data-lang="en" id="btnLangEN">EN</button>
+        </div>
         <div class="seg-pill" title="Смяна на валутата">
           <button class="seg-btn active" data-curr="CZK" id="btnCurrCZK">Kč</button>
           <button class="seg-btn" data-curr="EUR" id="btnCurrEUR">€</button>
@@ -2939,6 +3075,31 @@ html[data-theme="light"] textarea {
 
       <!-- SUB 1.1: Overview, Safe-to-Spend, Hero, Net Worth, Auditor -->
       <div class="sub-panel active" id="sub-dash-overview">
+        <!-- NEW V7: Backup Guard Reminder Banner -->
+        <div class="backup-guard-bar" id="backupGuardBar">
+          <div>
+            <strong>🛡️ Напомняне за архив (Backup Guard):</strong>
+            <span id="backupGuardText">Не си правил резервно копие скоро. Запази данните си с 1 клик.</span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-gold btn-sm" id="btnQuickBackupNow">⬇ Изтегли архив сега</button>
+            <button class="btn btn-glass btn-sm" id="btnDismissBackupGuard">По-късно</button>
+          </div>
+        </div>
+
+        <!-- NEW V7: Top 4 Customizable Home Widgets + Guided Weekly Review -->
+        <div class="between" style="margin-bottom:-6px;">
+          <div class="row" style="gap:6px;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);" id="lblTopWidgets">⚡ Твоите Топ 4 уиджета</span>
+            <button class="help-q" data-help="topwidgets">?</button>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="btn btn-gold btn-sm" id="btnOpenWeeklyReview">🗓️ Неделен преглед (5 мин.)</button>
+            <button class="btn btn-glass btn-sm" id="btnJumpWidgetSettings">⚙️ Подреди</button>
+          </div>
+        </div>
+        <div class="top-widgets-grid" id="topWidgetsGrid"></div>
+
         <div class="sts-banner">
           <div>
             <div class="row" style="gap:6px;">
@@ -3246,6 +3407,56 @@ html[data-theme="light"] textarea {
 
       <!-- SUB 1.4: Family Emergency Vault (PIN Protected) -->
       <div class="sub-panel" id="sub-dash-vault">
+        <!-- NEW V7: Parcels & Cash-on-Delivery (COD / Dobírka) Tracker + Birthdays & Gifts -->
+        <div class="grid-2" data-mod="parcels_gifts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📦 Тракер за пратки и наложен платеж <button class="help-q" data-help="parcels">?</button></div>
+                <div class="card-sub">Zásilkovna, PPL, GLS, DPD, Econt, Speedy — следи очакваните наложени платежи (<em>dobírka</em>)</div>
+              </div>
+              <span class="badge badge-warn money-val" id="parcelsCodBadge">Наложен: 0 Kč</span>
+            </div>
+            <form id="formAddParcel" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <select id="parCarrier">
+                <option value="Zásilkovna / Packeta">📦 Zásilkovna / Packeta</option>
+                <option value="PPL">🚚 PPL</option>
+                <option value="GLS">🚚 GLS</option>
+                <option value="DPD">🚚 DPD</option>
+                <option value="Econt / Speedy">🇧🇬 Econt / Speedy</option>
+                <option value="Česká pošta">📮 Česká pošta</option>
+              </select>
+              <input type="text" id="parItem" placeholder="Какво очакваш?" required />
+              <input type="text" id="parCode" placeholder="Код за следене (по желание)" />
+              <div class="row" style="gap:6px;">
+                <input type="number" id="parCod" placeholder="Наложен Kč (0=платено)" min="0" value="0" style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div id="parcelsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎁 Рождени дни, годишнини и подаръци <button class="help-q" data-help="gifts">?</button></div>
+                <div class="card-sub">Годишен списък с идеи, бюджет и колко месечно да заделяш за подаръци</div>
+              </div>
+              <span class="badge badge-gold money-val" id="giftsMonthlyBadge">0 Kč / мес.</span>
+            </div>
+            <form id="formAddGift" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="giftPerson" placeholder="Име / Повод (напр. Рожден ден)" required />
+              <input type="date" id="giftDate" required title="Дата (ден и месец)" />
+              <input type="text" id="giftIdea" placeholder="Идея за подарък..." />
+              <div class="row" style="gap:6px;">
+                <input type="number" id="giftBudget" placeholder="Бюджет (Kč)" min="50" value="1000" required style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div id="giftsList"></div>
+          </div>
+        </div>
+
         <!-- NEW V6: Family Documents & Expiry Center (90d / 30d alerts) -->
         <div class="card">
           <div class="card-header">
@@ -3371,6 +3582,18 @@ html[data-theme="light"] textarea {
             </div>
             <div class="muted mt-12" id="allocSummary"></div>
           </div>
+        </div>
+
+        <!-- NEW V7: Monthly Budget Envelopes (Category Caps) -->
+        <div class="card" data-mod="envelopes">
+          <div class="card-header">
+            <div>
+              <div class="card-title">✉️ Месечни тавани по категории (Budget Envelopes) <button class="help-q" data-help="envelopes">?</button></div>
+              <div class="card-sub">Задай лимит за всяко перо — светва в жълто при 80% и в червено при превишаване</div>
+            </div>
+            <span class="badge badge-gold money-val" id="envelopesTotalBadge">Лимити: 0 Kč</span>
+          </div>
+          <div class="grid-2" style="gap:10px;" id="envelopesGrid"></div>
         </div>
 
         <!-- NEW V5: Family Fair Split -->
@@ -3573,6 +3796,48 @@ html[data-theme="light"] textarea {
           </div>
         </div>
 
+        <!-- NEW V7: IOU Tracker & 30-Day Cooling-Off Wishlist -->
+        <div class="grid-2" data-mod="iou_wishlist">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🤝 Кой ми дължи / На кого дължа (IOU) <button class="help-q" data-help="iou">?</button></div>
+                <div class="card-sub">Лични заеми с приятели и колеги — бутонът „Върнато“ обновява баланса</div>
+              </div>
+              <span class="badge badge-gold money-val" id="iouNetBadge">Баланс: 0 Kč</span>
+            </div>
+            <form id="formAddIou" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <select id="iouDir">
+                <option value="owed_to_me">🟢 Дължат ми (+)</option>
+                <option value="i_owe">🔴 Аз дължа (−)</option>
+              </select>
+              <input type="text" id="iouPerson" placeholder="Име на човек" required />
+              <input type="number" id="iouAmount" placeholder="Сума (Kč)" min="1" required />
+              <div class="row" style="gap:6px;">
+                <input type="text" id="iouNote" placeholder="За какво?" style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div id="iouList"></div>
+          </div>
+
+          <div class="card card-gold">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⏳ Списък с желания „Правило 30 дни“ <button class="help-q" data-help="wishlist30">?</button></div>
+                <div class="card-sub">Отложи покупката с 30 дни — ако се откажеш, прати парите в PLAN 2030!</div>
+              </div>
+              <span class="badge badge-ok money-val" id="wishSavedBadge">Спестени: 0 Kč</span>
+            </div>
+            <form id="formAddWish" class="row" style="gap:6px; margin-bottom:10px;">
+              <input type="text" id="wishName" placeholder="Желана вещ (напр. Слушалки)" style="flex:1; min-width:130px;" required />
+              <input type="number" id="wishPrice" placeholder="Цена (Kč)" min="50" style="width:105px;" required />
+              <button type="submit" class="btn btn-gold btn-sm">+ 30 дни</button>
+            </form>
+            <div id="wishList"></div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-header">
             <div>
@@ -3701,6 +3966,33 @@ html[data-theme="light"] textarea {
               <button class="btn btn-gold btn-sm" id="btnCheckoutShop" style="flex:1;">💳 На касата → Запиши в „Храна“</button>
               <button class="btn btn-danger btn-sm" id="btnClearShop">Изчисти</button>
             </div>
+          </div>
+        </div>
+
+        <!-- NEW V7: Personal Price Book ("Къде е по-евтино?") -->
+        <div class="card" data-mod="pricebook">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🏷️ Личен ценовник „Къде е по-евтино?“ (Price Book) <button class="help-q" data-help="pricebook">?</button></div>
+              <div class="card-sub">Автоматично изчислява цената за килограм / литър и маркира най-изгодния магазин</div>
+            </div>
+            <input type="text" id="pbSearch" placeholder="🔍 Филтрирай стока..." style="width:170px; padding:6px 10px; font-size:0.78rem;" />
+          </div>
+          <form id="formAddPriceBook" class="grid-4" style="gap:8px; margin-bottom:10px;">
+            <input type="text" id="pbItem" placeholder="Стока (напр. Пилешко / Масло)" required />
+            <input type="text" id="pbStore" placeholder="Магазин (Lidl, Kaufland...)" required />
+            <input type="number" id="pbPrice" placeholder="Цена (Kč)" step="0.1" min="1" required />
+            <div class="row" style="gap:6px;">
+              <input type="number" id="pbQty" placeholder="Кол." step="0.01" min="0.01" value="1" required style="width:74px;" />
+              <select id="pbUnit" style="width:auto; padding:8px 6px;"><option value="кг">кг</option><option value="л">л</option><option value="бр">бр</option></select>
+              <button type="submit" class="btn btn-gold btn-sm">+</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Стока</th><th>Магазин</th><th>Цена / Опаковка</th><th>Цена за единица</th><th></th></tr></thead>
+              <tbody id="priceBookBody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -3834,6 +4126,65 @@ html[data-theme="light"] textarea {
           </div>
         </div>
 
+        <!-- NEW V7: Utilities Meter Readings (Přeplatek / Nedoplatek) -->
+        <div class="card card-gold" data-mod="utilities">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚡ Отчети за ток, вода и отопление (Přeplatek / Nedoplatek) <button class="help-q" data-help="utilities">?</button></div>
+              <div class="card-sub">Записвай показанията от измервателите и сравнявай реалния разход с месечните си аванси (<em>zálohy</em>)</div>
+            </div>
+            <span class="badge badge-gold money-val" id="utilForecastBadge">Прогноза: —</span>
+          </div>
+          <div class="grid-3" style="gap:8px; margin-bottom:10px;">
+            <div class="field"><label>Месечен аванс / Záloha (Kč)</label><input type="number" id="utilZaloha" value="2500" min="0" step="100" /></div>
+            <div class="field"><label>Цена за 1 kWh ток (Kč)</label><input type="number" id="utilKwhPrice" value="6.8" step="0.1" min="0.5" /></div>
+            <div class="field"><label>Цена за 1 m³ вода (Kč)</label><input type="number" id="utilWaterPrice" value="135" step="5" min="10" /></div>
+          </div>
+          <form id="formAddMeter" class="grid-4" style="gap:8px; margin-bottom:12px;">
+            <input type="month" id="metMonth" required />
+            <input type="number" id="metKwh" placeholder="Електромер (kWh)" step="0.1" min="0" required />
+            <input type="number" id="metWater" placeholder="Водомер (m³)" step="0.01" min="0" required />
+            <button type="submit" class="btn btn-gold btn-sm">+ Запиши отчет</button>
+          </form>
+          <div class="chart-box-sm" style="height:185px; margin-bottom:10px;"><canvas id="chartUtilities"></canvas></div>
+          <div id="metersList"></div>
+        </div>
+
+        <!-- NEW V7: Home Inventory (Items/Boxes) + Cost-Per-Use Tracker -->
+        <div class="grid-2" data-mod="inventory_cpu">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📦 Домашен инвентар (Техника, инструменти и кутии) <button class="help-q" data-help="inventory">?</button></div>
+                <div class="card-sub">Местоположение, кашон/склад и ориентировъчна стойност</div>
+              </div>
+              <span class="badge badge-gold money-val" id="invHomeTotalBadge">0 Kč</span>
+            </div>
+            <form id="formAddHomeInv" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="hiName" placeholder="Вещ / Съдържание (напр. Кутия #5 / Бормашина)" required />
+              <input type="text" id="hiLoc" placeholder="Къде е? (напр. Склад / Гардероб / Кола)" required />
+              <input type="number" id="hiVal" placeholder="Стойност (Kč)" min="0" value="0" />
+              <button type="submit" class="btn btn-gold btn-sm">+ Добави в инвентара</button>
+            </form>
+            <div id="homeInvList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🧮 Цена на ползване (Cost-Per-Use) <button class="help-q" data-help="costperuse">?</button></div>
+                <div class="card-sub">Отбелязвай ползванията на скъпа техника, уреди или дрехи</div>
+              </div>
+            </div>
+            <form id="formAddCpu" class="row" style="gap:6px; margin-bottom:10px;">
+              <input type="text" id="cpuName" placeholder="Покупка (напр. Air Fryer / Колело)" style="flex:1; min-width:130px;" required />
+              <input type="number" id="cpuPrice" placeholder="Цена (Kč)" min="100" style="width:100px;" required />
+              <button type="submit" class="btn btn-gold btn-sm">+</button>
+            </form>
+            <div id="cpuList"></div>
+          </div>
+        </div>
+
         <!-- NEW V6: Home Renovation & DIY Project Planner -->
         <div class="card">
           <div class="card-header">
@@ -3925,6 +4276,7 @@ html[data-theme="light"] textarea {
       <div class="subtab-bar" data-subbar="income">
         <button class="subtab-btn active" data-sub="inc-side">🚀 Доходи, ETF & Дивиденти</button>
         <button class="subtab-btn" data-sub="inc-salary">💼 Смени, Заплата & Оферта</button>
+        <button class="subtab-btn" data-sub="inc-crm">🧾 Клиенти, Фактури & QR</button>
         <button class="subtab-btn" data-sub="inc-alt">🪙 Злато, Крипто & Цени</button>
         <button class="subtab-btn" data-sub="inc-tax">🇨🇿 DIP & OSVČ</button>
         <button class="subtab-btn" data-sub="inc-cz">🗣️ Чешки речник</button>
@@ -4020,6 +4372,45 @@ html[data-theme="light"] textarea {
             </table>
           </div>
         </div>
+        <!-- NEW V7: Content & Project ROI + Portfolio Rebalancing (Tax-Free) -->
+        <div class="grid-2" data-mod="roi_rebal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎬 ROI на времето (Съдържание & Проекти) <button class="help-q" data-help="contentroi">?</button></div>
+                <div class="card-sub">Виж кои видеа, продукти или услуги ти носят най-много крони на час труд</div>
+              </div>
+              <span class="badge badge-ok money-val" id="roiAvgHourBadge">0 Kč / ч.</span>
+            </div>
+            <form id="formAddRoi" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="roiTitle" placeholder="Проект / Видео / Продукт" required />
+              <input type="number" id="roiHours" placeholder="Вложени часове" step="0.5" min="0.5" required />
+              <input type="number" id="roiViews" placeholder="Гледания / Продажби" min="0" value="0" />
+              <div class="row" style="gap:6px;">
+                <input type="number" id="roiRev" placeholder="Приход (Kč)" min="0" required style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div id="roiList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚖️ Ребалансиране на портфейла (без продажба) <button class="help-q" data-help="rebalance">?</button></div>
+                <div class="card-sub">Насочва новата месечна вноска, без да нарушава 3-годишния чешки <em>časový test</em></div>
+              </div>
+            </div>
+            <div class="grid-4" style="gap:6px; margin-bottom:10px;">
+              <div class="field"><label>Цел ETF %</label><input type="number" id="rebEtfPct" value="70" min="0" max="100" /></div>
+              <div class="field"><label>Цел Резерв %</label><input type="number" id="rebCashPct" value="20" min="0" max="100" /></div>
+              <div class="field"><label>Цел Злато/Алт %</label><input type="number" id="rebAltPct" value="10" min="0" max="100" /></div>
+              <div class="field"><label>Нова вноска (Kč)</label><input type="number" id="rebNewMoney" value="5000" min="500" step="500" /></div>
+            </div>
+            <div id="rebalanceOutput" class="stack" style="gap:7px;"></div>
+          </div>
+        </div>
+
         <!-- NEW V6: Dividend & Interest Passive Income Calendar -->
         <div class="card card-gold">
           <div class="card-header">
@@ -4193,9 +4584,149 @@ html[data-theme="light"] textarea {
             </div>
           </div>
         </div>
+        <!-- NEW V7: Czech Sick Leave (Nemocenská) & Vacation + City/Country Relocation Comparator -->
+        <div class="grid-2" data-mod="sick_reloc">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🏥 Болнични (Nemocenská) & Отпуск в Чехия <button class="help-q" data-help="sickleave">?</button></div>
+                <div class="card-sub">Ориентировъчна нетна сума: дни 1–14 работодател (60% редуц.), дни 15+ ČSSZ</div>
+              </div>
+            </div>
+            <div class="grid-3" style="gap:8px; margin-bottom:10px;">
+              <div class="field"><label>Брутна заплата (Kč)</label><input type="number" id="skGross" value="35000" step="1000" /></div>
+              <div class="field"><label>Календарни дни болничен</label><input type="number" id="skDays" value="10" min="0" max="90" /></div>
+              <div class="field"><label>Работни дни платен отпуск</label><input type="number" id="skVacDays" value="5" min="0" max="25" /></div>
+            </div>
+            <div class="kpi-card" id="sickLeaveOut"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🌍 Сравнител на градове / държави (Relocation) <button class="help-q" data-help="relocation">?</button></div>
+                <div class="card-sub">Къде реално спестяваш повече (напр. Биловец vs. Прага или Чехия vs. България в €)</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <div class="kpi-card" style="gap:6px;">
+                <input type="text" id="relCityA" value="Локация А (CZ)" style="font-weight:700; padding:6px 8px;" />
+                <select id="relCurrA"><option value="CZK" selected>Валута: Kč</option><option value="EUR">Валута: €</option></select>
+                <input type="number" id="relIncA" value="32000" placeholder="Нето доход" />
+                <input type="number" id="relCostA" value="19000" placeholder="Наем + храна + път" />
+              </div>
+              <div class="kpi-card" style="gap:6px;">
+                <input type="text" id="relCityB" value="Локация Б (BG / EUR)" style="font-weight:700; padding:6px 8px;" />
+                <select id="relCurrB"><option value="CZK">Валута: Kč</option><option value="EUR" selected>Валута: €</option></select>
+                <input type="number" id="relIncB" value="1300" placeholder="Нето доход" />
+                <input type="number" id="relCostB" value="850" placeholder="Наем + храна + път" />
+              </div>
+            </div>
+            <div class="verdict-box" id="relocVerdictOut"></div>
+          </div>
+        </div>
       </div>
 
-      
+      <!-- SUB 3.2A: NEW V7 Mini CRM, Czech Invoice (PDF+QR), Client Quote (PDF), Contracts (PDF) & Offline QR Generator -->
+      <div class="sub-panel" id="sub-inc-crm">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👥 Мини CRM за клиенти и поръчки <button class="help-q" data-help="crm">?</button></div>
+              <div class="card-sub">Запитване → Оферта → В работа → Платено + дата за напомняне</div>
+            </div>
+            <span class="badge badge-ok money-val" id="crmPipelineBadge">Активни: 0 Kč</span>
+          </div>
+          <form id="formAddCrm" class="grid-4" style="gap:8px; margin-bottom:12px;">
+            <input type="text" id="crmClient" placeholder="Клиент / Фирма" required />
+            <input type="text" id="crmContact" placeholder="Тел. / Имейл" />
+            <input type="number" id="crmValue" placeholder="Стойност (Kč)" min="0" value="2500" />
+            <select id="crmStage">
+              <option value="Запитване">📩 Запитване</option>
+              <option value="Оферта">📄 Оферта</option>
+              <option value="В работа">⚙️ В работа</option>
+              <option value="Платено">✅ Платено</option>
+            </select>
+            <input type="text" id="crmNote" placeholder="Описание на услугата / бележка" style="grid-column: span 2;" />
+            <input type="date" id="crmFollowup" title="Напомняне за контакт" />
+            <button type="submit" class="btn btn-gold btn-sm">+ Добави клиент</button>
+          </form>
+          <div id="crmList"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-gold">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🧾 Чешка фактура (PDF + QR Platba) <button class="help-q" data-help="invoice">?</button></div>
+                <div class="card-sub">За <em>Neplátce DPH</em> — генерира готова фактура с истински сканируем QR Platba код</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="field"><label>Номер на фактура</label><input type="text" id="invDocNum" value="2027-001" /></div>
+              <div class="field"><label>Твое име / Фирма (Dodavatel)</label><input type="text" id="invSeller" value="OQENTRA · Венелин Колев (Neplátce DPH)" /></div>
+              <div class="field"><label>Твой IBAN (CZ... за QR Platba)</label><input type="text" id="invIban" value="CZ6508000000192000145399" /></div>
+              <div class="field"><label>Клиент (Odběratel)</label><input type="text" id="invClientName" placeholder="Име / Фирма на клиента" value="Клиент s.r.o." /></div>
+              <div class="field" style="grid-column: 1 / -1;"><label>Описание на услугата / продукта</label><input type="text" id="invServiceDesc" value="Дигитална услуга / Монтаж и ремонт" /></div>
+              <div class="field"><label>Сума (Kč)</label><input type="number" id="invDocAmount" value="3500" min="1" /></div>
+              <div class="field"><label>Падеж (Splatnost)</label><input type="date" id="invDocDue" /></div>
+            </div>
+            <div class="row mt-12">
+              <button class="btn btn-gold btn-sm" id="btnPrintCzInvoice">🖨️ Фактура PDF + QR</button>
+              <button class="btn btn-glass btn-sm" id="btnPrintClientQuote">📄 Клиентска Оферта PDF</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📱 Офлайн генератор на QR кодове (PNG) <button class="help-q" data-help="qrgen">?</button></div>
+                  <div class="card-sub">Wi-Fi, линк, визитка (vCard) или QR Platba — свали като снимка</div>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+                <select id="qrgType">
+                  <option value="url">🌐 Уеб линк / Канал</option>
+                  <option value="wifi">📶 Домашен Wi-Fi</option>
+                  <option value="vcard">👤 Визитка (vCard)</option>
+                  <option value="spd">💳 Чешки QR Platba (SPD)</option>
+                </select>
+                <input type="text" id="qrgVal1" placeholder="Линк / Име на Wi-Fi / Име / IBAN" value="https://youtube.com/@SmartWayGo" />
+                <input type="text" id="qrgVal2" placeholder="Парола Wi-Fi / Телефон / Сума Kč" />
+                <button class="btn btn-gold btn-sm" id="btnGenQrCode">⚡ Генерирай QR</button>
+              </div>
+              <div class="qr-preview-box" id="qrgCanvasWrap" style="display:none;">
+                <canvas id="qrgCanvas" width="220" height="220"></canvas>
+              </div>
+              <div class="row mt-8" style="justify-content:center;">
+                <button class="btn btn-glass btn-sm" id="btnDownloadQrPng" style="display:none;">⬇ Изтегли QR като PNG</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📝 Договори и протоколи (PDF шаблони) <button class="help-q" data-help="contracts">?</button></div>
+                  <div class="card-sub">Приемо-предавателен протокол или чешки договор (<em>Kupní smlouva</em>)</div>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:8px;">
+                <select id="docTplType">
+                  <option value="kupni">🇨🇿 Kupní smlouva (Покупко-продажба CZ)</option>
+                  <option value="protocol">🤝 Приемо-предавателен протокол (BG)</option>
+                </select>
+                <input type="text" id="docPartyA" placeholder="Продавач / Изпълнител" value="Венелин Колев" />
+                <input type="text" id="docPartyB" placeholder="Купувач / Възложител" value="Име на другата страна" />
+                <input type="text" id="docSubject" placeholder="Предмет (напр. Автомобил / Услуга)" value="Услуга / Вещ" />
+                <input type="number" id="docPrice" placeholder="Цена (Kč)" value="5000" />
+                <button class="btn btn-gold btn-sm" id="btnPrintContract">🖨️ Генерирай PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- SUB 3.2B: NEW V6 Gold, Crypto, FX Transfers & Service Pricing -->
       <div class="sub-panel" id="sub-inc-alt">
         <div class="grid-2">
@@ -4337,6 +4868,17 @@ html[data-theme="light"] textarea {
             </div>
           </div>
         </div>
+        <!-- NEW V7: Czech Annual Tax Calendar Checklist -->
+        <div class="card" data-mod="taxcal">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📅 Чешки данъчен календар (Годишни срокове) <button class="help-q" data-help="taxcal">?</button></div>
+              <div class="card-sub">Ключовите дати в Чехия за служители (<em>roční zúčtování</em>) и странична дейност (OSVČ)</div>
+            </div>
+            <span class="badge badge-gold" id="taxCalDoneBadge">0 / 5 отметнати</span>
+          </div>
+          <div class="stack" style="gap:8px;" id="taxCalList"></div>
+        </div>
       </div>
 
       <!-- SUB 3.4: Offline Czech Financial Phrasebook -->
@@ -4455,6 +4997,32 @@ html[data-theme="light"] textarea {
             </div>
           </div>
         </div>
+        <!-- NEW V7: Contribution Escalator (Lifestyle Inflation Shield) -->
+        <div class="card card-gold" data-mod="escalator">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚀 Ескалатор на вноската (+5% / +10% годишно) <button class="help-q" data-help="escalator">?</button></div>
+              <div class="card-sub">Виж колко по-бързо стигаш целта, ако при всяко годишно повишение увеличаваш вноската си</div>
+            </div>
+            <span class="badge badge-ok money-val" id="escBonusBadge">+0 Kč бонус</span>
+          </div>
+          <div class="grid-3" style="gap:10px; align-items:center;">
+            <div class="field">
+              <label>Годишно увеличение на вноската <span class="val" id="escPctLbl">+10% / год.</span></label>
+              <input type="range" id="escPctSlider" min="0" max="25" step="1" value="10" />
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Капитал след 4 г. (48 мес.)</span>
+              <span class="kpi-val text-gold money-val" id="esc4yVal">0 Kč</span>
+              <span class="kpi-hint money-val" id="esc4yDiff">Спрямо фиксирани вноски</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Капитал след 10 г. (при 7%)</span>
+              <span class="kpi-val text-ok money-val" id="esc10yVal">0 Kč</span>
+              <span class="kpi-hint" id="escMonthsSaved">Скъсява пътя с — мес.</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- SUB 4.2: NEW V5 Rent vs Buy Property / Land Comparator -->
@@ -4559,6 +5127,7 @@ html[data-theme="light"] textarea {
     <section class="tab-panel stack" id="tab-plan">
       <div class="subtab-bar" data-subbar="plan">
         <button class="subtab-btn active" data-sub="plan-focus">⏱️ Таймер, Навици & No-Spend</button>
+        <button class="subtab-btn" data-sub="plan-life">🎓 Учене, Здраве & Бележки</button>
         <button class="subtab-btn" data-sub="plan-kanban">📌 Канбан</button>
         <button class="subtab-btn" data-sub="plan-roadmap">🗺️ План 2027–2030</button>
         <button class="subtab-btn" data-sub="plan-retro">📓 Месечен дневник</button>
@@ -4667,6 +5236,112 @@ html[data-theme="light"] textarea {
         </div>
       </div>
 
+      
+      <!-- SUB 5.1B: NEW V7 Study Planner, Career Skills, Health/Weight, Pet/Family Care & Synced Scratchpad -->
+      <div class="sub-panel" id="sub-plan-life">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎓 Учебен и изпитен планер <button class="help-q" data-help="study">?</button></div>
+                <div class="card-sub">Предмети, курсови задачи и изпити — бутонът „⚡ 30м“ ги зарежда в таймера</div>
+              </div>
+              <span class="badge badge-gold" id="studyCountBadge">0 активни</span>
+            </div>
+            <form id="formAddStudy" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="stSubject" placeholder="Предмет / Курс" required />
+              <input type="date" id="stExamDate" title="Дата на изпит / срок" />
+              <input type="text" id="stTask" placeholder="Задача / Конспект" />
+              <button type="submit" class="btn btn-gold btn-sm">+ Добави</button>
+            </form>
+            <div id="studyList"></div>
+          </div>
+
+          <div class="card card-gold">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🧭 Кариерна карта на уменията <button class="help-q" data-help="skills">?</button></div>
+                <div class="card-sub">Езици (напр. Чешки A1→B1), сертификати и какъв доход отключва всяко ниво</div>
+              </div>
+            </div>
+            <form id="formAddSkill" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="skName" placeholder="Умение (напр. Чешки език / AI)" required />
+              <input type="text" id="skLevel" placeholder="Ниво (напр. A2 → B1)" value="Напредващ" />
+              <input type="number" id="skPct" placeholder="Прогрес %" min="0" max="100" value="40" />
+              <div class="row" style="gap:6px;">
+                <input type="number" id="skIncomeUnlock" placeholder="+Доход Kč/м" min="0" value="5000" style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div class="stack" style="gap:9px;" id="skillsMapList"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">💪 Здраве, тегло и активност <button class="help-q" data-help="health">?</button></div>
+                <div class="card-sub">Проследяване на тегло, цел, вода и тренировки с графика на тренда</div>
+              </div>
+              <span class="badge badge-ok" id="healthWaterBadge">💧 0 / 8 чаши</span>
+            </div>
+            <div class="grid-3" style="gap:8px; margin-bottom:10px;">
+              <div class="field"><label>Целево тегло (кг)</label><input type="number" id="hlTargetKg" step="0.5" value="80" /></div>
+              <div class="field"><label>Днешно тегло (кг)</label><input type="number" id="hlCurrKg" step="0.1" placeholder="напр. 89.5" /></div>
+              <div class="row" style="align-items:end; gap:5px;">
+                <button class="btn btn-gold btn-sm" id="btnLogWeight" style="flex:1;">+ Тегло</button>
+                <button class="btn btn-glass btn-sm" id="btnAddWater" title="+1 чаша вода">💧+1</button>
+              </div>
+            </div>
+            <div class="chart-box-sm" style="height:175px;"><canvas id="chartHealth"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🐾 Грижи и профилактика (Семейство / Любимци) <button class="help-q" data-help="carecal">?</button></div>
+                <div class="card-sub">Ваксини, обезпаразитяване, профилактични прегледи и месечен бюджет</div>
+              </div>
+              <span class="badge badge-gold money-val" id="careBudgetBadge">Бюджет: 0 Kč/мес.</span>
+            </div>
+            <form id="formAddCare" class="grid-2" style="gap:8px; margin-bottom:10px;">
+              <input type="text" id="careWho" placeholder="За кого (напр. Кучета / Профилактика)" required />
+              <input type="text" id="careTask" placeholder="Грижа (напр. Ваксина / Храна)" required />
+              <input type="date" id="careDate" required />
+              <div class="row" style="gap:6px;">
+                <input type="number" id="careCost" placeholder="Сума (Kč)" min="0" value="500" style="flex:1;" />
+                <button type="submit" class="btn btn-gold btn-sm">+</button>
+              </div>
+            </form>
+            <div id="careList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📝 Синхронизирани „Бързи бележки“ (Scratchpad) <button class="help-q" data-help="scratchpad">?</button></div>
+              <div class="card-sub">Офлайн бележник с тагове — синхронизира се автоматично през Firebase между телефона и лаптопа</div>
+            </div>
+          </div>
+          <form id="formAddNote" class="stack" style="gap:8px; margin-bottom:12px;">
+            <div class="row" style="gap:8px;">
+              <input type="text" id="noteTitle" placeholder="Заглавие (напр. Размери шкаф / Идея видео)" style="flex:1;" required />
+              <select id="noteTag" style="width:auto;">
+                <option value="💡 Идея">💡 Идея</option>
+                <option value="📐 Размери / DIY">📐 Размери / DIY</option>
+                <option value="💰 Финанси">💰 Финанси</option>
+                <option value="📋 Списък">📋 Списък</option>
+              </select>
+            </div>
+            <textarea id="noteBody" placeholder="Текст, размери, списък или бележка..." required></textarea>
+            <button type="submit" class="btn btn-gold btn-sm" style="align-self:flex-start;">💾 Запази бележка</button>
+          </form>
+          <div class="grid-2" style="gap:10px;" id="scratchpadList"></div>
+        </div>
+      </div>
+
       <!-- SUB 5.2: Mini Kanban -->
       <div class="sub-panel" id="sub-plan-kanban">
         <div class="card">
@@ -4763,6 +5438,29 @@ html[data-theme="light"] textarea {
 
     <!-- ==================== TAB 6: SETTINGS, THEMES, NOTIFICATIONS, PIN & SYNC ==================== -->
     <section class="tab-panel stack" id="tab-settings">
+      <!-- NEW V7: Top 4 Home Widgets Customizer & Module Manager -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚡ Избор на Топ 4 уиджета за Таблото <button class="help-q" data-help="topwidgets">?</button></div>
+              <div class="card-sub">Избери кои 4 бързи карти да виждаш най-отгоре при отваряне</div>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:8px;" id="widgetPickerGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧩 Мениджър на модулите (Изчистен екран) <button class="help-q" data-help="modmanager">?</button></div>
+              <div class="card-sub">Скрий секциите, които не ползваш — интерфейсът остава лек и подреден</div>
+            </div>
+          </div>
+          <div class="mod-toggle-grid" id="moduleManagerGrid"></div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div>
@@ -4877,6 +5575,20 @@ html[data-theme="light"] textarea {
               ⬆ Импорт JSON
               <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
             </label>
+          </div>
+          <div class="mt-12" style="border-top:1px solid var(--glass-border); padding-top:12px;">
+            <div class="between" style="margin-bottom:8px;">
+              <strong style="font-size:0.84rem;">🔐 Криптиран архив с парола (AES-256) <button class="help-q" data-help="aesbackup">?</button></strong>
+              <span class="muted" id="lastBackupLabel">Последен архив: никога</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              <input type="password" id="aesPasswordInput" placeholder="Парола за криптиране / декриптиране" style="flex:1; min-width:170px;" />
+              <button class="btn btn-gold btn-sm" id="btnExportAes">🔒 Експорт AES-256</button>
+              <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+                🔓 Импорт AES
+                <input type="file" id="inputImportAes" accept=".oqenc,.json" style="display:none;" />
+              </label>
+            </div>
           </div>
           <div class="mt-16">
             <button class="btn btn-danger btn-sm" id="btnResetAll">🗑️ Нулирай всички данни</button>
@@ -5096,6 +5808,44 @@ html[data-theme="light"] textarea {
     </div>
   </div>
 
+  
+  <!-- NEW V7: Guided 5-Min Weekly Review Modal -->
+  <div class="modal-backdrop" id="weeklyReviewModal" role="dialog" aria-modal="true" aria-labelledby="wrTitle">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 id="wrTitle" style="font-size:1.05rem;">🗓️ Воден „Неделен преглед“ (5 мин.)</h3>
+        <button class="btn btn-glass btn-sm" id="btnCloseWrModal">✕</button>
+      </div>
+      <div class="review-dots" id="wrDots">
+        <div class="review-dot active"></div><div class="review-dot"></div><div class="review-dot"></div><div class="review-dot"></div>
+      </div>
+
+      <div class="review-step active" id="wrStep1">
+        <div style="font-weight:700; color:var(--gold-300);">Стъпка 1 / 4 · Обобщение на разходите</div>
+        <div class="kpi-card" id="wrSpendSummary"></div>
+      </div>
+      <div class="review-step" id="wrStep2">
+        <div style="font-weight:700; color:var(--gold-300);">Стъпка 2 / 4 · Предстоящи сметки и пратки</div>
+        <div class="kpi-card" id="wrBillsSummary"></div>
+      </div>
+      <div class="review-step" id="wrStep3">
+        <div style="font-weight:700; color:var(--gold-300);">Стъпка 3 / 4 · Меню и пазар за новата седмица</div>
+        <div class="kpi-card" id="wrMealSummary"></div>
+      </div>
+      <div class="review-step" id="wrStep4">
+        <div style="font-weight:700; color:var(--gold-300);">Стъпка 4 / 4 · Избери 3 главни задачи за седмицата</div>
+        <input type="text" id="wrGoal1" placeholder="1. Главна задача (напр. 5 000 Kč превод / OQENTRA)" />
+        <input type="text" id="wrGoal2" placeholder="2. Втора задача (напр. 5 дни без кафе навън)" />
+        <input type="text" id="wrGoal3" placeholder="3. Трета задача (напр. 3 урока чешки)" />
+      </div>
+
+      <div class="between mt-16">
+        <button class="btn btn-glass btn-sm" id="btnWrPrev">← Назад</button>
+        <button class="btn btn-gold btn-sm" id="btnWrNext">Напред →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Printable Monthly PDF Report Container -->
   <div class="print-only" id="printReportArea"></div>
 
@@ -5120,8 +5870,8 @@ html[data-theme="light"] textarea {
     try { window.localStorage.setItem(key, val); } catch { /* memory fallback */ }
   }
 
-  const STORAGE_KEY = 'oqentra_plan_2030_v6';
-  const LEGACY_KEYS = ['oqentra_plan_2030_v5', 'oqentra_plan_2030_v4', 'oqentra_plan_2030_v3', 'oqentra_plan_2030_v2'];
+  const STORAGE_KEY = 'oqentra_plan_2030_v7';
+  const LEGACY_KEYS = ['oqentra_plan_2030_v6', 'oqentra_plan_2030_v5', 'oqentra_plan_2030_v4', 'oqentra_plan_2030_v3', 'oqentra_plan_2030_v2'];
 
   // ---- BUILT-IN GUIDE & "КОЕ КАКВО Е" DICTIONARY ----
   const HELP_DOCS = {
@@ -5316,6 +6066,114 @@ html[data-theme="light"] textarea {
     retro: {
       title: '📓 Месечна ретроспекция и дневник на решенията',
       body: 'Отдели 3 минути в края на месеца, за да запишеш най-добрия си ход, къде са изтекли пари и фокуса за новия месец. Записите влизат и в PDF отчета.'
+    },
+    topwidgets: {
+      title: '⚡ Персонализируеми Топ 4 уиджета',
+      body: 'Избери от Настройки кои 4 бързи карти да виждаш най-отгоре на Таблото при всяко отваряне — с 1 клик те отвеждат директно в съответния модул.'
+    },
+    parcels: {
+      title: '📦 Тракер за пратки и наложен платеж (Dobírka)',
+      body: 'Записвай очаквани пратки от Zásilkovna, PPL, GLS, DPD, Econt или Speedy. Всички наложени платежи се сумират горе, за да няма изненади в бюджета.'
+    },
+    gifts: {
+      title: '🎁 Рождени дни, годишнини и подаръци',
+      body: 'Отброява дните до следващия празник, пази идеите ти за подаръци и смята автоматично колко крони месечно да отделяш за подаръци през годината.'
+    },
+    envelopes: {
+      title: '✉️ Месечни тавани по категории (Budget Envelopes)',
+      body: 'Задай твърд месечен лимит за всяка категория разходи. Лентите отчитат разходите за текущия месец и светват в жълто при 80% и в червено при надвишаване.'
+    },
+    iou: {
+      title: '🤝 Кой ми дължи / На кого дължа (IOU)',
+      body: 'Проследява лични заеми с приятели или колеги. При натискане на „✓ Върнато“ записът се приключва и може да обнови баланса ти.'
+    },
+    wishlist30: {
+      title: '⏳ Списък с желания „Правило 30 дни“',
+      body: 'Най-силният анти-импулс трик: добавяш желана покупка с 30-дневен таймер. Ако след месец се откажеш, натискаш „🛡️ Пропусни и спести“ и сумата влиза в PLAN 2030.'
+    },
+    pricebook: {
+      title: '🏷️ Личен ценовник „Къде е по-евтино?“ (Price Book)',
+      body: 'Въвеждаш стока, магазин, цена и грамаж/литри. Приложението пресмята цената за 1 кг / 1 л и оцветява в зелено най-изгодния магазин за всяка стока.'
+    },
+    utilities: {
+      title: '⚡ Отчети за ток и вода (Přeplatek / Nedoplatek)',
+      body: 'При 2 или повече месечни отчета от електромера и водомера смята реалното месечно потребление в крони и го сравнява с месечния ти аванс (záloha), за да знаеш дали ще ти връщат пари (přeplatek) или ще доплащаш (nedoplatek).'
+    },
+    inventory: {
+      title: '📦 Домашен инвентар (Вещи, инструменти и кутии)',
+      body: 'Помага да знаеш точно в коя кутия, шкаф или склад се намира всяка вещ и каква е общата стойност на имуществото ти.'
+    },
+    costperuse: {
+      title: '🧮 Цена на ползване (Cost-Per-Use)',
+      body: 'Всеки път, когато използваш скъп уред, инструмент или дреха, натисни „+1“. Виждаш реалната цена на 1 употреба — отлична мярка за стойността на покупките.'
+    },
+    contentroi: {
+      title: '🎬 ROI на времето (Съдържание & Проекти)',
+      body: 'Дели прихода на вложените часове, за да видиш кои видеа, дигитални продукти или услуги ти носят най-много крони на час.'
+    },
+    rebalance: {
+      title: '⚖️ Ребалансиране на портфейла (без продажба)',
+      body: 'Изчислява как точно да разпределиш новата си месечна вноска между ETF, Резерв и Злато/Алт. активи, за да доближиш целевите проценти, без да продаваш и без да нарушаваш чешкия 3-годишен časový test.'
+    },
+    sickleave: {
+      title: '🏥 Болнични (Nemocenská) и отпуск в Чехия',
+      body: 'Ориентировъчна сметка по чешките правила: първите 14 календарни дни плаща работодателят (за работните дни в периода, ~60% от редуцирания среден доход), а от 15-ия ден — ČSSZ (60% до 30-ия ден, 66% до 60-ия, 72% след това).'
+    },
+    relocation: {
+      title: '🌍 Сравнител на градове / държави (Relocation)',
+      body: 'Приравнява две локации (в Kč или € по актуалния курс) и показва къде реалните ти месечни и годишни спестявания са по-високи.'
+    },
+    crm: {
+      title: '👥 Мини CRM за клиенти и поръчки',
+      body: 'Управлявай странични клиенти и поръчки в 4 етапа (Запитване → Оферта → В работа → Платено) с бележки и дата за проследяване.'
+    },
+    invoice: {
+      title: '🧾 Чешка фактура (PDF + QR Platba) и Оферта',
+      body: 'Създава чиста страница за печат/PDF (Neplátce DPH) с автоматично генериран сканируем QR Platba код, който клиентът плаща директно от чешкото си банково приложение.'
+    },
+    qrgen: {
+      title: '📱 Офлайн генератор на QR кодове (PNG)',
+      body: 'Създава стандартен QR код за линк, домашен Wi-Fi, дигитална визитка (vCard) или чешки QR Platba (SPD) и го сваля като PNG картинка.'
+    },
+    contracts: {
+      title: '📝 Договори и протоколи (PDF шаблони)',
+      body: 'Генерира готов за печат/PDF чешки договор за покупко-продажба (Kupní smlouva) или български приемо-предавателен протокол.'
+    },
+    taxcal: {
+      title: '📅 Чешки данъчен календар (Годишни срокове)',
+      body: 'Отмятай годишните стъпки: искане за roční zúčtování до 15 февруари, данъчна декларация на хартия до 1 април или електронно до 2 май, и отчети към ČSSZ и здравната каса при OSVČ.'
+    },
+    escalator: {
+      title: '🚀 Ескалатор на вноската (+5% / +10% годишно)',
+      body: 'Ако при всяко годишно увеличение на дохода вдигаш спестяването си с 5–10%, побеждаваш инфлацията на начина на живот и стигаш целта много по-бързо.'
+    },
+    study: {
+      title: '🎓 Учебен и изпитен планер',
+      body: 'Следи предмети, курсови задачи и изпитни дати. Бутонът „⚡ 30м“ зарежда директно темата в 30-минутния учебен таймер.'
+    },
+    skills: {
+      title: '🧭 Кариерна карта на уменията',
+      body: 'Визуализира напредъка ти по ключови умения (чешки език, AI, софтуер) и какъв допълнителен месечен доход отключва всяко умение.'
+    },
+    health: {
+      title: '💪 Здраве, тегло и активност',
+      body: 'Записвай теглото си и дневните чаши вода — финансовата независимост има смисъл, когато си здрав и енергичен.'
+    },
+    carecal: {
+      title: '🐾 Календар за грижи и профилактика',
+      body: 'Напомня за ваксини, обезпаразитяване, прегледи и следи месечния бюджет за семейство и домашни любимци.'
+    },
+    scratchpad: {
+      title: '📝 Синхронизирани „Бързи бележки“ (Scratchpad)',
+      body: 'Бърз бележник за идеи, размери, списъци и текстове — пази се офлайн и се синхронизира през Firebase между телефона и лаптопа.'
+    },
+    modmanager: {
+      title: '🧩 Мениджър на модулите',
+      body: 'Изключи модулите, които не ползваш в момента, за да остане екранът максимално изчистен и бърз. Данните не се трият — можеш да ги включиш отново по всяко време.'
+    },
+    aesbackup: {
+      title: '🔐 Криптиран архив (AES-256) и Backup Guard',
+      body: 'Криптира целия ти JSON архив с 256-битов AES-GCM ключ директно в браузъра, за да можеш спокойно да го пазиш в Google Drive или по имейл. Backup Guard ти напомня, ако минат над 30 дни без архив.'
     }
   };
 
@@ -5513,11 +6371,49 @@ html[data-theme="light"] textarea {
       { id: 'hb4', title: '📊 Записване на днешните разходи', done: false }
     ],
     badHabit: { name: 'Импулсивни кафета / вреден навик', dailyCost: 110, startDate: new Date().toISOString().slice(0, 10) },
-    retros: [] // [{ id, month, win, leak, focus }]
+    retros: [] // [{ id, month, win, leak, focus }],
+    // NEW V7 STATE FIELDS
+    lang: 'bg', // 'bg' | 'cz' | 'en'
+    lastBackupAt: 0,
+    topWidgets: ['sts', 'shifts', 'shopping', 'parcels'],
+    hiddenModules: [],
+    envelopes: {
+      'Наем и сметки': 12000,
+      'Храна': 6000,
+      'Транспорт и кола': 2500,
+      'Абонаменти': 1000,
+      'Кафе и навън': 800,
+      'Други': 1500
+    },
+    ious: [],
+    wishlist30: [],
+    wishSavedTotal: 0,
+    priceBook: [
+      { id: 'pb1', item: 'Пилешки гърди', store: 'Lidl', price: 149, qty: 1, unit: 'кг' },
+      { id: 'pb2', item: 'Пилешки гърди', store: 'Kaufland', price: 139, qty: 1, unit: 'кг' }
+    ],
+    utilities: { zaloha: 2500, kwhPrice: 6.8, waterPrice: 135, meters: [] },
+    homeInventory: [],
+    costPerUse: [],
+    contentRoi: [],
+    rebalance: { etf: 70, cash: 20, alt: 10, newMoney: 5000 },
+    crmClients: [],
+    taxCalDone: [false, false, false, false, false],
+    escalatorPct: 10,
+    parcels: [],
+    gifts: [],
+    studies: [],
+    skillsMap: [
+      { id: 'sk1', name: '🇨🇿 Чешки език', level: 'A2 → B1', pct: 45, unlock: 5000 },
+      { id: 'sk2', name: '🤖 AI & Дигитални продукти (OQENTRA)', level: 'Напредващ', pct: 60, unlock: 10000 }
+    ],
+    health: { targetKg: 80, water: 0, waterDate: new Date().toISOString().slice(0, 10), weights: [] },
+    careEvents: [],
+    scratchpad: []
   };
 
   let state = loadState();
-  let charts = { trajectory: null, netWorth: null, allocation: null, expenses: null, simulator: null, rentBuy: null, monthCmp: null, cashflow: null, dividends: null };
+  let charts = { trajectory: null, netWorth: null, allocation: null, expenses: null, simulator: null, rentBuy: null, monthCmp: null, cashflow: null, dividends: null, utilities: null, health: null };
   let deferredInstallPrompt = null;
   let pendingCsvRows = [];
   let pendingReceiptPhoto = '';
@@ -5579,7 +6475,27 @@ html[data-theme="light"] textarea {
         debtItems: Array.isArray(parsed.debtItems) ? parsed.debtItems : deepCopy(DEFAULT_STATE.debtItems),
         habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : deepCopy(DEFAULT_STATE.habits),
         badHabit: { ...DEFAULT_STATE.badHabit, ...(parsed.badHabit || {}) },
-        retros: Array.isArray(parsed.retros) ? parsed.retros : []
+        retros: Array.isArray(parsed.retros) ? parsed.retros : [],
+        topWidgets: Array.isArray(parsed.topWidgets) && parsed.topWidgets.length ? parsed.topWidgets.slice(0, 4) : deepCopy(DEFAULT_STATE.topWidgets),
+        hiddenModules: Array.isArray(parsed.hiddenModules) ? parsed.hiddenModules : [],
+        envelopes: { ...DEFAULT_STATE.envelopes, ...(parsed.envelopes || {}) },
+        ious: Array.isArray(parsed.ious) ? parsed.ious : [],
+        wishlist30: Array.isArray(parsed.wishlist30) ? parsed.wishlist30 : [],
+        priceBook: Array.isArray(parsed.priceBook) ? parsed.priceBook : deepCopy(DEFAULT_STATE.priceBook),
+        utilities: { ...DEFAULT_STATE.utilities, ...(parsed.utilities || {}), meters: Array.isArray(parsed.utilities && parsed.utilities.meters) ? parsed.utilities.meters : [] },
+        homeInventory: Array.isArray(parsed.homeInventory) ? parsed.homeInventory : [],
+        costPerUse: Array.isArray(parsed.costPerUse) ? parsed.costPerUse : [],
+        contentRoi: Array.isArray(parsed.contentRoi) ? parsed.contentRoi : [],
+        rebalance: { ...DEFAULT_STATE.rebalance, ...(parsed.rebalance || {}) },
+        crmClients: Array.isArray(parsed.crmClients) ? parsed.crmClients : [],
+        taxCalDone: Array.isArray(parsed.taxCalDone) && parsed.taxCalDone.length === 5 ? parsed.taxCalDone : [false, false, false, false, false],
+        parcels: Array.isArray(parsed.parcels) ? parsed.parcels : [],
+        gifts: Array.isArray(parsed.gifts) ? parsed.gifts : [],
+        studies: Array.isArray(parsed.studies) ? parsed.studies : [],
+        skillsMap: Array.isArray(parsed.skillsMap) ? parsed.skillsMap : deepCopy(DEFAULT_STATE.skillsMap),
+        health: { ...DEFAULT_STATE.health, ...(parsed.health || {}), weights: Array.isArray(parsed.health && parsed.health.weights) ? parsed.health.weights : [] },
+        careEvents: Array.isArray(parsed.careEvents) ? parsed.careEvents : [],
+        scratchpad: Array.isArray(parsed.scratchpad) ? parsed.scratchpad : []
       };
     } catch {
       return deepCopy(DEFAULT_STATE);
@@ -5744,6 +6660,12 @@ html[data-theme="light"] textarea {
       }
       if (document.getElementById('sub-inc-side').classList.contains('active') && document.getElementById('tab-income').classList.contains('active')) {
         renderDividendsCalendar();
+      }
+      if (document.getElementById('sub-bud-car').classList.contains('active') && document.getElementById('tab-budget').classList.contains('active')) {
+        renderUtilities();
+      }
+      if (document.getElementById('sub-plan-life').classList.contains('active') && document.getElementById('tab-plan').classList.contains('active')) {
+        renderHealthTracker();
       }
       if (document.getElementById('sub-sim-house').classList.contains('active') && document.getElementById('tab-simulator').classList.contains('active')) {
         renderRentVsBuy();
@@ -5955,6 +6877,32 @@ html[data-theme="light"] textarea {
     renderHabits();
     renderBadHabit();
     renderRetros();
+    applyLanguageUI();
+    applyModuleManagerUI();
+    renderBackupGuard();
+    renderTopWidgets();
+    renderParcels();
+    renderGifts();
+    renderEnvelopes();
+    renderIous();
+    renderWishlist30();
+    renderPriceBook();
+    renderUtilities();
+    renderHomeInventory();
+    renderCostPerUse();
+    renderContentRoi();
+    renderRebalance();
+    updateSickLeave();
+    updateRelocation();
+    renderCrm();
+    renderTaxCalendar();
+    updateEscalator();
+    renderStudyPlanner();
+    renderSkillsMap();
+    renderHealthTracker();
+    renderCareCalendar();
+    renderScratchpad();
+    renderWidgetPickerAndModules();
     renderSettings();
   }
 
@@ -5964,7 +6912,7 @@ html[data-theme="light"] textarea {
     document.getElementById('btnModePersonal').classList.toggle('active', state.mode === 'personal');
     document.getElementById('btnModeFamily').classList.toggle('active', state.mode === 'family');
     const modeTxt = state.mode === 'family' ? 'Семеен режим' : 'Чехия';
-    document.getElementById('headerSubtitle').textContent = `${modeTxt} · ${fmt(state.monthlyGoal)} / мес. · v6 Pro`;
+    document.getElementById('headerSubtitle').textContent = `${modeTxt} · ${fmt(state.monthlyGoal)} / мес. · v7`;
     updateSyncIndicatorUI();
   }
 
@@ -8743,6 +9691,1180 @@ html[data-theme="light"] textarea {
     });
   }
 
+
+  // ==========================================================================
+  // V7 ULTIMATE MODULES (31 NEW FEATURES)
+  // ==========================================================================
+
+  // ---- V7 #30: UI Language Switcher (BG / CZ / EN) ----
+  const I18N_UI = {
+    bg: {
+      tabs: ['Табло & Поток', 'Бюджет, Excel & Дом', 'Заплата, Смени & CZ', 'Симулатор & Имот', 'План, Навици & Дневник', 'Настройки & Експорт'],
+      dock: ['Табло', 'Бюджет', 'Доходи', 'FIRE', 'План', 'Още'],
+      personal: 'Личен', family: 'Семеен', help: 'Помощ',
+      topW: '⚡ Твоите Топ 4 уиджета', wrBtn: '🗓️ Неделен преглед (5 мин.)', payday: '💸 Ден на заплатата'
+    },
+    cz: {
+      tabs: ['Přehled & Cashflow', 'Rozpočet, Excel & Dům', 'Mzda, Směny & OSVČ', 'Simulátor & Nemovitost', 'Plán, Návyky & Deník', 'Nastavení & Export'],
+      dock: ['Přehled', 'Rozpočet', 'Mzda', 'FIRE', 'Plán', 'Více'],
+      personal: 'Osobní', family: 'Rodinný', help: 'Nápověda',
+      topW: '⚡ Tvoje Top 4 widgety', wrBtn: '🗓️ Týdenní přehled (5 min)', payday: '💸 Výplatní den'
+    },
+    en: {
+      tabs: ['Dashboard & Flow', 'Budget, Excel & Home', 'Salary, Shifts & CZ', 'Simulator & Property', 'Plan, Habits & Life', 'Settings & Export'],
+      dock: ['Home', 'Budget', 'Income', 'FIRE', 'Plan', 'More'],
+      personal: 'Personal', family: 'Family', help: 'Help',
+      topW: '⚡ Your Top 4 Home Widgets', wrBtn: '🗓️ Weekly Review (5 min)', payday: '💸 Payday Wizard'
+    }
+  };
+
+  function applyLanguageUI() {
+    const lang = ['bg', 'cz', 'en'].includes(state.lang) ? state.lang : 'bg';
+    document.getElementById('btnLangBG').classList.toggle('active', lang === 'bg');
+    document.getElementById('btnLangCZ').classList.toggle('active', lang === 'cz');
+    document.getElementById('btnLangEN').classList.toggle('active', lang === 'en');
+
+    const dict = I18N_UI[lang];
+    const tabKeys = ['dashboard', 'budget', 'income', 'simulator', 'plan', 'settings'];
+    tabKeys.forEach((k, idx) => {
+      document.querySelectorAll(`.side-nav-btn[data-tab="${k}"] .sn-left`).forEach((el) => {
+        const svg = el.querySelector('svg');
+        el.innerHTML = '';
+        if (svg) el.appendChild(svg);
+        el.appendChild(document.createTextNode(dict.tabs[idx]));
+      });
+      document.querySelectorAll(`.dock-btn[data-tab="${k}"]`).forEach((el) => {
+        const svg = el.querySelector('svg');
+        el.innerHTML = '';
+        if (svg) el.appendChild(svg);
+        el.appendChild(document.createTextNode(dict.dock[idx]));
+      });
+    });
+    document.getElementById('btnModePersonal').textContent = dict.personal;
+    document.getElementById('btnModeFamily').textContent = dict.family;
+    document.getElementById('lblTopWidgets').textContent = dict.topW;
+    document.getElementById('btnOpenWeeklyReview').textContent = dict.wrBtn;
+    document.getElementById('btnOpenPayday').textContent = dict.payday;
+  }
+
+  // ---- V7 #31: Backup Guard (30-Day Reminder) ----
+  let backupGuardDismissed = false;
+  function renderBackupGuard() {
+    const bar = document.getElementById('backupGuardBar');
+    const lbl = document.getElementById('lastBackupLabel');
+    const daysSince = state.lastBackupAt ? Math.floor((Date.now() - state.lastBackupAt) / 86400000) : 999;
+
+    if (state.lastBackupAt) {
+      lbl.textContent = `Последен архив: преди ${daysSince} дни (${new Date(state.lastBackupAt).toLocaleDateString('bg-BG')})`;
+    } else {
+      lbl.textContent = 'Последен архив: никога';
+    }
+
+    const hasUserData = state.saved > 0 || state.expenses.length > 2 || state.deposits.length > 0;
+    if (!backupGuardDismissed && hasUserData && daysSince >= 30) {
+      bar.classList.add('visible');
+      document.getElementById('backupGuardText').textContent = state.lastBackupAt
+        ? `Минаха ${daysSince} дни от последния ти архив. Изтегли сигурно копие за 1 секунда.`
+        : 'Вече имаш реални данни в PLAN 2030, но нямаш свален архив. Направи копие с 1 клик.';
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+
+  // ---- V7 #29: Customizable Top 4 Home Widgets ----
+  const WIDGET_CATALOG = [
+    { id: 'sts', ico: '🟢', name: 'Safe-to-Spend', tab: 'dashboard', sub: 'dash-overview', getVal: () => `${fmt(getWeeklySafeToSpend())}/седм.`, getSub: () => `Дневно: ${fmt(getWeeklySafeToSpend() / 7)}` },
+    { id: 'shifts', ico: '📆', name: 'Смени → Заплата', tab: 'income', sub: 'inc-salary', getVal: () => document.getElementById('shiftForecastNetBadge').textContent.replace('Прогноза нето: ', ''), getSub: () => `${state.shiftCalendar.filter((x) => x > 0).length} смени отбелязани` },
+    { id: 'shopping', ico: '🛒', name: 'Количка пазар', tab: 'budget', sub: 'bud-shopqr', getVal: () => fmt(state.shoppingList.reduce((a, i) => a + Number(i.price || 0), 0)), getSub: () => `${state.shoppingList.length} продукта` },
+    { id: 'parcels', ico: '📦', name: 'Пратки & Наложен', tab: 'dashboard', sub: 'dash-vault', getVal: () => fmt(state.parcels.filter((p) => !p.delivered).reduce((a, p) => a + Number(p.cod || 0), 0)), getSub: () => `${state.parcels.filter((p) => !p.delivered).length} чакащи пратки` },
+    { id: 'timer', ico: '⏱️', name: 'Фокус време', tab: 'plan', sub: 'plan-focus', getVal: () => `${state.focusMinutes} мин.`, getSub: () => `Серия: ${getStreakCount()} / 7 дни` },
+    { id: 'health', ico: '💪', name: 'Тегло & Вода', tab: 'plan', sub: 'plan-life', getVal: () => state.health.weights.length ? `${state.health.weights[state.health.weights.length - 1].kg} кг` : `Цел ${state.health.targetKg} кг`, getSub: () => `💧 ${state.health.water || 0} / 8 чаши днес` },
+    { id: 'crm', ico: '👥', name: 'Клиенти (CRM)', tab: 'income', sub: 'inc-crm', getVal: () => fmt(state.crmClients.filter((c) => c.stage !== 'Платено').reduce((a, c) => a + Number(c.value || 0), 0)), getSub: () => `${state.crmClients.length} общо клиенти` },
+    { id: 'car', ico: '🚗', name: 'Кола & STK', tab: 'budget', sub: 'bud-car', getVal: () => document.getElementById('carL100Badge').textContent.replace('Разход: ', ''), getSub: () => state.car.stkDate ? `STK: ${state.car.stkDate}` : 'Въведи STK дата' }
+  ];
+
+  function renderTopWidgets() {
+    const grid = document.getElementById('topWidgetsGrid');
+    const selected = (state.topWidgets || ['sts', 'shifts', 'shopping', 'parcels']).slice(0, 4);
+    grid.innerHTML = selected.map((wid) => {
+      const def = WIDGET_CATALOG.find((w) => w.id === wid) || WIDGET_CATALOG[0];
+      return `
+        <div class="mini-widget" data-w-tab="${def.tab}" data-w-sub="${def.sub}">
+          <div class="between"><span style="font-size:0.74rem; font-weight:700; color:var(--text-secondary);">${def.ico} ${def.name}</span><span class="muted">→</span></div>
+          <div class="mono text-gold money-val" style="font-size:1.05rem; font-weight:800;">${escapeHtml(def.getVal())}</div>
+          <div class="muted" style="font-size:0.71rem;">${escapeHtml(def.getSub())}</div>
+        </div>`;
+    }).join('');
+  }
+
+  // ---- V7 #13: Module Manager (Show/Hide Sub-tabs & Cards) ----
+  const MANAGED_MODULES = [
+    { key: 'sub:dash-wallets', label: '💳 Сметки & 90д Поток' },
+    { key: 'sub:bud-tx', label: '📋 Транзакции & Excel' },
+    { key: 'mod:envelopes', label: '✉️ Тавани (Envelopes)' },
+    { key: 'mod:iou_wishlist', label: '🤝 IOU & 30-дн. списък' },
+    { key: 'mod:pricebook', label: '🏷️ Ценовник Price Book' },
+    { key: 'mod:utilities', label: '⚡ Ток и вода (Отчети)' },
+    { key: 'mod:inventory_cpu', label: '📦 Инвентар & Cost-Per-Use' },
+    { key: 'mod:parcels_gifts', label: '📦 Пратки & Подаръци' },
+    { key: 'sub:inc-crm', label: '🧾 Клиенти, Фактури & QR' },
+    { key: 'sub:inc-alt', label: '🪙 Злато, Крипто & Цени' },
+    { key: 'mod:roi_rebal', label: '🎬 ROI & Ребалансиране' },
+    { key: 'mod:sick_reloc', label: '🏥 Болнични & Градове' },
+    { key: 'sub:sim-house', label: '🏡 Наем vs. Имот' },
+    { key: 'sub:sim-debt', label: '❄️ Погасяване (Лавина)' },
+    { key: 'sub:plan-life', label: '🎓 Учене, Здраве & Бележки' },
+    { key: 'sub:plan-retro', label: '📓 Месечен дневник' }
+  ];
+
+  function applyModuleManagerUI() {
+    const hidden = new Set(state.hiddenModules || []);
+    MANAGED_MODULES.forEach((m) => {
+      const isHidden = hidden.has(m.key);
+      if (m.key.startsWith('sub:')) {
+        const subId = m.key.slice(4);
+        document.querySelectorAll(`.subtab-btn[data-sub="${subId}"]`).forEach((b) => b.classList.toggle('hidden-module', isHidden));
+      } else if (m.key.startsWith('mod:')) {
+        const modId = m.key.slice(4);
+        document.querySelectorAll(`[data-mod="${modId}"]`).forEach((el) => el.classList.toggle('hidden-module', isHidden));
+      }
+    });
+  }
+
+  function renderWidgetPickerAndModules() {
+    const wpGrid = document.getElementById('widgetPickerGrid');
+    const selSet = new Set(state.topWidgets || []);
+    wpGrid.innerHTML = WIDGET_CATALOG.map((w) => `
+      <label class="switch-row" style="padding:8px 10px; font-size:0.78rem;">
+        <span>${w.ico} ${w.name}</span>
+        <input type="checkbox" data-pick-widget="${w.id}" ${selSet.has(w.id) ? 'checked' : ''} />
+      </label>`).join('');
+
+    const mmGrid = document.getElementById('moduleManagerGrid');
+    const hidSet = new Set(state.hiddenModules || []);
+    mmGrid.innerHTML = MANAGED_MODULES.map((m) => `
+      <label class="switch-row" style="padding:7px 10px; font-size:0.76rem;">
+        <span>${m.label}</span>
+        <input type="checkbox" data-toggle-mod="${m.key}" ${!hidSet.has(m.key) ? 'checked' : ''} />
+      </label>`).join('');
+  }
+
+  // ---- V7 #1: Monthly Budget Envelopes (Category Caps) ----
+  function renderEnvelopes() {
+    const cats = ['Наем и сметки', 'Храна', 'Транспорт и кола', 'Абонаменти', 'Кафе и навън', 'Други'];
+    const spentMap = {};
+    cats.forEach((c) => { spentMap[c] = 0; });
+    state.expenses.forEach((e) => {
+      if ((e.month || NOW_YM) === NOW_YM) {
+        const c = cats.includes(e.category) ? e.category : 'Други';
+        spentMap[c] += Number(e.amount || 0);
+      }
+    });
+
+    let totalLim = 0;
+    document.getElementById('envelopesGrid').innerHTML = cats.map((c) => {
+      const lim = Math.max(0, Number(state.envelopes[c] || 0));
+      totalLim += lim;
+      const spent = spentMap[c];
+      const pct = lim > 0 ? Math.round((spent / lim) * 100) : 0;
+      const fillCls = pct >= 100 ? 'rose' : pct >= 80 ? 'gold' : 'emerald';
+      const statusTxt = pct >= 100 ? '🚨 Над лимита!' : pct >= 80 ? '⚠️ Над 80%' : `Остават ${fmt(Math.max(0, lim - spent))}`;
+      return `
+        <div class="env-row">
+          <div class="between">
+            <strong style="font-size:0.82rem;">${c}</strong>
+            <div class="row" style="gap:5px;">
+              <span class="muted" style="font-size:0.72rem;">Лимит:</span>
+              <input type="number" data-env-cat="${c}" value="${lim}" min="0" step="100" style="width:88px; padding:3px 6px; font-size:0.76rem;" />
+            </div>
+          </div>
+          <div class="between" style="font-size:0.75rem;">
+            <span class="mono money-val">${fmt(spent)} / ${fmt(lim)} (${pct}%)</span>
+            <span class="${pct >= 100 ? 'text-err' : pct >= 80 ? 'text-gold' : 'text-ok'} money-val">${statusTxt}</span>
+          </div>
+          <div class="progress-track" style="height:7px;"><div class="progress-fill ${fillCls}" style="width:${Math.min(100, pct)}%"></div></div>
+        </div>`;
+    }).join('');
+    document.getElementById('envelopesTotalBadge').textContent = `Лимити: ${fmt(totalLim)}`;
+  }
+
+  // ---- V7 #5: IOU Tracker & #7: 30-Day Cooling-Off Wishlist ----
+  function renderIous() {
+    let net = 0;
+    const list = document.getElementById('iouList');
+    if (!state.ious.length) {
+      list.innerHTML = '<div class="muted">Няма активни лични заеми.</div>';
+    } else {
+      list.innerHTML = state.ious.map((x) => {
+        if (!x.settled) net += (x.dir === 'owed_to_me' ? Number(x.amount) : -Number(x.amount));
+        return `
+          <div class="list-item" style="${x.settled ? 'opacity:0.55;' : ''}">
+            <div>
+              <div style="font-size:0.83rem; font-weight:700;">${x.dir === 'owed_to_me' ? '🟢 Дължи ми:' : '🔴 Дължа на:'} ${escapeHtml(x.person)}</div>
+              <div class="muted">${escapeHtml(x.note || x.date)} ${x.settled ? '· ✅ Приключено' : ''}</div>
+            </div>
+            <div class="row" style="gap:4px;">
+              <span class="mono money-val ${x.dir === 'owed_to_me' ? 'text-ok' : 'text-err'}">${fmt(x.amount)}</span>
+              ${!x.settled ? `<button class="btn btn-glass btn-sm" data-settle-iou="${x.id}">✓ Върнато</button>` : ''}
+              <button class="btn btn-danger btn-sm" data-del-iou="${x.id}">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    document.getElementById('iouNetBadge').textContent = `Баланс: ${net >= 0 ? '+' : ''}${fmt(net)}`;
+  }
+
+  function renderWishlist30() {
+    document.getElementById('wishSavedBadge').textContent = `Спестени: ${fmt(state.wishSavedTotal || 0)}`;
+    const list = document.getElementById('wishList');
+    if (!state.wishlist30.length) {
+      list.innerHTML = '<div class="muted">Добави желана вещ тук вместо да я купуваш веднага.</div>';
+      return;
+    }
+    const now = Date.now();
+    list.innerHTML = state.wishlist30.map((w) => {
+      const daysLeft = Math.max(0, 30 - Math.floor((now - w.createdAt) / 86400000));
+      return `
+        <div class="list-item">
+          <div>
+            <div style="font-size:0.83rem; font-weight:700;">${escapeHtml(w.name)} · <span class="mono text-gold money-val">${fmt(w.price)}</span></div>
+            <div class="muted">${daysLeft > 0 ? `⏳ Още ${daysLeft} дни за размисъл` : '✅ 30-те дни минаха — още ли го искаш?'}</div>
+          </div>
+          <div class="row" style="gap:4px;">
+            <button class="btn btn-gold btn-sm" data-skip-wish="${w.id}" title="Откажи се и спести сумата в PLAN 2030">🛡️ Спести</button>
+            <button class="btn btn-danger btn-sm" data-del-wish="${w.id}">✕</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ---- V7 #16: Personal Price Book ----
+  function renderPriceBook() {
+    const q = (document.getElementById('pbSearch').value || '').trim().toLowerCase();
+    const filtered = state.priceBook.filter((p) => !q || p.item.toLowerCase().includes(q) || p.store.toLowerCase().includes(q));
+    // Find cheapest unit price per normalized item name
+    const bestByItem = {};
+    state.priceBook.forEach((p) => {
+      const k = p.item.trim().toLowerCase();
+      const up = Number(p.price) / Math.max(0.001, Number(p.qty));
+      if (bestByItem[k] === undefined || up < bestByItem[k]) bestByItem[k] = up;
+    });
+    const tbody = document.getElementById('priceBookBody');
+    tbody.innerHTML = !filtered.length
+      ? '<tr><td colspan="5" class="muted" style="text-align:center;">Няма записани стоки.</td></tr>'
+      : filtered.map((p) => {
+          const up = Number(p.price) / Math.max(0.001, Number(p.qty));
+          const isBest = Math.abs(up - bestByItem[p.item.trim().toLowerCase()]) < 0.01;
+          return `
+            <tr class="${isBest ? 'milestone-row' : ''}">
+              <td><strong>${escapeHtml(p.item)}</strong></td>
+              <td>${escapeHtml(p.store)} ${isBest ? '<span class="badge badge-ok" style="font-size:0.62rem;">Най-изгодно</span>' : ''}</td>
+              <td class="mono money-val">${fmt(p.price, 1)} / ${p.qty} ${p.unit}</td>
+              <td class="mono text-gold money-val"><strong>${fmt(up, 1)} / ${p.unit}</strong></td>
+              <td><button class="btn btn-danger btn-sm" data-del-pb="${p.id}">✕</button></td>
+            </tr>`;
+        }).join('');
+  }
+
+  // ---- V7 #9: Utilities Meter Readings (Přeplatek / Nedoplatek) ----
+  function renderUtilities() {
+    const u = state.utilities;
+    document.getElementById('utilZaloha').value = u.zaloha;
+    document.getElementById('utilKwhPrice').value = u.kwhPrice;
+    document.getElementById('utilWaterPrice').value = u.waterPrice;
+    if (!document.getElementById('metMonth').value) document.getElementById('metMonth').value = NOW_YM;
+
+    const sorted = [...(u.meters || [])].sort((a, b) => a.month.localeCompare(b.month));
+    const labels = [], costs = [];
+    let totalMonthlyDiff = 0, diffCount = 0;
+
+    for (let i = 1; i < sorted.length; i++) {
+      const dkwh = Math.max(0, Number(sorted[i].kwh) - Number(sorted[i - 1].kwh));
+      const dwat = Math.max(0, Number(sorted[i].water) - Number(sorted[i - 1].water));
+      const cost = Math.round(dkwh * Number(u.kwhPrice) + dwat * Number(u.waterPrice));
+      labels.push(sorted[i].month);
+      costs.push(cost);
+      totalMonthlyDiff += (Number(u.zaloha) - cost);
+      diffCount++;
+    }
+
+    const badge = document.getElementById('utilForecastBadge');
+    if (diffCount > 0) {
+      const annualProj = Math.round((totalMonthlyDiff / diffCount) * 12);
+      if (annualProj >= 0) { badge.className = 'badge badge-ok money-val'; badge.textContent = `Přeplatek (връщат): +${fmt(annualProj)}/г.`; }
+      else { badge.className = 'badge badge-err money-val'; badge.textContent = `Nedoplatek (доплащаш): ${fmt(annualProj)}/г.`; }
+    } else {
+      badge.className = 'badge badge-gold'; badge.textContent = 'Въведи 2 месеца за прогноза';
+    }
+
+    document.getElementById('metersList').innerHTML = !sorted.length
+      ? '<div class="muted">Въведи показанията за 2 последователни месеца, за да видиш прогнозата спрямо аванса.</div>'
+      : sorted.slice(-6).reverse().map((m) => `
+          <div class="list-item">
+            <div><strong>${escapeHtml(m.month)}</strong> · ⚡ ${m.kwh} kWh · 💧 ${m.water} m³</div>
+            <button class="btn btn-danger btn-sm" data-del-met="${m.month}">✕</button>
+          </div>`).join('');
+
+    if (typeof Chart !== 'undefined') {
+      const cc = getChartColors();
+      const mult = state.currency === 'EUR' ? 1 / (state.eurRate || 25.2) : 1;
+      const ctx = document.getElementById('chartUtilities').getContext('2d');
+      if (charts.utilities) charts.utilities.destroy();
+      charts.utilities = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels.length ? labels : ['Добави 2 отчета'],
+          datasets: [
+            { label: 'Реален разход', data: costs.length ? costs.map((v) => Math.round(v * mult)) : [0], backgroundColor: cc.accent, borderRadius: 6 },
+            { label: 'Аванс (Záloha)', data: labels.length ? labels.map(() => Math.round(Number(u.zaloha) * mult)) : [0], type: 'line', borderColor: '#34D399', borderWidth: 2, pointRadius: 0 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.text, font: { size: 11 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.tick } }, y: { grid: { color: cc.grid }, ticks: { color: cc.tick } } } }
+      });
+    }
+  }
+
+  // ---- V7 #10: Home Inventory & #18: Cost-Per-Use ----
+  function renderHomeInventory() {
+    const tot = state.homeInventory.reduce((a, x) => a + Number(x.val || 0), 0);
+    document.getElementById('invHomeTotalBadge').textContent = fmt(tot);
+    document.getElementById('homeInvList').innerHTML = !state.homeInventory.length
+      ? '<div class="muted">Няма добавени вещи или кашони.</div>'
+      : state.homeInventory.map((x) => `
+          <div class="list-item">
+            <div><div style="font-size:0.83rem; font-weight:700;">${escapeHtml(x.name)}</div><div class="muted">📍 ${escapeHtml(x.loc)}</div></div>
+            <div class="row"><span class="mono text-gold money-val">${fmt(x.val)}</span><button class="btn btn-danger btn-sm" data-del-hi="${x.id}">✕</button></div>
+          </div>`).join('');
+  }
+
+  function renderCostPerUse() {
+    document.getElementById('cpuList').innerHTML = !state.costPerUse.length
+      ? '<div class="muted">Добави по-скъпа покупка и брой ползванията ѝ.</div>'
+      : state.costPerUse.map((x) => {
+          const uses = Math.max(1, Number(x.uses || 1));
+          const perUse = Number(x.price) / uses;
+          return `
+            <div class="list-item">
+              <div><div style="font-size:0.83rem; font-weight:700;">${escapeHtml(x.name)}</div><div class="muted">Цена: <span class="money-val">${fmt(x.price)}</span> · Ползвано: <strong>${x.uses}×</strong></div></div>
+              <div class="row" style="gap:4px;">
+                <span class="mono text-ok money-val">${fmt(perUse, 1)}/път</span>
+                <button class="btn btn-gold btn-sm" data-inc-cpu="${x.id}">+1</button>
+                <button class="btn btn-danger btn-sm" data-del-cpu="${x.id}">✕</button>
+              </div>
+            </div>`;
+        }).join('');
+  }
+
+  // ---- V7 #24: Parcels & COD + #25: Birthdays & Gifts ----
+  function renderParcels() {
+    const codTotal = state.parcels.filter((p) => !p.delivered).reduce((a, p) => a + Number(p.cod || 0), 0);
+    document.getElementById('parcelsCodBadge').textContent = `Наложен: ${fmt(codTotal)}`;
+    document.getElementById('parcelsList').innerHTML = !state.parcels.length
+      ? '<div class="muted">Няма чакащи пратки.</div>'
+      : state.parcels.map((p) => `
+          <div class="list-item" style="${p.delivered ? 'opacity:0.55;' : ''}">
+            <label class="check-row ${p.delivered ? 'done' : ''}" style="flex:1;">
+              <input type="checkbox" data-toggle-par="${p.id}" ${p.delivered ? 'checked' : ''} />
+              <div>
+                <div style="font-size:0.83rem; font-weight:700;">${escapeHtml(p.item)} <span class="muted">(${escapeHtml(p.carrier)})</span></div>
+                <div class="muted">${p.code ? `Код: ${escapeHtml(p.code)} · ` : ''}${Number(p.cod) > 0 ? `Наложен: ${fmt(p.cod)}` : 'Предплатена'}</div>
+              </div>
+            </label>
+            <button class="btn btn-danger btn-sm" data-del-par="${p.id}">✕</button>
+          </div>`).join('');
+  }
+
+  function renderGifts() {
+    const yearlyBudget = state.gifts.reduce((a, g) => a + Number(g.budget || 0), 0);
+    document.getElementById('giftsMonthlyBadge').textContent = `${fmt(Math.ceil(yearlyBudget / 12))} / мес.`;
+    const now = new Date();
+    const list = document.getElementById('giftsList');
+    if (!state.gifts.length) { list.innerHTML = '<div class="muted">Добави рождени дни и годишнини с бюджет за подаръци.</div>'; return; }
+    list.innerHTML = state.gifts.map((g) => {
+      const parts = (g.date || '').split('-').map(Number);
+      let nextDt = new Date(now.getFullYear(), (parts[1] || 1) - 1, parts[2] || 1);
+      if (nextDt < new Date(now.getFullYear(), now.getMonth(), now.getDate())) nextDt.setFullYear(now.getFullYear() + 1);
+      const days = Math.ceil((nextDt.getTime() - now.getTime()) / 86400000);
+      return `
+        <div class="list-item">
+          <div>
+            <div style="font-size:0.83rem; font-weight:700;">🎂 ${escapeHtml(g.person)} <span class="badge badge-gold" style="font-size:0.64rem;">след ${days} д.</span></div>
+            <div class="muted">${escapeHtml(g.date)} · Идея: ${escapeHtml(g.idea || '—')}</div>
+          </div>
+          <div class="row"><span class="mono text-gold money-val">${fmt(g.budget)}</span><button class="btn btn-danger btn-sm" data-del-gift="${g.id}">✕</button></div>
+        </div>`;
+    }).join('');
+  }
+
+  // ---- V7 #6: Content ROI & #3: Portfolio Rebalancing ----
+  function renderContentRoi() {
+    let totH = 0, totR = 0;
+    state.contentRoi.forEach((x) => { totH += Number(x.hours || 0); totR += Number(x.rev || 0); });
+    document.getElementById('roiAvgHourBadge').textContent = `${fmt(totH > 0 ? totR / totH : 0)} / ч.`;
+    document.getElementById('roiList').innerHTML = !state.contentRoi.length
+      ? '<div class="muted">Добави видео, дигитален продукт или услуга с вложените часове.</div>'
+      : state.contentRoi.map((x) => {
+          const perH = Number(x.hours) > 0 ? Number(x.rev) / Number(x.hours) : 0;
+          return `
+            <div class="list-item">
+              <div><div style="font-size:0.83rem; font-weight:700;">${escapeHtml(x.title)}</div><div class="muted">${x.hours} ч. · ${x.views} гледания/прод. · Приход: <span class="money-val">${fmt(x.rev)}</span></div></div>
+              <div class="row"><span class="mono text-ok money-val">${fmt(perH)}/ч.</span><button class="btn btn-danger btn-sm" data-del-roi="${x.id}">✕</button></div>
+            </div>`;
+        }).join('');
+  }
+
+  function renderRebalance() {
+    const r = state.rebalance;
+    document.getElementById('rebEtfPct').value = r.etf;
+    document.getElementById('rebCashPct').value = r.cash;
+    document.getElementById('rebAltPct').value = r.alt;
+    document.getElementById('rebNewMoney').value = r.newMoney;
+
+    const curEtf = getInvestmentsValue();
+    const curCash = Number(state.saved || 0);
+    const curAlt = getAltAssetsTotal();
+    const newM = Math.max(0, Number(r.newMoney || 0));
+    const futureTotal = curEtf + curCash + curAlt + newM;
+    const sumPct = Math.max(1, Number(r.etf) + Number(r.cash) + Number(r.alt));
+
+    const defEtf = Math.max(0, futureTotal * (r.etf / sumPct) - curEtf);
+    const defCash = Math.max(0, futureTotal * (r.cash / sumPct) - curCash);
+    const defAlt = Math.max(0, futureTotal * (r.alt / sumPct) - curAlt);
+    const defSum = defEtf + defCash + defAlt;
+
+    const addEtf = defSum > 0 ? Math.round(newM * (defEtf / defSum)) : Math.round(newM * (r.etf / sumPct));
+    const addCash = defSum > 0 ? Math.round(newM * (defCash / defSum)) : Math.round(newM * (r.cash / sumPct));
+    const addAlt = Math.max(0, newM - addEtf - addCash);
+
+    document.getElementById('rebalanceOutput').innerHTML = `
+      <div class="list-item"><span>📈 Купи ETF (без продажба)</span><strong class="mono text-ok money-val">+${fmt(addEtf)}</strong></div>
+      <div class="list-item"><span>🛡️ Насочи към Резерв / Облигации</span><strong class="mono text-gold money-val">+${fmt(addCash)}</strong></div>
+      <div class="list-item"><span>🪙 Купи Злато / Алт. активи</span><strong class="mono money-val">+${fmt(addAlt)}</strong></div>`;
+  }
+
+  // ---- V7 #15: Czech Sick Leave (Nemocenská) & Vacation + #17: Relocation ----
+  function updateSickLeave() {
+    const gross = Math.max(0, Number(document.getElementById('skGross').value || 35000));
+    const sickDays = Math.max(0, Number(document.getElementById('skDays').value || 0));
+    const vacDays = Math.max(0, Number(document.getElementById('skVacDays').value || 0));
+
+    // Czech daily assessment base (DVZ) approximation
+    const dvz = (gross * 12) / 365;
+    const red1 = 1552; // approx CZ reduction threshold 1
+    const redDvz = Math.min(dvz, red1) * 0.90 + Math.max(0, dvz - red1) * 0.60;
+    const empDays = Math.min(14, sickDays);
+    const empWorkDays = Math.round(empDays * (5 / 7));
+    const empPay = Math.round(empWorkDays * (redDvz * 1.4) * 0.60); // employer pays working days in first 14 cal days
+    let csszPay = 0;
+    for (let d = 15; d <= sickDays; d++) {
+      const pct = d <= 30 ? 0.60 : d <= 60 ? 0.66 : 0.72;
+      csszPay += redDvz * pct;
+    }
+    const totalSickNet = Math.round(empPay + csszPay);
+    const dailyNetWork = (gross * 0.78) / 21.5;
+    const vacNetPay = Math.round(vacDays * dailyNetWork);
+
+    document.getElementById('sickLeaveOut').innerHTML = `
+      <div class="between" style="font-size:0.83rem;"><span>Болнични (${sickDays} кал. дни — нето):</span><strong class="mono text-gold money-val">${fmt(totalSickNet)}</strong></div>
+      <div class="between" style="font-size:0.83rem; margin-top:4px;"><span>Платен отпуск (${vacDays} раб. дни — нето):</span><strong class="mono text-ok money-val">${fmt(vacNetPay)}</strong></div>
+      <div class="muted mt-8">Работодател (дни 1–14): ~${fmt(empPay)} · ČSSZ (15+): ~${fmt(csszPay)}</div>`;
+  }
+
+  function updateRelocation() {
+    const rate = Number(state.eurRate || 25.2);
+    const nameA = document.getElementById('relCityA').value || 'Локация А';
+    const nameB = document.getElementById('relCityB').value || 'Локация Б';
+    const toCzk = (v, curr) => curr === 'EUR' ? Number(v) * rate : Number(v);
+    const saveA = toCzk(document.getElementById('relIncA').value, document.getElementById('relCurrA').value) - toCzk(document.getElementById('relCostA').value, document.getElementById('relCurrA').value);
+    const saveB = toCzk(document.getElementById('relIncB').value, document.getElementById('relCurrB').value) - toCzk(document.getElementById('relCostB').value, document.getElementById('relCurrB').value);
+    const diff = saveA - saveB;
+    const winName = diff >= 0 ? nameA : nameB;
+
+    document.getElementById('relocVerdictOut').innerHTML = `
+      <div class="between" style="font-size:0.82rem;"><span>${escapeHtml(nameA)} (спестяване/м):</span><strong class="mono money-val">${fmt(saveA)}</strong></div>
+      <div class="between" style="font-size:0.82rem; margin-top:3px;"><span>${escapeHtml(nameB)} (спестяване/м):</span><strong class="mono money-val">${fmt(saveB)}</strong></div>
+      <div style="margin-top:7px; font-weight:700; color:var(--emerald-400);">🏆 Победител: ${escapeHtml(winName)} (+${fmt(Math.abs(diff))}/мес. · +${fmt(Math.abs(diff) * 12)}/год.)</div>`;
+  }
+
+  // ---- V7 #20: Mini CRM + #2/#8/#21/#22: Real QR Generator, Czech Invoice PDF, Quote PDF & Contracts PDF ----
+  function renderQrToCanvas(canvas, text) {
+    const ctx = canvas.getContext('2d');
+    const size = canvas.width;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+
+    if (typeof window.qrcode === 'function') {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const pad = 12;
+      const cell = (size - pad * 2) / count;
+      ctx.fillStyle = '#050812';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(pad + c * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+      return canvas.toDataURL('image/png');
+    } else {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('QR библиотека не е заредена', size / 2, size / 2);
+      return canvas.toDataURL('image/png');
+    }
+  }
+
+  function renderCrm() {
+    const activeVal = state.crmClients.filter((c) => c.stage !== 'Платено').reduce((a, c) => a + Number(c.value || 0), 0);
+    document.getElementById('crmPipelineBadge').textContent = `Активни: ${fmt(activeVal)}`;
+    const stages = ['Запитване', 'Оферта', 'В работа', 'Платено'];
+    document.getElementById('crmList').innerHTML = !state.crmClients.length
+      ? '<div class="muted">Няма добавени клиенти.</div>'
+      : state.crmClients.map((c) => {
+          const nextIdx = (stages.indexOf(c.stage) + 1) % stages.length;
+          return `
+            <div class="list-item">
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(c.client)} <span class="crm-status-pill">${escapeHtml(c.stage)}</span></div>
+                <div class="muted">${escapeHtml(c.contact || '')} ${c.note ? '· ' + escapeHtml(c.note) : ''} ${c.followup ? '· 📅 ' + escapeHtml(c.followup) : ''}</div>
+              </div>
+              <div class="row" style="gap:4px;">
+                <span class="mono text-gold money-val">${fmt(c.value)}</span>
+                <button class="btn btn-glass btn-sm" data-next-crm="${c.id}" title="Премести към ${stages[nextIdx]}">→ ${stages[nextIdx]}</button>
+                <button class="btn btn-danger btn-sm" data-del-crm="${c.id}">✕</button>
+              </div>
+            </div>`;
+        }).join('');
+  }
+
+  function printBusinessDoc(mode) {
+    const today = new Date().toISOString().slice(0, 10);
+    const area = document.getElementById('printReportArea');
+
+    if (mode === 'invoice' || mode === 'quote') {
+      const num = document.getElementById('invDocNum').value || '2027-001';
+      const seller = document.getElementById('invSeller').value || 'OQENTRA';
+      const iban = (document.getElementById('invIban').value || '').replace(/\s+/g, '').toUpperCase();
+      const client = document.getElementById('invClientName').value || 'Клиент';
+      const desc = document.getElementById('invServiceDesc').value || 'Услуга';
+      const amt = Number(document.getElementById('invDocAmount').value || 0);
+      const due = document.getElementById('invDocDue').value || today;
+
+      let qrImgHtml = '';
+      if (mode === 'invoice' && iban) {
+        const tmpC = document.createElement('canvas'); tmpC.width = 200; tmpC.height = 200;
+        const spd = `SPD*1.0*ACC:${iban}*AM:${amt.toFixed(2)}*CC:CZK*MSG:${desc.slice(0, 40)}`;
+        const qrUrl = renderQrToCanvas(tmpC, spd);
+        qrImgHtml = `<div style="text-align:center; margin-top:16px;"><img src="${qrUrl}" style="width:150px; height:150px; border:1px solid #cbd5e1; padding:6px;" /><div style="font-size:11px; font-weight:700;">QR Platba (CZK)</div></div>`;
+      }
+
+      area.innerHTML = `
+        <div class="print-header">
+          <div><h1 style="font-size:22px; margin:0;">${mode === 'invoice' ? `FAKTURA / ФАКТУРА № ${escapeHtml(num)}` : `КЛИЕНТСКА ОФЕРТА № ${escapeHtml(num)}`}</h1><div style="font-size:12px; color:#475569;">Дата на издаване: ${today} · Падеж / Валидност: ${due}</div></div>
+          <div style="font-weight:800; font-size:15px;">Neplátce DPH</div>
+        </div>
+        <div class="print-grid">
+          <div class="print-box"><div style="font-size:11px; color:#64748b;">Доставчик (Dodavatel)</div><strong>${escapeHtml(seller)}</strong><div style="font-size:12px; margin-top:4px;">IBAN: ${escapeHtml(iban)}</div></div>
+          <div class="print-box"><div style="font-size:11px; color:#64748b;">Клиент (Odběratel)</div><strong>${escapeHtml(client)}</strong></div>
+        </div>
+        <table><thead><tr><th>Описание (Položka)</th><th>Количество</th><th>Сума</th></tr></thead><tbody><tr><td>${escapeHtml(desc)}</td><td>1</td><td><strong>${amt.toLocaleString('bg-BG')} Kč</strong></td></tr></tbody></table>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+          <div><div style="font-size:18px; font-weight:800;">Общо за плащане: ${amt.toLocaleString('bg-BG')} Kč</div><div style="font-size:11px; color:#64748b; margin-top:4px;">Доставчикът не е регистриран по ДДС (Nejsem plátce DPH).</div></div>
+          ${qrImgHtml}
+        </div>`;
+      window.print();
+      return;
+    }
+
+    // Contract / Handover Protocol PDF
+    const tpl = document.getElementById('docTplType').value;
+    const pA = document.getElementById('docPartyA').value || 'Страна А';
+    const pB = document.getElementById('docPartyB').value || 'Страна Б';
+    const subj = document.getElementById('docSubject').value || 'Предмет';
+    const price = Number(document.getElementById('docPrice').value || 0);
+
+    if (tpl === 'kupni') {
+      area.innerHTML = `
+        <div class="print-header"><h1 style="font-size:21px; margin:0;">KUPNÍ SMLOUVA (Договор за покупко-продажба)</h1><div>Дата: ${today}</div></div>
+        <p style="font-size:13px; line-height:1.6;"><strong>Prodávající (Продавач):</strong> ${escapeHtml(pA)}<br/><strong>Kupující (Купувач):</strong> ${escapeHtml(pB)}</p>
+        <div class="print-box" style="margin:14px 0; font-size:13px; line-height:1.6;">
+          <strong>Předmět koupě (Предмет):</strong> ${escapeHtml(subj)}<br/>
+          <strong>Kupní cena (Цена):</strong> ${price.toLocaleString('bg-BG')} Kč<br/><br/>
+          Prodávající prohlašuje, že je výlučným vlastníkem předmětu koupě a předává jej kupujícímu ve stavu odpovídajícím jeho stáří a opotřebení. Kupující předmět prohlédl, přebírá jej a uhradí kupní cenu v plné výši.
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:48px; font-size:13px;">
+          <div>___________________________<br/>Prodávající: ${escapeHtml(pA)}</div>
+          <div>___________________________<br/>Kupující: ${escapeHtml(pB)}</div>
+        </div>`;
+    } else {
+      area.innerHTML = `
+        <div class="print-header"><h1 style="font-size:21px; margin:0;">ПРИЕМО-ПРЕДАВАТЕЛЕН ПРОТОКОЛ</h1><div>Дата: ${today}</div></div>
+        <p style="font-size:13px; line-height:1.6;"><strong>Изпълнител:</strong> ${escapeHtml(pA)}<br/><strong>Възложител / Клиент:</strong> ${escapeHtml(pB)}</p>
+        <div class="print-box" style="margin:14px 0; font-size:13px; line-height:1.6;">
+          С настоящия протокол Изпълнителят предава, а Възложителят приема без забележки извършената работа / вещ:<br/><br/>
+          <strong>Предмет:</strong> ${escapeHtml(subj)}<br/>
+          <strong>Договорена стойност:</strong> ${price.toLocaleString('bg-BG')} Kč
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:48px; font-size:13px;">
+          <div>___________________________<br/>Предал: ${escapeHtml(pA)}</div>
+          <div>___________________________<br/>Приел: ${escapeHtml(pB)}</div>
+        </div>`;
+    }
+    window.print();
+  }
+
+  // ---- V7 #4: Czech Annual Tax Calendar ----
+  const CZ_TAX_DATES = [
+    { date: '15 Февруари', title: 'Искане за Roční zúčtování daně при работодателя (ако нямаш OSVČ)' },
+    { date: '1 Април', title: 'Краен срок за хартиена данъчна декларация (Daňové přiznání)' },
+    { date: '2 Май', title: 'Краен срок за електронна данъчна декларация (Moje Daně / Datová schránka)' },
+    { date: '2 Юни', title: 'Годишни отчети (Přehled OSVČ) към ČSSZ и здравната каса (VZP/ČPZP)' },
+    { date: '31 Декември', title: 'Последен ден за вноски в чешки DIP/DPS за данъчно облекчение (до 48 000 Kč)' }
+  ];
+
+  function renderTaxCalendar() {
+    const doneCnt = state.taxCalDone.filter(Boolean).length;
+    document.getElementById('taxCalDoneBadge').textContent = `${doneCnt} / ${CZ_TAX_DATES.length} отметнати`;
+    document.getElementById('taxCalList').innerHTML = CZ_TAX_DATES.map((item, idx) => `
+      <div class="list-item">
+        <label class="check-row ${state.taxCalDone[idx] ? 'done' : ''}" style="flex:1;">
+          <input type="checkbox" data-tax-idx="${idx}" ${state.taxCalDone[idx] ? 'checked' : ''} />
+          <div><strong class="text-gold">${item.date}</strong> · ${item.title}</div>
+        </label>
+      </div>`).join('');
+  }
+
+  // ---- V7 #19: Contribution Escalator ----
+  function updateEscalator() {
+    const pct = Number(state.escalatorPct || 10);
+    document.getElementById('escPctSlider').value = pct;
+    document.getElementById('escPctLbl').textContent = `+${pct}% / год.`;
+
+    const baseM = Number(state.monthlyGoal || 5000);
+    let esc4 = 0, fix4 = 0, esc10 = 0, fix10 = 0;
+    let curM = baseM;
+    const mr = 0.07 / 12;
+    for (let y = 0; y < 10; y++) {
+      for (let m = 0; m < 12; m++) {
+        if (y < 4) { esc4 += curM; fix4 += baseM; }
+        esc10 = (esc10 + curM) * (1 + mr);
+        fix10 = (fix10 + baseM) * (1 + mr);
+      }
+      curM = curM * (1 + pct / 100);
+    }
+    const diff4 = Math.round(esc4 - fix4);
+    const monthsSaved10 = baseM > 0 ? Math.round((esc10 - fix10) / (baseM * 1.4)) : 0;
+
+    document.getElementById('escBonusBadge').textContent = `+${fmt(diff4)} за 4 г.`;
+    document.getElementById('esc4yVal').textContent = fmt(esc4);
+    document.getElementById('esc4yDiff').textContent = `+${fmt(diff4)} над фиксиран план (${fmt(fix4)})`;
+    document.getElementById('esc10yVal').textContent = fmt(esc10);
+    document.getElementById('escMonthsSaved').textContent = `Бонус +${fmt(esc10 - fix10)} (~${monthsSaved10} мес. по-бързо)`;
+  }
+
+  // ---- V7 #11: Study Planner, #23: Career Skills, #26: Health, #12: Care Cal, #27: Scratchpad ----
+  function renderStudyPlanner() {
+    document.getElementById('studyCountBadge').textContent = `${state.studies.filter((s) => !s.done).length} активни`;
+    document.getElementById('studyList').innerHTML = !state.studies.length
+      ? '<div class="muted">Добави предмети, изпити или курсови задачи.</div>'
+      : state.studies.map((s) => `
+          <div class="list-item">
+            <label class="check-row ${s.done ? 'done' : ''}" style="flex:1;">
+              <input type="checkbox" data-toggle-st="${s.id}" ${s.done ? 'checked' : ''} />
+              <div>
+                <div style="font-size:0.83rem; font-weight:700;">${escapeHtml(s.subject)} ${s.examDate ? `<span class="badge badge-gold" style="font-size:0.64rem;">${escapeHtml(s.examDate)}</span>` : ''}</div>
+                <div class="muted">${escapeHtml(s.task || 'Подготовка')}</div>
+              </div>
+            </label>
+            <div class="row" style="gap:4px;">
+              <button class="btn btn-glass btn-sm" data-focus-st="${s.id}" title="Зареди в 30-минутния учебен таймер">⚡ 30м</button>
+              <button class="btn btn-danger btn-sm" data-del-st="${s.id}">✕</button>
+            </div>
+          </div>`).join('');
+  }
+
+  function renderSkillsMap() {
+    document.getElementById('skillsMapList').innerHTML = !state.skillsMap.length
+      ? '<div class="muted">Добави умения и езикови нива.</div>'
+      : state.skillsMap.map((s) => `
+          <div class="env-row">
+            <div class="between">
+              <div><strong style="font-size:0.84rem;">${escapeHtml(s.name)}</strong> <span class="badge badge-gold" style="font-size:0.64rem;">${escapeHtml(s.level)}</span></div>
+              <div class="row" style="gap:4px;">
+                <span class="mono text-ok money-val" style="font-size:0.74rem;">+${fmt(s.unlock)}/м</span>
+                <button class="btn btn-glass btn-sm" style="padding:2px 7px;" data-inc-sk="${s.id}">+10%</button>
+                <button class="btn btn-danger btn-sm" style="padding:2px 7px;" data-del-sk="${s.id}">✕</button>
+              </div>
+            </div>
+            <div class="progress-track" style="height:7px;"><div class="progress-fill ${s.pct >= 100 ? 'emerald' : 'gold'}" style="width:${Math.min(100, s.pct)}%"></div></div>
+          </div>`).join('');
+  }
+
+  function renderHealthTracker() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (state.health.waterDate !== todayStr) { state.health.water = 0; state.health.waterDate = todayStr; }
+    document.getElementById('hlTargetKg').value = state.health.targetKg || 80;
+    document.getElementById('healthWaterBadge').textContent = `💧 ${state.health.water || 0} / 8 чаши`;
+
+    if (typeof Chart !== 'undefined') {
+      const cc = getChartColors();
+      const ws = (state.health.weights || []).slice(-14);
+      const ctx = document.getElementById('chartHealth').getContext('2d');
+      if (charts.health) charts.health.destroy();
+      charts.health = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ws.length ? ws.map((w) => w.date.slice(5)) : ['Добави тегло'],
+          datasets: [
+            { label: 'Тегло (кг)', data: ws.length ? ws.map((w) => w.kg) : [state.health.targetKg || 80], borderColor: cc.accent, backgroundColor: 'rgba(248,206,98,0.12)', fill: true, tension: 0.3 },
+            { label: 'Цел (кг)', data: ws.length ? ws.map(() => Number(state.health.targetKg || 80)) : [state.health.targetKg || 80], borderColor: '#34D399', borderDash: [5, 5], pointRadius: 0 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.text, font: { size: 11 } } } }, scales: { x: { grid: { color: cc.grid }, ticks: { color: cc.tick } }, y: { grid: { color: cc.grid }, ticks: { color: cc.tick } } } }
+      });
+    }
+  }
+
+  function renderCareCalendar() {
+    const sum = state.careEvents.reduce((a, c) => a + Number(c.cost || 0), 0);
+    document.getElementById('careBudgetBadge').textContent = `Общо: ${fmt(sum)}`;
+    const now = Date.now();
+    document.getElementById('careList').innerHTML = !state.careEvents.length
+      ? '<div class="muted">Добави ваксини, обезпаразитяване или профилактични прегледи.</div>'
+      : state.careEvents.map((c) => {
+          const days = Math.ceil((new Date(c.date + 'T00:00:00').getTime() - now) / 86400000);
+          const b = days < 0 ? `<span class="badge badge-err">Минала</span>` : days <= 14 ? `<span class="badge badge-warn">След ${days} д.</span>` : `<span class="badge badge-ok">След ${days} д.</span>`;
+          return `
+            <div class="list-item">
+              <div><div style="font-size:0.83rem; font-weight:700;">${escapeHtml(c.who)} · ${escapeHtml(c.task)}</div><div class="muted">${escapeHtml(c.date)} · ${b}</div></div>
+              <div class="row"><span class="mono text-gold money-val">${fmt(c.cost)}</span><button class="btn btn-danger btn-sm" data-del-care="${c.id}">✕</button></div>
+            </div>`;
+        }).join('');
+  }
+
+  function renderScratchpad() {
+    document.getElementById('scratchpadList').innerHTML = !state.scratchpad.length
+      ? '<div class="muted">Няма записани бележки.</div>'
+      : state.scratchpad.map((n) => `
+          <div class="scratch-card">
+            <div class="between"><span class="badge badge-gold" style="font-size:0.66rem;">${escapeHtml(n.tag)}</span><button class="btn btn-danger btn-sm" style="padding:2px 7px;" data-del-note="${n.id}">✕</button></div>
+            <strong style="font-size:0.86rem;">${escapeHtml(n.title)}</strong>
+            <div class="muted" style="white-space:pre-line; color:var(--text-primary);">${escapeHtml(n.body)}</div>
+          </div>`).join('');
+  }
+
+  // ---- V7 #14: AES-256-GCM Encrypted Backup (Web Crypto API) ----
+  async function deriveAesKey(password, salt) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function exportAesBackup() {
+    const pass = document.getElementById('aesPasswordInput').value;
+    if (!pass || pass.length < 4) return showToast('Въведи парола (поне 4 символа) за AES-256 криптиране.');
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(pass, salt);
+      const plainBytes = new TextEncoder().encode(JSON.stringify(state));
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+      const b64 = (u8) => btoa(String.fromCharCode(...u8));
+      const payload = { format: 'OQENTRA-AES256-GCM-V1', salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(cipherBuf)) };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url;
+      a.download = `oqentra-encrypted-backup-${new Date().toISOString().slice(0, 10)}.oqenc`; a.click();
+      URL.revokeObjectURL(url);
+      state.lastBackupAt = Date.now(); saveState(true); renderBackupGuard();
+      showToast('🔐 Криптираният AES-256 архив е изтеглен!');
+    } catch (err) {
+      showToast('❌ Грешка при криптиране: ' + err.message);
+    }
+  }
+
+  async function importAesBackup(file) {
+    const pass = document.getElementById('aesPasswordInput').value;
+    if (!pass) return showToast('Първо въведи паролата в полето, за да декриптираш файла.');
+    try {
+      const text = await file.text();
+      const obj = JSON.parse(text);
+      if (obj.format !== 'OQENTRA-AES256-GCM-V1') throw new Error('Непознат формат');
+      const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      const key = await deriveAesKey(pass, fromB64(obj.salt));
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(obj.iv) }, key, fromB64(obj.data));
+      const restored = JSON.parse(new TextDecoder().decode(plainBuf));
+      state = { ...deepCopy(DEFAULT_STATE), ...restored };
+      saveState(); renderAll();
+      showToast('🔓 Криптираният архив е възстановен успешно!');
+    } catch {
+      showToast('❌ Грешна парола или повреден криптиран файл.');
+    }
+  }
+
+  // ---- V7 #28: Guided 5-Min Weekly Review Modal ----
+  let wrStepIdx = 1;
+  function updateWrModalUI() {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`wrStep${i}`).classList.toggle('active', i === wrStepIdx);
+    }
+    document.querySelectorAll('#wrDots .review-dot').forEach((d, idx) => d.classList.toggle('active', idx < wrStepIdx));
+    document.getElementById('btnWrPrev').style.visibility = wrStepIdx === 1 ? 'hidden' : 'visible';
+    document.getElementById('btnWrNext').textContent = wrStepIdx === 4 ? '✓ Завърши и прати в Канбан' : 'Напред →';
+  }
+
+  function openWeeklyReview() {
+    wrStepIdx = 1;
+    const monthExp = state.expenses.filter((e) => (e.month || NOW_YM) === NOW_YM).reduce((a, e) => a + Number(e.amount || 0), 0);
+    document.getElementById('wrSpendSummary').innerHTML = `
+      <div class="between"><span>Записани разходи този месец:</span><strong class="mono text-gold">${fmt(monthExp)}</strong></div>
+      <div class="between mt-8"><span>Safe-to-Spend за новата седмица:</span><strong class="mono text-ok">${fmt(getWeeklySafeToSpend())}</strong></div>`;
+    const unpaidBills = state.fixedBills.filter((b) => !b.paid);
+    const pendingCod = state.parcels.filter((p) => !p.delivered).reduce((a, p) => a + Number(p.cod || 0), 0);
+    document.getElementById('wrBillsSummary').innerHTML = `
+      <div>Неотметнати сметки: <strong>${unpaidBills.length}</strong> (${fmt(unpaidBills.reduce((a, b) => a + Number(b.amount), 0))})</div>
+      <div class="mt-8">Очакван наложен платеж (пратки): <strong>${fmt(pendingCod)}</strong></div>`;
+    const mealCost = state.weeklyMeals.reduce((a, m) => a + Number(m.cost || 0), 0);
+    document.getElementById('wrMealSummary').innerHTML = `
+      <div>Планирано седмично меню: <strong>${fmt(mealCost)}</strong></div>
+      <div class="mt-8">Продукти в количката за пазар: <strong>${state.shoppingList.length} бр.</strong></div>`;
+    updateWrModalUI();
+    document.getElementById('weeklyReviewModal').classList.add('open');
+  }
+
+  // ---- V7 BIND ALL EVENTS ----
+  function bindV7Events() {
+    // Language switcher
+    ['BG', 'CZ', 'EN'].forEach((code) => {
+      document.getElementById(`btnLang${code}`).addEventListener('click', () => {
+        state.lang = code.toLowerCase(); saveState(); applyLanguageUI();
+        showToast(`🌐 Език / Jazyk / Language: ${code}`);
+      });
+    });
+
+    // Backup Guard buttons
+    document.getElementById('btnQuickBackupNow').addEventListener('click', () => document.getElementById('btnExportJson').click());
+    document.getElementById('btnDismissBackupGuard').addEventListener('click', () => { backupGuardDismissed = true; renderBackupGuard(); });
+
+    // Top 4 Widgets click navigation & Settings jump
+    document.getElementById('topWidgetsGrid').addEventListener('click', (e) => {
+      const w = e.target.closest('.mini-widget'); if (!w) return;
+      switchTab(w.dataset.wTab, w.dataset.wSub);
+    });
+    document.getElementById('btnJumpWidgetSettings').addEventListener('click', () => switchTab('settings'));
+
+    // Widget Picker & Module Manager
+    document.getElementById('widgetPickerGrid').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-pick-widget]'); if (!cb) return;
+      const wid = cb.dataset.pickWidget;
+      let arr = [...(state.topWidgets || [])];
+      if (cb.checked) {
+        if (!arr.includes(wid)) { if (arr.length >= 4) arr.shift(); arr.push(wid); }
+      } else {
+        if (arr.length > 1) arr = arr.filter((x) => x !== wid);
+      }
+      state.topWidgets = arr; saveState(); renderTopWidgets(); renderWidgetPickerAndModules();
+    });
+    document.getElementById('moduleManagerGrid').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-toggle-mod]'); if (!cb) return;
+      const key = cb.dataset.toggleMod;
+      const set = new Set(state.hiddenModules || []);
+      if (cb.checked) set.delete(key); else set.add(key);
+      state.hiddenModules = [...set]; saveState(); applyModuleManagerUI();
+    });
+
+    // Weekly Review Wizard
+    const wrModal = document.getElementById('weeklyReviewModal');
+    document.getElementById('btnOpenWeeklyReview').addEventListener('click', openWeeklyReview);
+    document.getElementById('btnCloseWrModal').addEventListener('click', () => wrModal.classList.remove('open'));
+    wrModal.addEventListener('click', (e) => { if (e.target === wrModal) wrModal.classList.remove('open'); });
+    document.getElementById('btnWrPrev').addEventListener('click', () => { if (wrStepIdx > 1) { wrStepIdx--; updateWrModalUI(); } });
+    document.getElementById('btnWrNext').addEventListener('click', () => {
+      if (wrStepIdx < 4) { wrStepIdx++; updateWrModalUI(); }
+      else {
+        ['wrGoal1', 'wrGoal2', 'wrGoal3'].forEach((id) => {
+          const t = document.getElementById(id).value.trim();
+          if (t) { state.kanban.unshift({ id: 'k_' + Date.now() + '_' + id, title: `🗓️ ${t}`, tag: 'Финанси', col: 'doing' }); document.getElementById(id).value = ''; }
+        });
+        wrModal.classList.remove('open'); saveState(); renderPlanAndKanban(); launchConfetti();
+        showToast('✅ Неделният преглед е завършен! Задачите са в Канбан.');
+      }
+    });
+
+    // Envelopes
+    document.getElementById('envelopesGrid').addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-env-cat]'); if (!inp) return;
+      state.envelopes[inp.dataset.envCat] = Math.max(0, Number(inp.value || 0));
+      saveState(); renderEnvelopes();
+    });
+
+    // IOU & Wishlist 30
+    document.getElementById('formAddIou').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.ious.unshift({ id: 'iou_' + Date.now(), dir: document.getElementById('iouDir').value, person: document.getElementById('iouPerson').value.trim(), amount: Number(document.getElementById('iouAmount').value), note: document.getElementById('iouNote').value.trim(), date: new Date().toLocaleDateString('bg-BG'), settled: false });
+      document.getElementById('iouPerson').value = ''; document.getElementById('iouAmount').value = ''; document.getElementById('iouNote').value = '';
+      saveState(); renderIous();
+    });
+    document.getElementById('iouList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-iou]'); if (del) { state.ious = state.ious.filter((x) => x.id !== del.dataset.delIou); saveState(); renderIous(); return; }
+      const set = e.target.closest('[data-settle-iou]');
+      if (set) {
+        const x = state.ious.find((i) => i.id === set.dataset.settleIou);
+        if (x) { x.settled = true; if (x.dir === 'owed_to_me') state.liquidCash = Number(state.liquidCash || 0) + Number(x.amount); saveState(); renderAll(); showToast('✅ Заемът е отбелязан като върнат!'); }
+      }
+    });
+
+    document.getElementById('formAddWish').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.wishlist30.unshift({ id: 'w30_' + Date.now(), name: document.getElementById('wishName').value.trim(), price: Number(document.getElementById('wishPrice').value), createdAt: Date.now() });
+      document.getElementById('wishName').value = ''; document.getElementById('wishPrice').value = '';
+      saveState(); renderWishlist30(); showToast('⏳ Добавено с 30-дневен таймер за размисъл!');
+    });
+    document.getElementById('wishList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-wish]'); if (del) { state.wishlist30 = state.wishlist30.filter((x) => x.id !== del.dataset.delWish); saveState(); renderWishlist30(); return; }
+      const skip = e.target.closest('[data-skip-wish]');
+      if (skip) {
+        const w = state.wishlist30.find((x) => x.id === skip.dataset.skipWish);
+        if (w) {
+          state.wishSavedTotal = Number(state.wishSavedTotal || 0) + Number(w.price);
+          state.wishlist30 = state.wishlist30.filter((x) => x.id !== w.id);
+          addDeposit(w.price, `⏳ Отказана покупка (30д): ${w.name}`);
+        }
+      }
+    });
+
+    // Price Book
+    document.getElementById('pbSearch').addEventListener('input', renderPriceBook);
+    document.getElementById('formAddPriceBook').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.priceBook.unshift({ id: 'pb_' + Date.now(), item: document.getElementById('pbItem').value.trim(), store: document.getElementById('pbStore').value.trim(), price: Number(document.getElementById('pbPrice').value), qty: Number(document.getElementById('pbQty').value), unit: document.getElementById('pbUnit').value });
+      document.getElementById('pbItem').value = ''; document.getElementById('pbPrice').value = '';
+      saveState(); renderPriceBook();
+    });
+    document.getElementById('priceBookBody').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-pb]'); if (!del) return;
+      state.priceBook = state.priceBook.filter((x) => x.id !== del.dataset.delPb); saveState(); renderPriceBook();
+    });
+
+    // Utilities
+    ['utilZaloha', 'utilKwhPrice', 'utilWaterPrice'].forEach((id) => document.getElementById(id).addEventListener('input', () => {
+      state.utilities.zaloha = Number(document.getElementById('utilZaloha').value || 0);
+      state.utilities.kwhPrice = Number(document.getElementById('utilKwhPrice').value || 6.8);
+      state.utilities.waterPrice = Number(document.getElementById('utilWaterPrice').value || 135);
+      saveState(); renderUtilities();
+    }));
+    document.getElementById('formAddMeter').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const month = document.getElementById('metMonth').value, kwh = Number(document.getElementById('metKwh').value), water = Number(document.getElementById('metWater').value);
+      state.utilities.meters = state.utilities.meters.filter((m) => m.month !== month);
+      state.utilities.meters.push({ month, kwh, water });
+      document.getElementById('metKwh').value = ''; document.getElementById('metWater').value = '';
+      saveState(); renderUtilities(); showToast(`⚡ Отчетът за ${month} е записан!`);
+    });
+    document.getElementById('metersList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-met]'); if (!del) return;
+      state.utilities.meters = state.utilities.meters.filter((m) => m.month !== del.dataset.delMet); saveState(); renderUtilities();
+    });
+
+    // Home Inventory & Cost-Per-Use
+    document.getElementById('formAddHomeInv').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.homeInventory.unshift({ id: 'hi_' + Date.now(), name: document.getElementById('hiName').value.trim(), loc: document.getElementById('hiLoc').value.trim(), val: Number(document.getElementById('hiVal').value || 0) });
+      document.getElementById('hiName').value = ''; document.getElementById('hiLoc').value = ''; document.getElementById('hiVal').value = '0';
+      saveState(); renderHomeInventory();
+    });
+    document.getElementById('homeInvList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-hi]'); if (!del) return;
+      state.homeInventory = state.homeInventory.filter((x) => x.id !== del.dataset.delHi); saveState(); renderHomeInventory();
+    });
+    document.getElementById('formAddCpu').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.costPerUse.unshift({ id: 'cpu_' + Date.now(), name: document.getElementById('cpuName').value.trim(), price: Number(document.getElementById('cpuPrice').value), uses: 1 });
+      document.getElementById('cpuName').value = ''; document.getElementById('cpuPrice').value = '';
+      saveState(); renderCostPerUse();
+    });
+    document.getElementById('cpuList').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-inc-cpu]');
+      if (inc) { const x = state.costPerUse.find((i) => i.id === inc.dataset.incCpu); if (x) { x.uses++; saveState(); renderCostPerUse(); } return; }
+      const del = e.target.closest('[data-del-cpu]'); if (del) { state.costPerUse = state.costPerUse.filter((x) => x.id !== del.dataset.delCpu); saveState(); renderCostPerUse(); }
+    });
+
+    // Parcels & Gifts
+    document.getElementById('formAddParcel').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.parcels.unshift({ id: 'par_' + Date.now(), carrier: document.getElementById('parCarrier').value, item: document.getElementById('parItem').value.trim(), code: document.getElementById('parCode').value.trim(), cod: Number(document.getElementById('parCod').value || 0), delivered: false });
+      document.getElementById('parItem').value = ''; document.getElementById('parCode').value = ''; document.getElementById('parCod').value = '0';
+      saveState(); renderAll();
+    });
+    document.getElementById('parcelsList').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-toggle-par]'); if (!cb) return;
+      const p = state.parcels.find((x) => x.id === cb.dataset.togglePar); if (p) { p.delivered = cb.checked; saveState(); renderAll(); }
+    });
+    document.getElementById('parcelsList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-par]'); if (!del) return;
+      state.parcels = state.parcels.filter((x) => x.id !== del.dataset.delPar); saveState(); renderAll();
+    });
+    document.getElementById('formAddGift').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.gifts.push({ id: 'g_' + Date.now(), person: document.getElementById('giftPerson').value.trim(), date: document.getElementById('giftDate').value, idea: document.getElementById('giftIdea').value.trim(), budget: Number(document.getElementById('giftBudget').value || 0) });
+      document.getElementById('giftPerson').value = ''; document.getElementById('giftIdea').value = '';
+      saveState(); renderGifts();
+    });
+    document.getElementById('giftsList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-gift]'); if (!del) return;
+      state.gifts = state.gifts.filter((x) => x.id !== del.dataset.delGift); saveState(); renderGifts();
+    });
+
+    // Content ROI & Portfolio Rebalancing
+    document.getElementById('formAddRoi').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.contentRoi.unshift({ id: 'roi_' + Date.now(), title: document.getElementById('roiTitle').value.trim(), hours: Number(document.getElementById('roiHours').value), views: Number(document.getElementById('roiViews').value || 0), rev: Number(document.getElementById('roiRev').value || 0) });
+      document.getElementById('roiTitle').value = ''; document.getElementById('roiHours').value = ''; document.getElementById('roiRev').value = '';
+      saveState(); renderContentRoi();
+    });
+    document.getElementById('roiList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-roi]'); if (!del) return;
+      state.contentRoi = state.contentRoi.filter((x) => x.id !== del.dataset.delRoi); saveState(); renderContentRoi();
+    });
+    ['rebEtfPct', 'rebCashPct', 'rebAltPct', 'rebNewMoney'].forEach((id) => document.getElementById(id).addEventListener('input', () => {
+      state.rebalance.etf = Number(document.getElementById('rebEtfPct').value || 0);
+      state.rebalance.cash = Number(document.getElementById('rebCashPct').value || 0);
+      state.rebalance.alt = Number(document.getElementById('rebAltPct').value || 0);
+      state.rebalance.newMoney = Number(document.getElementById('rebNewMoney').value || 0);
+      saveState(); renderRebalance();
+    }));
+
+    // Sick Leave & Relocation
+    ['skGross', 'skDays', 'skVacDays'].forEach((id) => document.getElementById(id).addEventListener('input', updateSickLeave));
+    ['relCityA', 'relCurrA', 'relIncA', 'relCostA', 'relCityB', 'relCurrB', 'relIncB', 'relCostB'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateRelocation);
+      document.getElementById(id).addEventListener('change', updateRelocation);
+    });
+
+    // Mini CRM, Invoice/Quote/Contracts PDF & Offline QR Generator
+    const dueDt = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+    document.getElementById('invDocDue').value = dueDt;
+    document.getElementById('formAddCrm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.crmClients.unshift({ id: 'crm_' + Date.now(), client: document.getElementById('crmClient').value.trim(), contact: document.getElementById('crmContact').value.trim(), value: Number(document.getElementById('crmValue').value || 0), stage: document.getElementById('crmStage').value, note: document.getElementById('crmNote').value.trim(), followup: document.getElementById('crmFollowup').value });
+      document.getElementById('crmClient').value = ''; document.getElementById('crmContact').value = ''; document.getElementById('crmNote').value = '';
+      saveState(); renderAll();
+    });
+    document.getElementById('crmList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-crm]'); if (del) { state.crmClients = state.crmClients.filter((x) => x.id !== del.dataset.delCrm); saveState(); renderAll(); return; }
+      const nxt = e.target.closest('[data-next-crm]');
+      if (nxt) {
+        const stages = ['Запитване', 'Оферта', 'В работа', 'Платено'];
+        const c = state.crmClients.find((x) => x.id === nxt.dataset.nextCrm);
+        if (c) { c.stage = stages[(stages.indexOf(c.stage) + 1) % stages.length]; if (c.stage === 'Платено') launchConfetti(); saveState(); renderAll(); }
+      }
+    });
+
+    document.getElementById('btnPrintCzInvoice').addEventListener('click', () => printBusinessDoc('invoice'));
+    document.getElementById('btnPrintClientQuote').addEventListener('click', () => printBusinessDoc('quote'));
+    document.getElementById('btnPrintContract').addEventListener('click', () => printBusinessDoc('contract'));
+
+    document.getElementById('btnGenQrCode').addEventListener('click', () => {
+      const type = document.getElementById('qrgType').value;
+      const v1 = document.getElementById('qrgVal1').value.trim();
+      const v2 = document.getElementById('qrgVal2').value.trim();
+      if (!v1) return showToast('Въведи стойност за QR кода.');
+      let payload = v1;
+      if (type === 'wifi') payload = `WIFI:T:WPA;S:${v1};P:${v2};;`;
+      else if (type === 'vcard') payload = `BEGIN:VCARD\nVERSION:3.0\nFN:${v1}\nTEL:${v2}\nEND:VCARD`;
+      else if (type === 'spd') payload = `SPD*1.0*ACC:${v1.replace(/\s+/g, '').toUpperCase()}*AM:${Number(v2 || 0).toFixed(2)}*CC:CZK`;
+      renderQrToCanvas(document.getElementById('qrgCanvas'), payload);
+      document.getElementById('qrgCanvasWrap').style.display = 'flex';
+      document.getElementById('btnDownloadQrPng').style.display = 'inline-flex';
+      showToast('⚡ QR кодът е генериран!');
+    });
+    document.getElementById('btnDownloadQrPng').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = document.getElementById('qrgCanvas').toDataURL('image/png');
+      a.download = `oqentra-qr-${new Date().toISOString().slice(0, 10)}.png`; a.click();
+    });
+
+    // Tax Calendar & Escalator
+    document.getElementById('taxCalList').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-tax-idx]'); if (!cb) return;
+      state.taxCalDone[Number(cb.dataset.taxIdx)] = cb.checked; saveState(); renderTaxCalendar();
+    });
+    document.getElementById('escPctSlider').addEventListener('input', (e) => {
+      state.escalatorPct = Number(e.target.value || 0); saveState(); updateEscalator();
+    });
+
+    // Study, Skills, Health, Care & Scratchpad
+    document.getElementById('formAddStudy').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.studies.unshift({ id: 'st_' + Date.now(), subject: document.getElementById('stSubject').value.trim(), examDate: document.getElementById('stExamDate').value, task: document.getElementById('stTask').value.trim(), done: false });
+      document.getElementById('stSubject').value = ''; document.getElementById('stTask').value = '';
+      saveState(); renderStudyPlanner();
+    });
+    document.getElementById('studyList').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-toggle-st]'); if (!cb) return;
+      const s = state.studies.find((x) => x.id === cb.dataset.toggleSt); if (s) { s.done = cb.checked; saveState(); renderStudyPlanner(); }
+    });
+    document.getElementById('studyList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-st]'); if (del) { state.studies = state.studies.filter((x) => x.id !== del.dataset.delSt); saveState(); renderStudyPlanner(); return; }
+      const foc = e.target.closest('[data-focus-st]');
+      if (foc) { const s = state.studies.find((x) => x.id === foc.dataset.focusSt); if (s) { switchSubTab('plan', 'plan-focus'); setTimerPreset(30, `🎓 Учене: ${s.subject}`); showToast('Заредено в 30м учебен таймер!'); } }
+    });
+
+    document.getElementById('formAddSkill').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.skillsMap.push({ id: 'sk_' + Date.now(), name: document.getElementById('skName').value.trim(), level: document.getElementById('skLevel').value.trim(), pct: Number(document.getElementById('skPct').value || 0), unlock: Number(document.getElementById('skIncomeUnlock').value || 0) });
+      document.getElementById('skName').value = ''; saveState(); renderSkillsMap();
+    });
+    document.getElementById('skillsMapList').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-inc-sk]');
+      if (inc) { const s = state.skillsMap.find((x) => x.id === inc.dataset.incSk); if (s) { s.pct = Math.min(100, Number(s.pct) + 10); if (s.pct === 100) launchConfetti(); saveState(); renderSkillsMap(); } return; }
+      const del = e.target.closest('[data-del-sk]'); if (del) { state.skillsMap = state.skillsMap.filter((x) => x.id !== del.dataset.delSk); saveState(); renderSkillsMap(); }
+    });
+
+    document.getElementById('hlTargetKg').addEventListener('input', (e) => { state.health.targetKg = Number(e.target.value || 80); saveState(); renderHealthTracker(); });
+    document.getElementById('btnLogWeight').addEventListener('click', () => {
+      const kg = parseFloat(document.getElementById('hlCurrKg').value); if (isNaN(kg) || kg < 30 || kg > 250) return showToast('Въведи валидно тегло в кг.');
+      const today = new Date().toISOString().slice(0, 10);
+      state.health.weights = state.health.weights.filter((w) => w.date !== today);
+      state.health.weights.push({ date: today, kg });
+      document.getElementById('hlCurrKg').value = ''; saveState(); renderAll(); showToast(`💪 Записано тегло: ${kg} кг`);
+    });
+    document.getElementById('btnAddWater').addEventListener('click', () => {
+      state.health.water = (state.health.water || 0) + 1;
+      state.health.waterDate = new Date().toISOString().slice(0, 10);
+      saveState(); renderAll();
+    });
+
+    document.getElementById('formAddCare').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.careEvents.unshift({ id: 'cr_' + Date.now(), who: document.getElementById('careWho').value.trim(), task: document.getElementById('careTask').value.trim(), date: document.getElementById('careDate').value, cost: Number(document.getElementById('careCost').value || 0) });
+      document.getElementById('careWho').value = ''; document.getElementById('careTask').value = ''; saveState(); renderCareCalendar();
+    });
+    document.getElementById('careList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-care]'); if (!del) return;
+      state.careEvents = state.careEvents.filter((x) => x.id !== del.dataset.delCare); saveState(); renderCareCalendar();
+    });
+
+    document.getElementById('formAddNote').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.scratchpad.unshift({ id: 'nt_' + Date.now(), title: document.getElementById('noteTitle').value.trim(), tag: document.getElementById('noteTag').value, body: document.getElementById('noteBody').value.trim() });
+      document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = ''; saveState(); renderScratchpad(); showToast('📝 Бележката е запазена!');
+    });
+    document.getElementById('scratchpadList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-note]'); if (!del) return;
+      state.scratchpad = state.scratchpad.filter((x) => x.id !== del.dataset.delNote); saveState(); renderScratchpad();
+    });
+
+    // AES-256 Encrypted Backup Export / Import
+    document.getElementById('btnExportAes').addEventListener('click', exportAesBackup);
+    document.getElementById('inputImportAes').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if (file) importAesBackup(file); e.target.value = '';
+    });
+  }
+
   // ---- BIND ALL EVENTS ----
   function bindEvents() {
     // Main Tabs
@@ -9340,8 +11462,8 @@ html[data-theme="light"] textarea {
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url;
-      a.download = `oqentra-plan-2030-v6-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
-      showToast('JSON архивът е изтеглен.');
+      a.download = `oqentra-plan-2030-v7-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+      state.lastBackupAt = Date.now(); saveState(true); renderBackupGuard(); showToast('JSON архивът е изтеглен.');
     });
     document.getElementById('inputImportJson').addEventListener('change', (e) => {
       const file = e.target.files[0]; if (!file) return;
@@ -9392,7 +11514,7 @@ html[data-theme="light"] textarea {
       installModal.classList.add('open');
     };
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById('btnInstallApp').classList.add('visible'); });
-    window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; document.getElementById('btnInstallApp').style.display = 'none'; showToast('OQENTRA PLAN 2030 v6 е инсталирано!'); });
+    window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; document.getElementById('btnInstallApp').style.display = 'none'; showToast('OQENTRA PLAN 2030 v7 е инсталирано!'); });
     document.getElementById('btnInstallApp').addEventListener('click', async () => {
       if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const { outcome } = await deferredInstallPrompt.userChoice; if (outcome === 'accepted') showToast('Приложението се инсталира!'); deferredInstallPrompt = null; }
       else openInstallGuide();
@@ -9410,6 +11532,7 @@ html[data-theme="light"] textarea {
   function bootApp() {
     bindEvents();
     bindV6Events();
+    bindV7Events();
     updateTimerDisplay();
     renderAll();
     registerSW();
