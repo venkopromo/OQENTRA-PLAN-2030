@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oqentra-plan-2030-v5.0';
+const CACHE_NAME = 'oqentra-plan-2030-v6.0';
 const CORE_ASSETS = [
   './',
   './index.html',

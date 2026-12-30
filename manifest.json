@@ -2,17 +2,18 @@
   "id": "./",
   "name": "OQENTRA — PLAN 2030",
   "short_name": "PLAN 2030",
-  "description": "OQENTRA PLAN 2030 v5: Цялостна лична финансова система за Чехия с QR Platba скенер, заплата Бруто→Нето, извънредни часове, Авто-тракер, Наем vs. Имот, Fair Split, No-Spend Heatmap, Аварийна папка, Пътуване, Чешки разговорник и вградено ръководство.",
+  "description": "OQENTRA PLAN 2030 v6 (Desktop Pro + Mobile Life OS): Лична и семейна финансова система за Чехия — Sidebar, Ctrl+K, Мулти-сметки, 90-дн. Cashflow, Excel експорт, Смени, Абонаменти, Документи, Меню, Навици, DIY ремонти и Ретроспекция.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#050812",
   "theme_color": "#070C18",
   "lang": "bg",
   "categories": [
     "finance",
-    "productivity"
+    "productivity",
+    "lifestyle"
   ],
   "icons": [
     {
