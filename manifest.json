@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OQENTRA — PLAN 2030",
   "short_name": "PLAN 2030",
-  "description": "OQENTRA PLAN 2030 v7 Ultimate (BG/CZ/EN): Desktop Pro & Mobile Life OS — Пълна финансова, данъчна, бизнес и житейска система за Чехия с Мениджър на модулите и AES-256 криптиран архив.",
+  "description": "OQENTRA PLAN 2030 v9 Ultimate + 12 AI Agents (BG/CZ/EN): Ниво 1 (11 автономни агента) + Ниво 2 (Tool-Calling AI Командир с 20 реални инструмента).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

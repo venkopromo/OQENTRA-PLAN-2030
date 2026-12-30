@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oqentra-plan-2030-v7.2';
+const CACHE_NAME = 'oqentra-plan-2030-v9.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -35,7 +35,9 @@ self.addEventListener('fetch', (event) => {
   if (
     url.hostname.includes('firebaseio.com') ||
     url.hostname.includes('firebasedatabase.app') ||
-    url.hostname.includes('frankfurter.app')
+    url.hostname.includes('frankfurter.app') ||
+    url.hostname.includes('generativelanguage.googleapis.com') ||
+    url.hostname.includes('workers.dev')
   ) {
     return;
   }
