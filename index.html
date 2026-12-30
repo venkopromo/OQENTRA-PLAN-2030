@@ -2608,106 +2608,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
   <!-- 4-Digit PIN Lock Screen Overlay -->
   <div class="pin-overlay" id="pinLockOverlay" aria-modal="true" role="dialog">
     <div class="pin-card">
-      <div class="brand-icon" style="margin:0 auto 12px; width:52px; height:52px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914"/>
-      <stop offset="48%" stop-color="#0E1B38"/>
-      <stop offset="100%" stop-color="#050811"/>
-    </linearGradient>
-    <radialGradient id="topGlow" cx="54%" cy="22%" r="62%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="42%" stop-color="#2563EB" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="peakHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#F7CA57" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#F7CA57" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="goldBright" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D6"/>
-      <stop offset="28%" stop-color="#F8CE62"/>
-      <stop offset="68%" stop-color="#D59624"/>
-      <stop offset="100%" stop-color="#8C5B0D"/>
-    </linearGradient>
-    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE8AE"/>
-      <stop offset="55%" stop-color="#CA9634"/>
-      <stop offset="100%" stop-color="#764F10"/>
-    </linearGradient>
-    <linearGradient id="peakFillMain" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#070C18" stop-opacity="0.96"/>
-    </linearGradient>
-    <linearGradient id="peakFillBack" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F8CE62" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#091122" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.78"/>
-      <stop offset="50%" stop-color="#C89328" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0.68"/>
-    </linearGradient>
-    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="42%" stop-color="#F8CE62" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="40" height="40" fill="url(#bgGrad)"/>
-  <rect width="40" height="40" fill="url(#topGlow)"/>
-
-  <!-- Subtle precision compass rings -->
-  <g opacity="0.07" stroke="#F8CE62" stroke-width="1">
-    <circle cx="256" cy="256" r="176" fill="none"/>
-    <circle cx="256" cy="256" r="214" fill="none" stroke-dasharray="3 9"/>
-  </g>
-
-  <!-- Metallic hairline frame (non-maskable) -->
-  <rect x="26" y="26" width="460" height="460" rx="102" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.34"/>
-
-  <g transform="translate(15.36, 15.36) scale(0.940)">
-    <!-- Velvety golden aura behind peaks -->
-    <circle cx="268" cy="224" r="158" fill="url(#peakHalo)"/>
-
-    <!-- Back / Left secondary mountain peak -->
-    <polygon points="88,334 186,184 268,334" fill="url(#peakFillBack)"/>
-    <polygon points="186,196 159,240 185,229 205,242" fill="#FDE6A4" opacity="0.52"/>
-    <path d="M90,334 L186,186 L236,274" fill="none" stroke="url(#goldSoft)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Front / Main OQENTRA mountain peak -->
-    <polygon points="170,334 292,140 416,334" fill="url(#peakFillMain)"/>
-    <!-- Crisp sunlit gold facet cleanly tucked inside peak -->
-    <polygon points="292,152 346,238 312,224 292,248 266,220" fill="url(#goldBright)" opacity="0.95"/>
-    <path d="M170,334 L292,140 L416,334" fill="none" stroke="url(#goldBright)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Ascending golden growth trajectory -->
-    <path d="M84,358 Q232,340 426,278" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="426" cy="278" r="28" fill="url(#dotGlow)"/>
-    <circle cx="426" cy="278" r="9.5" fill="#FFF7DC"/>
-
-    <!-- Summit North Star beacon -->
-    <g transform="translate(292, 96)">
-      <circle cx="0" cy="0" r="44" fill="url(#starGlow)"/>
-      <path d="M0,-24 L5.5,-5.5 L24,0 L5.5,5.5 L0,24 L-5.5,5.5 L-24,0 L-5.5,-5.5 Z" fill="#FFF6D6"/>
-    </g>
-
-    <!-- Minimalist luxury horizon bar -->
-    <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
-  </g>
-</svg></div>
+      <div class="brand-icon" style="margin:0 auto 12px; width:52px; height:52px;"><img src="./icon-192.png" alt="OQENTRA" /></div>
       <div style="font-weight:800; font-size:1.05rem;">OQENTRA · PLAN 2030</div>
       <div class="muted mt-8" id="pinPromptText">Въведи 4-цифрения PIN код</div>
       <div class="pin-dots" id="pinDots">
@@ -2734,106 +2635,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
   <!-- NEW V6: Desktop Pro Left Sidebar (>= 1024px) -->
   <aside class="desktop-sidebar" aria-label="Десктоп навигация">
     <div class="brand" style="padding: 2px 4px;">
-      <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914"/>
-      <stop offset="48%" stop-color="#0E1B38"/>
-      <stop offset="100%" stop-color="#050811"/>
-    </linearGradient>
-    <radialGradient id="topGlow" cx="54%" cy="22%" r="62%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="42%" stop-color="#2563EB" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="peakHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#F7CA57" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#F7CA57" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="goldBright" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D6"/>
-      <stop offset="28%" stop-color="#F8CE62"/>
-      <stop offset="68%" stop-color="#D59624"/>
-      <stop offset="100%" stop-color="#8C5B0D"/>
-    </linearGradient>
-    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE8AE"/>
-      <stop offset="55%" stop-color="#CA9634"/>
-      <stop offset="100%" stop-color="#764F10"/>
-    </linearGradient>
-    <linearGradient id="peakFillMain" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#070C18" stop-opacity="0.96"/>
-    </linearGradient>
-    <linearGradient id="peakFillBack" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F8CE62" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#091122" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.78"/>
-      <stop offset="50%" stop-color="#C89328" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0.68"/>
-    </linearGradient>
-    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="42%" stop-color="#F8CE62" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="40" height="40" fill="url(#bgGrad)"/>
-  <rect width="40" height="40" fill="url(#topGlow)"/>
-
-  <!-- Subtle precision compass rings -->
-  <g opacity="0.07" stroke="#F8CE62" stroke-width="1">
-    <circle cx="256" cy="256" r="176" fill="none"/>
-    <circle cx="256" cy="256" r="214" fill="none" stroke-dasharray="3 9"/>
-  </g>
-
-  <!-- Metallic hairline frame (non-maskable) -->
-  <rect x="26" y="26" width="460" height="460" rx="102" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.34"/>
-
-  <g transform="translate(15.36, 15.36) scale(0.940)">
-    <!-- Velvety golden aura behind peaks -->
-    <circle cx="268" cy="224" r="158" fill="url(#peakHalo)"/>
-
-    <!-- Back / Left secondary mountain peak -->
-    <polygon points="88,334 186,184 268,334" fill="url(#peakFillBack)"/>
-    <polygon points="186,196 159,240 185,229 205,242" fill="#FDE6A4" opacity="0.52"/>
-    <path d="M90,334 L186,186 L236,274" fill="none" stroke="url(#goldSoft)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Front / Main OQENTRA mountain peak -->
-    <polygon points="170,334 292,140 416,334" fill="url(#peakFillMain)"/>
-    <!-- Crisp sunlit gold facet cleanly tucked inside peak -->
-    <polygon points="292,152 346,238 312,224 292,248 266,220" fill="url(#goldBright)" opacity="0.95"/>
-    <path d="M170,334 L292,140 L416,334" fill="none" stroke="url(#goldBright)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Ascending golden growth trajectory -->
-    <path d="M84,358 Q232,340 426,278" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="426" cy="278" r="28" fill="url(#dotGlow)"/>
-    <circle cx="426" cy="278" r="9.5" fill="#FFF7DC"/>
-
-    <!-- Summit North Star beacon -->
-    <g transform="translate(292, 96)">
-      <circle cx="0" cy="0" r="44" fill="url(#starGlow)"/>
-      <path d="M0,-24 L5.5,-5.5 L24,0 L5.5,5.5 L0,24 L-5.5,5.5 L-24,0 L-5.5,-5.5 Z" fill="#FFF6D6"/>
-    </g>
-
-    <!-- Minimalist luxury horizon bar -->
-    <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
-  </g>
-</svg></div>
+      <div class="brand-icon"><img src="./icon-192.png" alt="OQENTRA" /></div>
       <div class="brand-text">
         <span class="brand-title">OQENTRA · 2030</span>
         <span class="brand-sub">Ultimate · v7</span>
@@ -2894,108 +2696,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914"/>
-      <stop offset="48%" stop-color="#0E1B38"/>
-      <stop offset="100%" stop-color="#050811"/>
-    </linearGradient>
-    <radialGradient id="topGlow" cx="54%" cy="22%" r="62%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="42%" stop-color="#2563EB" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="peakHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F7CA57" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#F7CA57" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#F7CA57" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#F7CA57" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#F7CA57" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="goldBright" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D6"/>
-      <stop offset="28%" stop-color="#F8CE62"/>
-      <stop offset="68%" stop-color="#D59624"/>
-      <stop offset="100%" stop-color="#8C5B0D"/>
-    </linearGradient>
-    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE8AE"/>
-      <stop offset="55%" stop-color="#CA9634"/>
-      <stop offset="100%" stop-color="#764F10"/>
-    </linearGradient>
-    <linearGradient id="peakFillMain" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#070C18" stop-opacity="0.96"/>
-    </linearGradient>
-    <linearGradient id="peakFillBack" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F8CE62" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#091122" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.78"/>
-      <stop offset="50%" stop-color="#C89328" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0.68"/>
-    </linearGradient>
-    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="42%" stop-color="#F8CE62" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#FFF7DC" stop-opacity="1"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="40" height="40" fill="url(#bgGrad)"/>
-  <rect width="40" height="40" fill="url(#topGlow)"/>
-
-  <!-- Subtle precision compass rings -->
-  <g opacity="0.07" stroke="#F8CE62" stroke-width="1">
-    <circle cx="256" cy="256" r="176" fill="none"/>
-    <circle cx="256" cy="256" r="214" fill="none" stroke-dasharray="3 9"/>
-  </g>
-
-  <!-- Metallic hairline frame (non-maskable) -->
-  <rect x="26" y="26" width="460" height="460" rx="102" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.34"/>
-
-  <g transform="translate(15.36, 15.36) scale(0.940)">
-    <!-- Velvety golden aura behind peaks -->
-    <circle cx="268" cy="224" r="158" fill="url(#peakHalo)"/>
-
-    <!-- Back / Left secondary mountain peak -->
-    <polygon points="88,334 186,184 268,334" fill="url(#peakFillBack)"/>
-    <polygon points="186,196 159,240 185,229 205,242" fill="#FDE6A4" opacity="0.52"/>
-    <path d="M90,334 L186,186 L236,274" fill="none" stroke="url(#goldSoft)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Front / Main OQENTRA mountain peak -->
-    <polygon points="170,334 292,140 416,334" fill="url(#peakFillMain)"/>
-    <!-- Crisp sunlit gold facet cleanly tucked inside peak -->
-    <polygon points="292,152 346,238 312,224 292,248 266,220" fill="url(#goldBright)" opacity="0.95"/>
-    <path d="M170,334 L292,140 L416,334" fill="none" stroke="url(#goldBright)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Ascending golden growth trajectory -->
-    <path d="M84,358 Q232,340 426,278" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="426" cy="278" r="28" fill="url(#dotGlow)"/>
-    <circle cx="426" cy="278" r="9.5" fill="#FFF7DC"/>
-
-    <!-- Summit North Star beacon -->
-    <g transform="translate(292, 96)">
-      <circle cx="0" cy="0" r="44" fill="url(#starGlow)"/>
-      <path d="M0,-24 L5.5,-5.5 L24,0 L5.5,5.5 L0,24 L-5.5,5.5 L-24,0 L-5.5,-5.5 Z" fill="#FFF6D6"/>
-    </g>
-
-    <!-- Minimalist luxury horizon bar -->
-    <rect x="142" y="388" width="228" height="4.5" rx="2.25" fill="url(#goldSoft)" opacity="0.68"/>
-  </g>
-</svg>
-        </div>
+        <div class="brand-icon"><img src="./icon-192.png" alt="OQENTRA" /></div>
         <div class="brand-text">
           <span class="brand-title">OQENTRA · PLAN 2030</span>
           <span class="brand-sub" id="headerSubtitle">Чехия · 5 000 Kč / мес. · v7</span>
@@ -6371,7 +6072,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
       { id: 'hb4', title: '📊 Записване на днешните разходи', done: false }
     ],
     badHabit: { name: 'Импулсивни кафета / вреден навик', dailyCost: 110, startDate: new Date().toISOString().slice(0, 10) },
-    retros: [] // [{ id, month, win, leak, focus }],
+    retros: [], // [{ id, month, win, leak, focus }]
     // NEW V7 STATE FIELDS
     lang: 'bg', // 'bg' | 'cz' | 'en'
     lastBackupAt: 0,
@@ -6443,8 +6144,15 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
         }
       }
       if (!raw) return deepCopy(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
-      return {
+      return hydrateState(JSON.parse(raw));
+    } catch {
+      return deepCopy(DEFAULT_STATE);
+    }
+  }
+
+  function hydrateState(parsed) {
+    if (!parsed || typeof parsed !== 'object') return deepCopy(DEFAULT_STATE);
+    return {
         ...deepCopy(DEFAULT_STATE),
         ...parsed,
         sim: { ...DEFAULT_STATE.sim, ...(parsed.sim || {}) },
@@ -6497,9 +6205,6 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
         careEvents: Array.isArray(parsed.careEvents) ? parsed.careEvents : [],
         scratchpad: Array.isArray(parsed.scratchpad) ? parsed.scratchpad : []
       };
-    } catch {
-      return deepCopy(DEFAULT_STATE);
-    }
   }
 
   function saveState(skipAutoPush = false) {
@@ -6828,82 +6533,86 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
   }
 
   // ---- RENDER ALL ----
+  function safeRun(fn) {
+    try { fn(); } catch (err) { console.error('OQENTRA module error:', fn.name, err); }
+  }
+
   function renderAll() {
-    applyThemeUI();
-    applyPrivacyUI();
-    renderHeader();
-    renderSafeToSpend();
-    renderDashboard();
-    renderNetWorth();
-    renderFinancialAuditor();
-    renderFinancialScore();
-    renderChallenges();
-    renderVault();
-    renderBudget();
-    renderFairSplit();
-    renderSinkingFunds();
-    renderFixedBills();
-    renderShoppingList();
-    renderCarTracker();
-    renderTripMode();
-    renderWarranties();
-    renderMonthCompare();
-    updateImpulseCalc();
-    renderIncomeAndOSVC();
-    updateCzechSalary();
-    updateOvertimeCalc();
-    updateJobCompare();
-    updateDipBooster();
-    renderInvestments();
-    renderPhrasebook();
-    renderSimulatorAndStress();
-    renderFireMilestones();
-    renderRentVsBuy();
-    renderPlanAndKanban();
-    renderNoSpendHeatmap();
-    renderWallets();
-    renderCashflow90();
-    renderDocumentsCenter();
-    renderTxTable();
-    renderSubscriptions();
-    renderMealPlanner();
-    renderDiyPlanner();
-    renderDividendsCalendar();
-    renderShiftCalendar();
-    updateServicePricing();
-    updateFxCompare();
-    renderAltAssets();
-    renderDebtPayoff();
-    renderHabits();
-    renderBadHabit();
-    renderRetros();
-    applyLanguageUI();
-    applyModuleManagerUI();
-    renderBackupGuard();
-    renderTopWidgets();
-    renderParcels();
-    renderGifts();
-    renderEnvelopes();
-    renderIous();
-    renderWishlist30();
-    renderPriceBook();
-    renderUtilities();
-    renderHomeInventory();
-    renderCostPerUse();
-    renderContentRoi();
-    renderRebalance();
-    updateSickLeave();
-    updateRelocation();
-    renderCrm();
-    renderTaxCalendar();
-    updateEscalator();
-    renderStudyPlanner();
-    renderSkillsMap();
-    renderHealthTracker();
-    renderCareCalendar();
-    renderScratchpad();
-    renderWidgetPickerAndModules();
-    renderSettings();
+    safeRun(applyThemeUI);
+    safeRun(applyPrivacyUI);
+    safeRun(renderHeader);
+    safeRun(renderSafeToSpend);
+    safeRun(renderDashboard);
+    safeRun(renderNetWorth);
+    safeRun(renderFinancialAuditor);
+    safeRun(renderFinancialScore);
+    safeRun(renderChallenges);
+    safeRun(renderVault);
+    safeRun(renderBudget);
+    safeRun(renderFairSplit);
+    safeRun(renderSinkingFunds);
+    safeRun(renderFixedBills);
+    safeRun(renderShoppingList);
+    safeRun(renderCarTracker);
+    safeRun(renderTripMode);
+    safeRun(renderWarranties);
+    safeRun(renderMonthCompare);
+    safeRun(updateImpulseCalc);
+    safeRun(renderIncomeAndOSVC);
+    safeRun(updateCzechSalary);
+    safeRun(updateOvertimeCalc);
+    safeRun(updateJobCompare);
+    safeRun(updateDipBooster);
+    safeRun(renderInvestments);
+    safeRun(renderPhrasebook);
+    safeRun(renderSimulatorAndStress);
+    safeRun(renderFireMilestones);
+    safeRun(renderRentVsBuy);
+    safeRun(renderPlanAndKanban);
+    safeRun(renderNoSpendHeatmap);
+    safeRun(renderWallets);
+    safeRun(renderCashflow90);
+    safeRun(renderDocumentsCenter);
+    safeRun(renderTxTable);
+    safeRun(renderSubscriptions);
+    safeRun(renderMealPlanner);
+    safeRun(renderDiyPlanner);
+    safeRun(renderDividendsCalendar);
+    safeRun(renderShiftCalendar);
+    safeRun(updateServicePricing);
+    safeRun(updateFxCompare);
+    safeRun(renderAltAssets);
+    safeRun(renderDebtPayoff);
+    safeRun(renderHabits);
+    safeRun(renderBadHabit);
+    safeRun(renderRetros);
+    safeRun(applyLanguageUI);
+    safeRun(applyModuleManagerUI);
+    safeRun(renderBackupGuard);
+    safeRun(renderTopWidgets);
+    safeRun(renderParcels);
+    safeRun(renderGifts);
+    safeRun(renderEnvelopes);
+    safeRun(renderIous);
+    safeRun(renderWishlist30);
+    safeRun(renderPriceBook);
+    safeRun(renderUtilities);
+    safeRun(renderHomeInventory);
+    safeRun(renderCostPerUse);
+    safeRun(renderContentRoi);
+    safeRun(renderRebalance);
+    safeRun(updateSickLeave);
+    safeRun(updateRelocation);
+    safeRun(renderCrm);
+    safeRun(renderTaxCalendar);
+    safeRun(updateEscalator);
+    safeRun(renderStudyPlanner);
+    safeRun(renderSkillsMap);
+    safeRun(renderHealthTracker);
+    safeRun(renderCareCalendar);
+    safeRun(renderScratchpad);
+    safeRun(renderWidgetPickerAndModules);
+    safeRun(renderSettings);
   }
 
   function renderHeader() {
@@ -8644,7 +8353,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
         if (!remote) { if (!silent) statusEl.textContent = 'Няма намерени данни.'; updateSyncIndicatorUI(); return; }
         if (silent && remote.updatedAt && state.updatedAt && remote.updatedAt <= state.updatedAt) { updateSyncIndicatorUI(); return; }
         const localPin = state.pinCode;
-        state = { ...deepCopy(DEFAULT_STATE), ...remote, firebaseUrl: rawUrl, syncKey: key, autoSync: state.autoSync, pinCode: remote.pinCode !== undefined ? remote.pinCode : localPin };
+        state = hydrateState({ ...remote, firebaseUrl: rawUrl, syncKey: key, autoSync: state.autoSync, pinCode: remote.pinCode !== undefined ? remote.pinCode : localPin });
         safeStorageSet(STORAGE_KEY, JSON.stringify(state));
         renderAll();
         statusEl.textContent = `✅ Обновено от облака (${new Date().toLocaleTimeString('bg-BG')})`;
@@ -10498,7 +10207,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
       const key = await deriveAesKey(pass, fromB64(obj.salt));
       const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(obj.iv) }, key, fromB64(obj.data));
       const restored = JSON.parse(new TextDecoder().decode(plainBuf));
-      state = { ...deepCopy(DEFAULT_STATE), ...restored };
+      state = hydrateState(restored);
       saveState(); renderAll();
       showToast('🔓 Криптираният архив е възстановен успешно!');
     } catch {
@@ -11468,7 +11177,7 @@ html[data-theme="light"] .scratch-card { background: #f8fafc; }
     document.getElementById('inputImportJson').addEventListener('change', (e) => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { try { state = { ...deepCopy(DEFAULT_STATE), ...JSON.parse(reader.result) }; saveState(); renderAll(); showToast('Данните са импортирани!'); } catch { showToast('Невалиден JSON файл.'); } };
+      reader.onload = () => { try { state = hydrateState(JSON.parse(reader.result)); saveState(); renderAll(); showToast('Данните са импортирани!'); } catch { showToast('Невалиден JSON файл.'); } };
       reader.readAsText(file);
     });
     document.getElementById('btnResetAll').addEventListener('click', () => {
